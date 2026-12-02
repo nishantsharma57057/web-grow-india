@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { site } from "@/lib/site";
+import EnquiryPopup from "@/components/EnquiryPopup";
 
 const links = [
   { label: "Services", href: "/services" },
@@ -102,20 +103,7 @@ export default function DesignHeader() {
             {site.phone}
           </a>
 
-          <a href="/start-project" className="ag-btn ag-btn-violet ag-btn-sm">
-            Get a proposal
-            <svg
-              viewBox="0 0 16 16"
-              width="14"
-              height="14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              aria-hidden="true"
-            >
-              <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
+          <EnquiryPopup className="ag-btn ag-btn-violet ag-btn-sm" label="Enquiry now" />
 
           <button
             type="button"
@@ -160,9 +148,7 @@ export default function DesignHeader() {
                 </svg>
               </a>
             ))}
-            <a href="/start-project" className="ag-btn ag-btn-violet" onClick={() => setOpen(false)}>
-              Get a proposal
-            </a>
+            <EnquiryPopup className="ag-btn ag-btn-violet" label="Enquiry now" />
           </nav>
         </div>
       </div>

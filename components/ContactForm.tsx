@@ -191,7 +191,7 @@ export default function ContactForm({
     return (
       <div
         ref={successRef}
-        className="rounded-[22px] border border-line bg-cream p-7 md:p-9"
+        className="ag-panel"
         role="status"
         aria-live="polite"
       >
@@ -229,7 +229,7 @@ export default function ContactForm({
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-dark"
+            className="ag-btn ag-btn-violet"
           >
             Continue on WhatsApp
           </a>
@@ -239,7 +239,7 @@ export default function ContactForm({
               setStatus("idle");
               setReference("");
             }}
-            className="btn btn-outline"
+            className="ag-btn ag-btn-outline"
           >
             Send another inquiry
           </button>
@@ -263,7 +263,7 @@ export default function ContactForm({
     <form
       onSubmit={onSubmit}
       noValidate
-      className="rounded-[22px] border border-line bg-cream p-6 md:p-8"
+      className="ag-panel"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -519,7 +519,7 @@ export default function ContactForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="btn btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-70"
+          className="ag-btn ag-btn-violet w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-70"
         >
           {status === "submitting" ? (
             <>
@@ -539,7 +539,7 @@ export default function ContactForm({
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-outline w-full sm:w-auto"
+          className="ag-btn ag-btn-outline w-full sm:w-auto"
         >
           WhatsApp instead
         </a>

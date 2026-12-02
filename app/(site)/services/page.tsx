@@ -13,6 +13,24 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
+const ArrowIcon = () => (
+  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+    <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const demoLink: Record<string, { href: string; label: string }> = {
+  "business-websites": { href: "/demos/interior-designers/basic", label: "See a demo" },
+  "admin-dashboards": { href: "/demos/dental-clinics/pro/admin", label: "See the dashboard" },
+  ecommerce: { href: "/demos/jewellery-boutiques/pro", label: "See a boutique demo" },
+};
+
 export default function ServicesPage() {
   return (
     <>
@@ -21,71 +39,66 @@ export default function ServicesPage() {
         title={
           <>
             Websites that do
-            <br />
-            a specific job.
+            <br />a specific job.
           </>
         }
         description="We keep the service list deliberately short. Everything below is designed, built and supported in-house by the two of us — no outsourcing, no handovers to an account manager."
         aside={
-          <div className="rounded-2xl border border-line bg-cream p-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate">
-              Not sure what you need?
-            </p>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-charcoal/80">
+          <div className="ag-glass">
+            <span className="ag-glass-label">Not sure what you need?</span>
+            <p>
               Describe your business and the problem. We will tell you the
               smallest website that solves it — even if that means a cheaper
               package.
             </p>
-            <Link href="/start-project" className="btn btn-dark btn-sm mt-4">
+            <Link href="/start-project" className="ag-btn ag-btn-light ag-btn-sm">
               Ask us
+              <ArrowIcon />
             </Link>
           </div>
         }
       />
 
-      <div className="container-x">
-        {services.map((service, index) => (
-          <section
-            key={service.slug}
-            id={service.slug}
-            className="scroll-mt-28 border-b border-line py-14 md:py-20"
-          >
-            <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div className="ag-shell" style={{ paddingTop: 28 }}>
+        <div className="ag-tags" style={{ marginTop: 0 }}>
+          {services.map((service) => (
+            <a key={service.slug} href={`#${service.slug}`} className="ag-tag">
+              {service.short}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {services.map((service, index) => (
+        <section
+          key={service.slug}
+          id={service.slug}
+          className={`ag-section ${index % 2 === 1 ? "ag-white" : ""}`}
+          style={{ scrollMarginTop: 96 }}
+        >
+          <div className="ag-shell">
+            <div className="ag-split">
               <Reveal>
-                <div className="lg:sticky lg:top-28">
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-display text-[11px] font-bold tracking-[0.14em] text-slate/50">
-                      0{index + 1}
+                <div className="ag-sticky">
+                  <span className="ag-eyebrow">
+                    <span className="ag-eyebrow-index">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="eyebrow text-electric">{service.price}</span>
+                    {service.price}
+                  </span>
+                  <h2 className="ag-h2">{service.title}</h2>
+                  <p className="ag-lede">{service.description}</p>
+                  <div className="ag-tags">
+                    <span className="ag-tag">{service.bestFor}</span>
                   </div>
-                  <h2 className="mt-4 max-w-[16ch] text-[clamp(1.7rem,3vw,2.4rem)] font-extrabold leading-[1.05] text-ink">
-                    {service.title}
-                  </h2>
-                  <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-slate">
-                    {service.description}
-                  </p>
-                  <p className="mt-5 text-[11.5px] leading-relaxed text-slate/80">
-                    <span className="font-semibold text-ink">Best for:</span>{" "}
-                    {service.bestFor}
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <Link href={`/start-project`} className="btn btn-dark btn-sm">
+                  <div className="ag-actions">
+                    <Link href="/start-project" className="ag-btn ag-btn-violet">
                       Start a project
+                      <ArrowIcon />
                     </Link>
-                    {service.slug === "business-websites" ? (
-                      <Link href="/demos/interior-designers/basic" className="btn btn-outline btn-sm">
-                        See a demo
-                      </Link>
-                    ) : null}
-                    {service.slug === "admin-dashboards" ? (
-                      <Link href="/demos/dental-clinics/pro/admin" className="btn btn-outline btn-sm">
-                        See the dashboard
-                      </Link>
-                    ) : null}
-                    {service.slug === "ecommerce" ? (
-                      <Link href="/demos/jewellery-boutiques/pro" className="btn btn-outline btn-sm">
-                        See a boutique demo
+                    {demoLink[service.slug] ? (
+                      <Link href={demoLink[service.slug].href} className="ag-btn ag-btn-outline">
+                        {demoLink[service.slug].label}
                       </Link>
                     ) : null}
                   </div>
@@ -93,37 +106,26 @@ export default function ServicesPage() {
               </Reveal>
 
               <Reveal delay={60}>
-                <div className="rounded-2xl border border-line bg-cream p-6 md:p-8">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate">
-                    What is included
-                  </p>
-                  <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="ag-panel">
+                  <span className="ag-panel-label">What is included</span>
+                  <ul className="ag-list is-two">
                     {service.includes.map((item) => (
-                      <li key={item} className="flex gap-2.5 text-[12.5px] leading-relaxed text-charcoal/85">
-                        <svg
-                          viewBox="0 0 16 16"
-                          className="mt-[3px] h-3.5 w-3.5 shrink-0 text-electric"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          aria-hidden="true"
-                        >
-                          <path d="m3.5 8.4 2.9 2.8 6-6.4" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
+                      <li key={item}>
+                        <CheckIcon />
                         {item}
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-6 border-t border-line pt-5 text-[11.5px] leading-relaxed text-slate">
+                  <p className="ag-note" style={{ marginTop: 24 }}>
                     Anything outside this list is quoted separately before work
                     begins. We confirm scope, price and timeline in writing.
-                  </div>
+                  </p>
                 </div>
               </Reveal>
             </div>
-          </section>
-        ))}
-      </div>
+          </div>
+        </section>
+      ))}
 
       <ProcessTimeline />
       <CtaBand />

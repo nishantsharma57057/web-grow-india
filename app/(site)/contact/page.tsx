@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
+import Reveal from "@/components/Reveal";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -50,83 +51,89 @@ export default function ContactPage() {
           </>
         }
         description="Share a few details and we will help you find the right website package. If you are in a hurry, WhatsApp is the fastest way to reach us."
+        aside={
+          <div className="ag-glass">
+            <span className="ag-glass-label">Reply time</span>
+            <p>
+              Every inquiry gets a reply within one working day — a real answer
+              with a package recommendation, not an automated acknowledgement.
+            </p>
+            <p style={{ marginTop: 12, fontSize: 11.5 }}>{site.hours}</p>
+          </div>
+        }
       />
 
-      <section className="py-14 md:py-20">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
-          <div className="space-y-4">
-            {channels.map((channel) => (
-              <a
-                key={channel.label}
-                href={channel.href}
-                target={channel.href.startsWith("http") ? "_blank" : undefined}
-                rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex items-start gap-4 rounded-2xl border border-line bg-cream p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/25"
-              >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-paper text-ink ring-1 ring-line">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-[18px] w-[18px]"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
+      <section className="ag-section">
+        <div className="ag-shell">
+          <div className="ag-split is-form">
+            <Reveal>
+              <div className="ag-channels">
+                {channels.map((channel) => (
+                  <a
+                    key={channel.label}
+                    href={channel.href}
+                    target={channel.href.startsWith("http") ? "_blank" : undefined}
+                    rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="ag-channel"
                   >
-                    {channel.icon}
-                  </svg>
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-slate">
-                    {channel.label}
-                  </span>
-                  <span className="mt-1 block truncate text-[14px] font-semibold text-ink">
-                    {channel.value}
-                  </span>
-                  <span className="mt-0.5 block text-[11.5px] text-slate">
-                    {channel.note}
-                  </span>
-                </span>
-                <svg
-                  viewBox="0 0 16 16"
-                  className="ml-auto mt-1 h-4 w-4 shrink-0 text-slate/30 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  aria-hidden="true"
+                    <span className="ag-channel-icon" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="19"
+                        height="19"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        {channel.icon}
+                      </svg>
+                    </span>
+                    <span style={{ minWidth: 0 }}>
+                      <small>{channel.label}</small>
+                      <strong>{channel.value}</strong>
+                      <em>{channel.note}</em>
+                    </span>
+                  </a>
+                ))}
+              </div>
+
+              <div className="ag-panel" style={{ marginTop: 16 }}>
+                <span className="ag-panel-label">Studio</span>
+                <p
+                  style={{
+                    marginTop: 10,
+                    fontSize: 13,
+                    lineHeight: 1.7,
+                    color: "var(--ag-muted)",
+                  }}
                 >
-                  <path d="M4 12 12 4M6 4h6v6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-            ))}
+                  {site.location}. We work with businesses across India and meet
+                  online; in-person meetings can be arranged for local projects.
+                </p>
+              </div>
 
-            <div className="rounded-2xl border border-line p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate">
-                Studio
-              </p>
-              <p className="mt-2 text-[13px] leading-relaxed text-charcoal/80">
-                {site.location}. We work with businesses across India and meet
-                online; in-person meetings can be arranged for local projects.
-              </p>
-              <p className="mt-3 text-[12px] text-slate">{site.hours}</p>
-            </div>
+              <div className="ag-quote" style={{ marginTop: 16 }}>
+                <span style={{ marginTop: 0 }}>Already have a website?</span>
+                <p style={{ marginTop: 12, fontSize: 17 }}>
+                  Send the link with your inquiry. We will tell you honestly
+                  whether it needs a redesign or just a few fixes.
+                </p>
+                <Link
+                  href="/start-project"
+                  className="ag-btn ag-btn-light ag-btn-sm"
+                  style={{ marginTop: 18 }}
+                >
+                  Start a project inquiry
+                </Link>
+              </div>
+            </Reveal>
 
-            <div className="rounded-2xl bg-ink p-5 text-white">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-lime">
-                Already have a website?
-              </p>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-white/60">
-                Send the link with your inquiry. We will tell you honestly
-                whether it needs a redesign or just a few fixes.
-              </p>
-              <Link href="/start-project" className="mt-3 inline-block text-[11.5px] font-bold text-white underline decoration-lime decoration-2 underline-offset-4">
-                Start a project inquiry →
-              </Link>
-            </div>
+            <Reveal delay={70}>
+              <ContactForm />
+            </Reveal>
           </div>
-
-          <ContactForm />
         </div>
       </section>
     </>

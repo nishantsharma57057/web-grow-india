@@ -46,6 +46,14 @@ const faqs = [
   },
 ];
 
+const includedAlways = [
+  "Custom design, not a reused template",
+  "Mobile-first responsive build",
+  "Contact form and WhatsApp",
+  "Basic on-page SEO",
+  "Domain & hosting guidance",
+];
+
 export default function PricingPage() {
   return (
     <>
@@ -60,34 +68,43 @@ export default function PricingPage() {
         }
         description="Website packages for Indian businesses, with the features and limits written down. Start with a five-page website or add an admin dashboard and manage the site yourself."
         aside={
-          <div className="rounded-2xl border border-line bg-cream p-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate">
-              Every package includes
-            </p>
-            <ul className="mt-3 space-y-2 text-[12px] text-charcoal/80">
-              {[
-                "Custom design, not a reused template",
-                "Mobile-first responsive build",
-                "Contact form and WhatsApp",
-                "Basic on-page SEO",
-                "Domain & hosting guidance",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-electric" />
-                  {item}
-                </li>
+          <div className="ag-glass">
+            <span className="ag-glass-label">Every package includes</span>
+            <ul className="ag-glass-list">
+              {includedAlways.map((item) => (
+                <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
         }
       />
 
-      <section className="py-16 md:py-24">
-        <div className="container-x">
+      <section className="ag-section">
+        <div className="ag-shell">
           <Reveal>
-            <PricingCards />
+            <div className="ag-head-row">
+              <div>
+                <span className="ag-eyebrow">Website packages</span>
+                <h2 className="ag-h2">Three packages. One honest price list.</h2>
+              </div>
+              <Link href="#compare" className="ag-btn ag-btn-outline ag-btn-sm">
+                Compare all features
+              </Link>
+            </div>
+            <p className="ag-lede">
+              Prices are published, not quoted after a sales call. Pick the
+              smallest package that does the job — we will say so if that is the
+              ₹5,999 one.
+            </p>
           </Reveal>
-          <p className="mt-7 max-w-3xl text-[12px] leading-relaxed text-slate">
+
+          <Reveal delay={80} className="ag-cell">
+            <div style={{ marginTop: 44 }}>
+              <PricingCards />
+            </div>
+          </Reveal>
+
+          <p className="ag-lede" style={{ marginTop: 30, fontSize: 12.5 }}>
             All prices shown are one-time starting prices in Indian Rupees.
             Domain, hosting and any paid third-party services are billed
             separately at cost. Custom pricing is finalised after understanding
@@ -97,63 +114,76 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-cream py-16 md:py-24">
-        <div className="container-x">
-          <SectionHeading
-            index="01"
-            eyebrow="Side by side"
-            title="Compare the packages properly."
-            description="No asterisks hidden in a footnote. This is what sits inside each package, including what the cheaper one cannot do."
-          />
-          <div className="mt-10">
-            <ComparisonTable />
-          </div>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[12px] text-slate">
+      <section id="compare" className="ag-section ag-white" style={{ scrollMarginTop: 96 }}>
+        <div className="ag-shell">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Side by side"
+              title="Compare the packages properly."
+              description="No asterisks hidden in a footnote. This is what sits inside each package, including what the cheaper one cannot do."
+            />
+          </Reveal>
+          <Reveal delay={70}>
+            <div style={{ marginTop: 40 }}>
+              <ComparisonTable />
+            </div>
+          </Reveal>
+          <div className="ag-packages-foot">
+            <p>
               Optional add-ons (extra pages, payment gateway, booking systems) are
               quoted separately before development.
             </p>
             <a
-              href={whatsappLink("Hi WEB GROW INDIA, I have a question about website packages and pricing.")}
+              href={whatsappLink(
+                "Hi WEB GROW INDIA, I have a question about website packages and pricing.",
+              )}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-[12.5px] font-bold text-ink underline decoration-lime decoration-[3px] underline-offset-4"
+              className="ag-btn ag-btn-outline ag-btn-sm"
             >
-              Ask a pricing question →
+              Ask a pricing question
             </a>
           </div>
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <SectionHeading eyebrow="Questions" title="Before you choose." />
-            <p className="mt-4 text-[13px] leading-relaxed text-slate">
-              Still unsure which package fits? Send us your requirements and we
-              will recommend the smallest package that does the job properly.
-            </p>
-            <Link href="/start-project" className="btn btn-dark btn-sm mt-6">
-              Get a recommendation
-            </Link>
-          </div>
-
-          <div className="divide-y divide-line border-y border-line">
-            {faqs.map((faq, index) => (
-              <details key={faq.q} className="group py-1" open={index === 0}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[14px] font-semibold text-ink marker:hidden">
-                  {faq.q}
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-slate transition-transform duration-300 group-open:rotate-45">
-                    <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                      <path d="M8 3v10M3 8h10" strokeLinecap="round" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="pb-5 pr-8 text-[13px] leading-relaxed text-slate">
-                  {faq.a}
+      <section className="ag-section">
+        <div className="ag-shell">
+          <div className="ag-split">
+            <Reveal>
+              <div className="ag-sticky">
+                <span className="ag-eyebrow">Questions</span>
+                <h2 className="ag-h2">Before you choose.</h2>
+                <p className="ag-lede">
+                  Still unsure which package fits? Send us your requirements and
+                  we will recommend the smallest package that does the job
+                  properly.
                 </p>
-              </details>
-            ))}
+                <div className="ag-actions">
+                  <Link href="/start-project" className="ag-btn ag-btn-violet">
+                    Get a recommendation
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={60}>
+              <div className="ag-faqs">
+                {faqs.map((faq, index) => (
+                  <details key={faq.q} className="ag-faq" open={index === 0}>
+                    <summary>
+                      {faq.q}
+                      <span aria-hidden="true">
+                        <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.8">
+                          <path d="M8 3v10M3 8h10" strokeLinecap="round" />
+                        </svg>
+                      </span>
+                    </summary>
+                    <p>{faq.a}</p>
+                  </details>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

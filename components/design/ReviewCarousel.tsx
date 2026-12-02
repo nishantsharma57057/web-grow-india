@@ -110,7 +110,7 @@ export default function ReviewCarousel({ reviews }: { reviews: Testimonial[] }) 
             Ask for a reference
           </Link>
           <Link href="/portfolio" className="ag-btn ag-btn-outline ag-btn-sm">
-            See the demo builds
+            See the portfolio builds
           </Link>
         </div>
       </div>

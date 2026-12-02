@@ -30,6 +30,19 @@ const proIncludes = [
   "Dynamic, database-backed sections",
 ];
 
+const stats = [
+  { value: "18", label: "demo websites to explore" },
+  { value: "9", label: "industry-specific designs" },
+  { value: "2", label: "versions of every site" },
+  { value: "100%", label: "sample, clearly labelled" },
+];
+
+const CheckIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+    <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 export default function PortfolioPage() {
   return (
     <>
@@ -44,101 +57,92 @@ export default function PortfolioPage() {
         }
         description="Every demo below is a complete website designed for a specific industry — not a recoloured template. Open the Basic version to see the five-page website, or the Business Pro version to explore the admin dashboard."
         aside={
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
-            <div className="bg-cream p-4">
-              <p className="font-display text-[26px] font-extrabold leading-none text-ink">18</p>
-              <p className="mt-1.5 text-[10.5px] leading-tight text-slate">demo websites to explore</p>
-            </div>
-            <div className="bg-cream p-4">
-              <p className="font-display text-[26px] font-extrabold leading-none text-ink">9</p>
-              <p className="mt-1.5 text-[10.5px] leading-tight text-slate">industry-specific designs</p>
-            </div>
-            <div className="bg-ink p-4">
-              <p className="font-display text-[26px] font-extrabold leading-none text-lime">2</p>
-              <p className="mt-1.5 text-[10.5px] leading-tight text-white/50">versions of every site</p>
-            </div>
-            <div className="bg-cream p-4">
-              <p className="font-display text-[26px] font-extrabold leading-none text-ink">100%</p>
-              <p className="mt-1.5 text-[10.5px] leading-tight text-slate">sample, clearly labelled</p>
-            </div>
+          <div className="ag-mini-stats">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </div>
+            ))}
           </div>
         }
       />
 
       <PortfolioGrid />
 
-      <section className="border-y border-line bg-cream py-16 md:py-24">
-        <div className="container-x">
-          <SectionHeading
-            index="01"
-            eyebrow="Basic vs Business Pro"
-            title="Same eye for design. Very different control."
-            description="Both versions are professionally designed. The difference is who updates the website after launch — us, or you through a dashboard."
-          />
+      <section className="ag-section ag-white">
+        <div className="ag-shell">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Basic vs Business Pro"
+              title="Same eye for design. Very different control."
+              description="Both versions are professionally designed. The difference is who updates the website after launch — us, or you through a dashboard."
+            />
+          </Reveal>
 
-          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          <div className="ag-split is-even" style={{ marginTop: 40 }}>
             <Reveal>
-              <article className="flex h-full flex-col rounded-2xl border border-line bg-paper p-6 md:p-8">
-                <div className="flex items-center justify-between">
-                  <span className="eyebrow text-slate">Basic website</span>
-                  <span className="rounded-full bg-white px-3 py-1 text-[10.5px] font-bold text-ink ring-1 ring-line">
-                    ₹5,999
-                  </span>
-                </div>
-                <h3 className="mt-4 font-display text-[22px] font-extrabold text-ink">
-                  A beautifully built five-page website.
-                </h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-slate">
-                  Best for businesses that want a credible online presence without
-                  managing content themselves. Send us an update and we make it.
-                </p>
-                <ul className="mt-6 space-y-2.5">
+              <article className="ag-pkg">
+                <h3 className="ag-pkg-name">Basic website</h3>
+                <p className="ag-pkg-label">A beautifully built five-page website.</p>
+                <p className="ag-pkg-price">₹5,999</p>
+                <p className="ag-pkg-note">One-time starting price</p>
+                <p className="ag-pkg-summary">{basicIncludes[0]}</p>
+                <ul className="ag-pkg-list">
                   {basicIncludes.map((item) => (
-                    <li key={item} className="flex gap-2.5 text-[12.5px] text-charcoal/80">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-electric" />
+                    <li key={item}>
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <path d="m3.5 8.4 2.9 2.8 6-6.4" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
                       {item}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto pt-7">
-                  <Link href="/demos/interior-designers/basic" className="btn btn-outline btn-sm">
+                <div className="ag-pkg-foot">
+                  <Link href="/demos/interior-designers/basic" className="ag-btn ag-btn-outline">
                     Open a Basic demo
                   </Link>
                 </div>
               </article>
             </Reveal>
 
-            <Reveal delay={70}>
-              <article className="flex h-full flex-col rounded-2xl border border-transparent bg-ink p-6 text-white md:p-8">
-                <div className="flex items-center justify-between">
-                  <span className="eyebrow text-lime">Business Pro</span>
-                  <span className="rounded-full bg-lime px-3 py-1 text-[10.5px] font-bold text-ink">
-                    ₹12,000
-                  </span>
-                </div>
-                <h3 className="mt-4 font-display text-[22px] font-extrabold">
-                  The same website, with a dashboard behind it.
-                </h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-white/55">
+            <Reveal delay={80}>
+              <article className="ag-pkg is-featured">
+                <span className="ag-pkg-badge">Most chosen</span>
+                <h3 className="ag-pkg-name">Business Pro</h3>
+                <p className="ag-pkg-label">The same website, with a dashboard behind it.</p>
+                <p className="ag-pkg-price">₹12,000</p>
+                <p className="ag-pkg-note">One-time starting price</p>
+                <p className="ag-pkg-summary">
                   Best for businesses whose content changes — new projects, rooms,
                   treatments, courses or prices — and who want to handle it
                   themselves.
                 </p>
-                <ul className="mt-6 space-y-2.5">
+                <ul className="ag-pkg-list">
                   {proIncludes.map((item) => (
-                    <li key={item} className="flex gap-2.5 text-[12.5px] text-white/80">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
+                    <li key={item}>
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <path d="m3.5 8.4 2.9 2.8 6-6.4" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
                       {item}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto pt-7">
-                  <Link href="/demos/interior-designers/pro/admin" className="btn btn-primary btn-sm">
+                <div className="ag-pkg-foot">
+                  <Link href="/demos/interior-designers/pro/admin" className="ag-btn ag-btn-violet">
                     Explore a Pro dashboard
                   </Link>
                 </div>
               </article>
             </Reveal>
+          </div>
+
+          <div className="ag-checks" style={{ marginTop: 28 }}>
+            <div className="ag-check">
+              <CheckIcon />
+              Both versions include the contact form, WhatsApp button and a demo
+              admin panel you can open.
+            </div>
           </div>
         </div>
       </section>

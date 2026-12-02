@@ -98,7 +98,7 @@ export default function AboutTeaser() {
                   href="/portfolio"
                   className="text-[12.5px] font-semibold text-ink underline decoration-lime decoration-[3px] underline-offset-4"
                 >
-                  See the website demos
+                  See the portfolio websites
                 </Link>
               </div>
             </Reveal>

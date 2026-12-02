@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import EnquiryPopup from "@/components/EnquiryPopup";
 import "./home-design.css";
 import DesignHeader from "@/components/design/DesignHeader";
 import DesignFooter from "@/components/design/DesignFooter";
@@ -15,7 +16,7 @@ import { packages, processSteps, testimonials, whyUs } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Website Design & Development for Indian Businesses",
   description:
-    "WEB GROW INDIA designs and builds professional websites for Indian businesses — business websites from ₹5,999, admin dashboards at ₹12,000 and custom builds. Published prices, demos you can open.",
+    "WEB GROW INDIA designs and builds professional websites for Indian businesses — business websites from ₹5,999, admin dashboards at ₹12,000 and custom builds. Published prices, portfolio you can open.",
   alternates: { canonical: "/" },
 };
 
@@ -85,6 +86,8 @@ const featuredDemos = [
   "dental-clinics",
   "hotels-resorts",
   "jewellery-boutiques",
+  "makeup-artists",
+  "real-estate",
 ]
   .map((slug) => industries.find((industry) => industry.slug === slug))
   .filter((industry): industry is (typeof industries)[number] => Boolean(industry));
@@ -128,7 +131,7 @@ const reasons = [
 const heroFacts = [
   { label: "Basic website", value: "₹5,999" },
   { label: "Business Pro", value: "₹12,000" },
-  { label: "Demo websites", value: "18" },
+  { label: "Portfolio websites", value: "18" },
 ];
 
 const reviewAverage = testimonials.length
@@ -173,10 +176,7 @@ export default function HomePage() {
                 </p>
 
                 <div className="ag-hero-actions">
-                  <Link href="/start-project" className="ag-btn ag-btn-violet">
-                    Get a free proposal
-                    <ArrowIcon />
-                  </Link>
+                  <EnquiryPopup className="ag-btn ag-btn-violet" label="Enquiry now" />
                   <a href="#packages" className="ag-btn ag-btn-glass">
                     <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
                       <path d="M5 3.2 12.5 8 5 12.8V3.2Z" />
@@ -233,7 +233,7 @@ export default function HomePage() {
 
                 <div className="ag-float-card ag-float-growth">
                   <span>
-                    <small>Demo websites</small>
+                    <small>Portfolio websites</small>
                     <strong>18 <em>across 9 industries</em></strong>
                   </span>
                 </div>
@@ -245,7 +245,7 @@ export default function HomePage() {
                 <strong>
                   <CountUp value={18} />
                 </strong>
-                <p>Demo websites built</p>
+                <p>Portfolio websites built</p>
               </div>
               <div className="ag-hero-stat">
                 <strong>
@@ -269,134 +269,57 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ---------------- story ---------------- */}
-        <section className="ag-section ag-story" id="about">
-          <div className="ag-shell ag-story-grid">
-            <Reveal>
-              <div className="ag-collage">
-                <span className="ag-dots" aria-hidden="true" />
-                <div className="ag-collage-main">
-                  <Image
-                    src="/design/hero.jpg"
-                    alt="The Web Grow India team working on a website layout"
-                    fill
-                    sizes="(max-width: 920px) 90vw, 45vw"
-                  />
-                </div>
-                <div className="ag-collage-small">
-                  <Image
-                    src="/design/insight-2.jpg"
-                    alt="Strategy session with wireframes on a glass wall"
-                    fill
-                    sizes="(max-width: 920px) 45vw, 22vw"
-                  />
-                </div>
-                <div className="ag-badge-years">
-                  <strong>₹5,999</strong>
-                  <span>Starting price</span>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={120}>
-              <span className="ag-eyebrow">Who we are</span>
-              <h2 className="ag-h2">Websites built around your business</h2>
-              <p className="ag-lede">
-                We are a two-partner studio. One of us leads design, the other
-                leads development, and both of us speak to clients. Every project
-                starts with a written scope and a published starting price, so
-                there are no surprises halfway through.
-              </p>
-
-              <div className="ag-checks">
-                {[
-                  "Design and development in the same team",
-                  "Built in Next.js — fast, and easy to extend later",
-                  "The domain, code and content stay in your name",
-                ].map((item) => (
-                  <div className="ag-check" key={item}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                      <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {item}
-                  </div>
-                ))}
-              </div>
-
-              <div className="ag-story-actions">
-                <Link href="/about" className="ag-btn ag-btn-outline">
-                  More about us
-                  <ArrowIcon />
-                </Link>
-                <div className="ag-story-metric">
-                  <div>
-                    <strong>18</strong>
-                    <span>Demo websites</span>
-                  </div>
-                </div>
-                <div className="ag-story-metric">
-                  <div>
-                    <strong>9</strong>
-                    <span>Industries covered</span>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ---------------- services ---------------- */}
-        <section className="ag-section ag-services" id="services">
+        {/* ---------------- benefits ---------------- */}
+        <section className="ag-section ag-benefits" id="benefits">
           <div className="ag-shell">
             <Reveal>
               <div className="ag-head-row">
                 <div>
-                  <span className="ag-eyebrow">What we do</span>
-                  <h2 className="ag-h2">Four services, done properly</h2>
+                  <span className="ag-eyebrow">Why a website</span>
+                  <h2 className="ag-h2">A website that works for your business, 24/7.</h2>
                 </div>
-                <Link href="/services" className="ag-btn ag-btn-outline ag-btn-sm">
-                  All services
-                  <ArrowIcon size={14} />
-                </Link>
               </div>
               <p className="ag-lede">
-                Websites, admin dashboards, online stores and custom features.
-                Each one covers a fixed list of work, and anything beyond it is
-                quoted before we start.
+                A professional website from WEB GROW INDIA helps you reach more
+                customers, build trust and grow sales — even while you sleep.
               </p>
             </Reveal>
 
-            <div className="ag-services-grid">
-              {serviceList.map((service, index) => {
-                const visual = serviceVisuals[service.slug];
-                return (
-                  <Reveal key={service.slug} delay={(index % 4) * 70} className="ag-cell">
-                    <Link
-                      href={`/services#${service.slug}`}
-                      className="ag-service"
-                      style={
-                        {
-                          "--sv-a": visual.gradient.split(", ")[0],
-                          "--sv-b": visual.gradient.split(", ")[1],
-                        } as CSSProperties
-                      }
-                    >
-                      <div className="ag-service-visual" aria-hidden="true">
-                        {visual.icon}
-                      </div>
-                      <div className="ag-service-body">
-                        <h3>{service.short}</h3>
-                        <p>{service.summary}</p>
-                        <span className="ag-service-price">{service.price}</span>
-                        <span className="ag-service-arrow">
-                          Explore service
-                          <ArrowIcon size={12} />
-                        </span>
-                      </div>
-                    </Link>
-                  </Reveal>
-                );
-              })}
+            <div className="ag-why-grid">
+              {[
+                {
+                  title: "Reach more customers",
+                  text: "Be found on Google and shared on WhatsApp by anyone, anytime.",
+                },
+                {
+                  title: "Build trust instantly",
+                  text: "A clean, professional site makes your business look credible from the first click.",
+                },
+                {
+                  title: "Sell & take inquiries 24/7",
+                  text: "Visitors can enquire or buy even when your shop is closed.",
+                },
+                {
+                  title: "Showcase your work",
+                  text: "Photos, services and testimonials in one place for customers to see.",
+                },
+                {
+                  title: "Save time on calls",
+                  text: "Answer common questions on the site instead of repeating them on the phone.",
+                },
+                {
+                  title: "Own your online presence",
+                  text: "Your domain, code and content stay in your name — no platform lock-in.",
+                },
+              ].map((item, index) => (
+                <Reveal key={item.title} delay={index * 90} className="ag-cell">
+                  <article className="ag-why-card">
+                    <span className="ag-why-num">{String(index + 1).padStart(2, "0")}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </article>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
@@ -475,15 +398,147 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ---------------- story ---------------- */}
+        <section className="ag-section ag-story" id="about">
+          <div className="ag-shell ag-story-grid">
+            <Reveal>
+              <div className="ag-collage">
+                <span className="ag-dots" aria-hidden="true" />
+                <div className="ag-collage-main">
+                  <Image
+                    src="/design/hero.jpg"
+                    alt="The Web Grow India team working on a website layout"
+                    fill
+                    sizes="(max-width: 920px) 90vw, 45vw"
+                  />
+                </div>
+                <div className="ag-collage-small">
+                  <Image
+                    src="/design/insight-2.jpg"
+                    alt="Strategy session with wireframes on a glass wall"
+                    fill
+                    sizes="(max-width: 920px) 45vw, 22vw"
+                  />
+                </div>
+                <div className="ag-badge-years">
+                  <strong>₹5,999</strong>
+                  <span>Starting price</span>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={120}>
+              <span className="ag-eyebrow">Who we are</span>
+              <h2 className="ag-h2">Websites built around your business</h2>
+              <p className="ag-lede">
+                We are a two-partner studio. One of us leads design, the other
+                leads development, and both of us speak to clients. Every project
+                starts with a written scope and a published starting price, so
+                there are no surprises halfway through.
+              </p>
+
+              <div className="ag-checks">
+                {[
+                  "Design and development in the same team",
+                  "Built in Next.js — fast, and easy to extend later",
+                  "The domain, code and content stay in your name",
+                ].map((item) => (
+                  <div className="ag-check" key={item}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                      <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {item}
+                  </div>
+                ))}
+              </div>
+
+              <div className="ag-story-actions">
+                <Link href="/about" className="ag-btn ag-btn-outline">
+                  More about us
+                  <ArrowIcon />
+                </Link>
+                <div className="ag-story-metric">
+                  <div>
+                    <strong>18</strong>
+                    <span>Portfolio websites</span>
+                  </div>
+                </div>
+                <div className="ag-story-metric">
+                  <div>
+                    <strong>9</strong>
+                    <span>Industries covered</span>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ---------------- services ---------------- */}
+        <section className="ag-section ag-services" id="services">
+          <div className="ag-shell">
+            <Reveal>
+              <div className="ag-head-row">
+                <div>
+                  <span className="ag-eyebrow">What we do</span>
+                  <h2 className="ag-h2">Four services, done properly</h2>
+                </div>
+                <Link href="/services" className="ag-btn ag-btn-outline ag-btn-sm">
+                  All services
+                  <ArrowIcon size={14} />
+                </Link>
+              </div>
+              <p className="ag-lede">
+                Websites, admin dashboards, online stores and custom features.
+                Each one covers a fixed list of work, and anything beyond it is
+                quoted before we start.
+              </p>
+            </Reveal>
+
+            <div className="ag-services-grid">
+              {serviceList.map((service, index) => {
+                const visual = serviceVisuals[service.slug];
+                return (
+                  <Reveal key={service.slug} delay={(index % 4) * 70} className="ag-cell">
+                    <Link
+                      href={`/services#${service.slug}`}
+                      className="ag-service"
+                      style={
+                        {
+                          "--sv-a": visual.gradient.split(", ")[0],
+                          "--sv-b": visual.gradient.split(", ")[1],
+                        } as CSSProperties
+                      }
+                    >
+                      <div className="ag-service-visual" aria-hidden="true">
+                        {visual.icon}
+                      </div>
+                      <div className="ag-service-body">
+                        <h3>{service.short}</h3>
+                        <p>{service.summary}</p>
+                        <span className="ag-service-price">{service.price}</span>
+                        <span className="ag-service-arrow">
+                          Explore service
+                          <ArrowIcon size={12} />
+                        </span>
+                      </div>
+                    </Link>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* ---------------- work ---------------- */}
         <section className="ag-section ag-work" id="work">
           <div className="ag-shell">
             <Reveal>
-              <span className="ag-eyebrow">Demo builds</span>
-              <h2 className="ag-h2">Eighteen demos. Nine industries.</h2>
+              <span className="ag-eyebrow">Portfolio builds</span>
+              <h2 className="ag-h2">Eighteen portfolio websites. Nine industries.</h2>
               <p className="ag-lede">
                 These are sample websites we designed to show the range of work —
-                not client projects. Every demo is clearly labelled, and each
+                not client projects. Every portfolio website is clearly labelled, and each
                 industry has both a Basic and a Business Pro version you can open.
               </p>
             </Reveal>
@@ -538,7 +593,7 @@ export default function HomePage() {
 
                     <div className="ag-work-meta">
                       <div>
-                        <small>Sample demo · {demo.shortName}</small>
+                        <small>Portfolio sample · {demo.shortName}</small>
                         <h3>{demo.brand}</h3>
                       </div>
                       <span className="ag-work-arrow" aria-hidden="true">
@@ -554,11 +609,11 @@ export default function HomePage() {
 
             <Reveal className="ag-work-foot">
               <p>
-                Business names and content inside the demos are fictional samples
+                Business names and content inside the portfolio websites are fictional samples
                 — they are illustrations of the work, not client websites.
               </p>
               <Link href="/portfolio" className="ag-btn ag-btn-outline ag-btn-sm">
-                Explore all 18 demos
+                Explore all 18 portfolio websites
                 <ArrowIcon size={14} />
               </Link>
             </Reveal>
@@ -647,7 +702,7 @@ export default function HomePage() {
                 <span className="ag-cta-orb" aria-hidden="true" />
                 <div>
                   <span className="ag-eyebrow ag-cta-eyebrow">Start a project</span>
-                  <h2>Open the demos, then tell us what you need.</h2>
+                  <h2>Open the portfolio, then tell us what you need.</h2>
                   <p>
                     Send your requirements and we will recommend the smallest
                     package that does the job, confirm the scope in writing, and
@@ -659,9 +714,7 @@ export default function HomePage() {
                     View our portfolio
                     <ArrowIcon />
                   </Link>
-                  <Link href="/start-project" className="ag-btn ag-btn-glass">
-                    Get a proposal
-                  </Link>
+                  <EnquiryPopup className="ag-btn ag-btn-glass" label="Enquiry now" />
                 </div>
               </div>
             </Reveal>
@@ -673,7 +726,7 @@ export default function HomePage() {
           <div className="ag-shell">
             <Reveal className="ag-partners-head">
               <h2>Nine industries, one approach</h2>
-              <p>Every demo is a complete website designed for one industry.</p>
+              <p>Every portfolio website is a complete website designed for one industry.</p>
             </Reveal>
           </div>
 
