@@ -423,6 +423,10 @@
 .ag-mobile-menu.is-open {
   max-height: 480px;
   opacity: 1;
+  background: rgba(10, 8, 24, 0.96);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-radius: 0 0 18px 18px;
 }
 
 .ag-mobile-menu nav {

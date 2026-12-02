@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { whatsappLink } from "@/lib/site";
 
 const WEBSITE_TYPE_OPTIONS = [
@@ -23,6 +24,7 @@ export default function EnquiryPopup({
   label?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -79,6 +81,10 @@ export default function EnquiryPopup({
   };
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
@@ -110,9 +116,10 @@ export default function EnquiryPopup({
         {label}
       </button>
 
-      {open ? (
-        <div
-          className="ag-modal-overlay"
+      {open && mounted
+        ? createPortal(
+            <div
+              className="ag-modal-overlay"
           role="dialog"
           aria-modal="true"
           onClick={() => setOpen(false)}
@@ -229,8 +236,10 @@ export default function EnquiryPopup({
               </form>
             )}
           </div>
-        </div>
-      ) : null}
+        </div>,
+        document.body,
+      )
+        : null}
     </>
   );
 }
