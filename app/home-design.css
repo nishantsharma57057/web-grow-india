@@ -210,6 +210,17 @@
   color: var(--ag-violet-deep);
 }
 
+.ag-btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 16px 34px -18px rgba(37, 211, 102, 0.9);
+}
+
+.ag-btn-whatsapp:hover {
+  background: #1ebe57;
+  box-shadow: 0 22px 40px -18px rgba(37, 211, 102, 0.85);
+}
+
 .ag-btn-sm {
   padding: 11px 18px;
   font-size: 12.5px;
@@ -3516,6 +3527,18 @@
 
 /* ---------- enquiry modal ---------- */
 .ag-modal-overlay {
+  --ag-ink: #0d0b1f;
+  --ag-ink-2: #161230;
+  --ag-violet: #6c4bff;
+  --ag-violet-2: #a58cff;
+  --ag-violet-deep: #4a2fd8;
+  --ag-lilac: #f1ecff;
+  --ag-paper: #f8f6ff;
+  --ag-white: #ffffff;
+  --ag-muted: #6b6786;
+  --ag-line: #e6e1f5;
+  --ag-mint: #b9f5d6;
+  --ag-radius: 26px;
   position: fixed;
   inset: 0;
   z-index: 100;
