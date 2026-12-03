@@ -203,8 +203,8 @@ export default function HomePage() {
               <div className="ag-hero-visual">
                 <figure className="ag-shot ag-shot-main">
                   <Image
-                    src="/design/hero.jpg"
-                    alt="Designers reviewing website layouts in a bright studio"
+                    src="/design/hero-team.jpg"
+                    alt="Indian business owner giving a thumbs up at his laptop, team working behind him"
                     fill
                     priority
                     sizes="(max-width: 920px) 70vw, 40vw"
@@ -213,8 +213,8 @@ export default function HomePage() {
 
                 <figure className="ag-shot ag-shot-small">
                   <Image
-                    src="/design/story.jpg"
-                    alt="Designer sketching wireframes at a desk"
+                    src="/design/hero-team-2.jpg"
+                    alt="Three Indian colleagues reviewing a website together on a laptop"
                     fill
                     sizes="(max-width: 920px) 30vw, 20vw"
                   />

@@ -716,6 +716,10 @@
   animation: ag-float 9s ease-in-out infinite;
 }
 
+.ag-hero .ag-shot-main img {
+  object-position: 76% center;
+}
+
 .ag-shot-small {
   left: 0;
   bottom: 22px;
@@ -1260,14 +1264,14 @@
   background: rgba(13, 11, 31, 0.06);
 }
 
-.ag-shot {
+.ag-browser .ag-shot {
   position: relative;
   aspect-ratio: 16 / 10.4;
   overflow: hidden;
   background: #f4f1ff;
 }
 
-.ag-shot img {
+.ag-browser .ag-shot img {
   object-fit: cover;
   object-position: top center;
 }
