@@ -7,6 +7,7 @@ import "./home-design.css";
 import DesignHeader from "@/components/design/DesignHeader";
 import DesignFooter from "@/components/design/DesignFooter";
 import ReviewCarousel, { Stars } from "@/components/design/ReviewCarousel";
+import ClientWork from "@/components/ClientWork";
 import CountUp from "@/components/design/CountUp";
 import Reveal from "@/components/Reveal";
 import { industries } from "@/lib/industries";
@@ -530,18 +531,19 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ---------------- live clients ---------------- */}
+        <ClientWork variant="home" />
+
         {/* ---------------- work ---------------- */}
         <section className="ag-section ag-work" id="work">
           <div className="ag-shell">
             <Reveal>
-              <span className="ag-eyebrow">Portfolio</span>
-              <h2 className="ag-h2">Seven live client websites. Nine industry designs.</h2>
+              <span className="ag-eyebrow">Designs by industry</span>
+              <h2 className="ag-h2">Nine industry designs, ready to adapt.</h2>
               <p className="ag-lede">
-                The first are real businesses — restaurants, a laptop store, an EV
-                dealer, a mithai shop, a production studio — each with a website that
-                is online right now. The second are the designs we keep ready for the
-                industries we work with most, written around what that industry's
-                customers actually ask before they buy.
+                These are the designs we keep ready for the industries we work with
+                most — each one written around what that industry&apos;s customers
+                actually ask before they buy, in a Basic and a Business Pro version.
               </p>
             </Reveal>
 

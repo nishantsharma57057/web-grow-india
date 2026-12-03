@@ -6,6 +6,7 @@ export type ClientSite = {
   location: string;
   summary: string;
   tags: string[];
+  image?: string;
 };
 
 export const clients: ClientSite[] = [
@@ -18,6 +19,7 @@ export const clients: ClientSite[] = [
     summary:
       "A restaurant site people can actually use at the table: the full menu with printed prices, dine-in pre-orders, table requests, and a separate enquiry route for birthdays and ring ceremonies in the party hall.",
     tags: ["Menu & pre-order", "Table requests", "Party hall enquiries"],
+    image: "/clients/aanch.jpg",
   },
   {
     name: "AMC Infotech Solution",
@@ -28,6 +30,7 @@ export const clients: ClientSite[] = [
     summary:
       "A live second-hand laptop inventory with Mac and Windows filters, a condition guide that answers the awkward questions before the visit, and a sell-your-laptop flow for people upgrading.",
     tags: ["Live inventory", "Condition guide", "Sell / exchange"],
+    image: "/clients/amc.jpg",
   },
   {
     name: "ATC Groups",
@@ -48,6 +51,7 @@ export const clients: ClientSite[] = [
     summary:
       "A sweet counter online. The full mithai menu with each sweet described, wedding gift boxes for shagun and baraat, the dining hall, and catering enquiries that scale from 200 to 2,000 guests.",
     tags: ["Mithai menu", "Wedding boxes", "Catering enquiries"],
+    image: "/clients/brijbhog.jpg",
   },
   {
     name: "Kusum Communications",
@@ -58,6 +62,7 @@ export const clients: ClientSite[] = [
     summary:
       "Nine production services, a project showcase, the founder's story and client reviews — put together so it can be sent to a brand before a pitch call instead of after.",
     tags: ["Service pages", "Project showcase", "Studio profile"],
+    image: "/clients/kusum.jpg",
   },
   {
     name: "UPSC Pe Charcha",
@@ -68,6 +73,7 @@ export const clients: ClientSite[] = [
     summary:
       "A reading-first exam site: articles filed under GS papers and sub-topics, previous-year paper solutions, and a layout built for long-form study notes on a phone at 11 pm.",
     tags: ["Article library", "Topic filing", "Pre 2026 solutions"],
+    image: "/clients/upsc.jpg",
   },
   {
     name: "Ohio",
