@@ -52,9 +52,9 @@ const sections = [
     ],
   },
   {
-    title: "7. Portfolio and demos",
+    title: "7. Portfolio and industry designs",
     body: [
-      "All industry demos on this website are sample designs. Business names, photographs, reviews and dashboard data shown inside them are fictional and exist only to demonstrate the packages. They are not real client websites or real customer records.",
+      "The industry designs on this website are sample designs. Business names, photographs, reviews and dashboard data shown inside them are written examples and exist only to demonstrate the packages. They are not real client websites or real customer records. Client websites listed under the portfolio are real businesses and link to their live domains.",
       "We may show completed client work in our portfolio unless you ask us not to.",
     ],
   },

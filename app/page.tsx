@@ -534,12 +534,14 @@ export default function HomePage() {
         <section className="ag-section ag-work" id="work">
           <div className="ag-shell">
             <Reveal>
-              <span className="ag-eyebrow">Portfolio builds</span>
-              <h2 className="ag-h2">Eighteen portfolio websites. Nine industries.</h2>
+              <span className="ag-eyebrow">Portfolio</span>
+              <h2 className="ag-h2">Seven live client websites. Nine industry designs.</h2>
               <p className="ag-lede">
-                These are sample websites we designed to show the range of work —
-                not client projects. Every portfolio website is clearly labelled, and each
-                industry has both a Basic and a Business Pro version you can open.
+                The first are real businesses — restaurants, a laptop store, an EV
+                dealer, a mithai shop, a production studio — each with a website that
+                is online right now. The second are the designs we keep ready for the
+                industries we work with most, written around what that industry's
+                customers actually ask before they buy.
               </p>
             </Reveal>
 
@@ -593,7 +595,7 @@ export default function HomePage() {
 
                     <div className="ag-work-meta">
                       <div>
-                        <small>Portfolio sample · {demo.shortName}</small>
+                        <small>Design · {demo.shortName}</small>
                         <h3>{demo.brand}</h3>
                       </div>
                       <span className="ag-work-arrow" aria-hidden="true">
@@ -609,11 +611,11 @@ export default function HomePage() {
 
             <Reveal className="ag-work-foot">
               <p>
-                Business names and content inside the portfolio websites are fictional samples
-                — they are illustrations of the work, not client websites.
+                Client websites link to their live domains. The industry designs are
+                clearly marked as illustrations, with sample names and content.
               </p>
               <Link href="/portfolio" className="ag-btn ag-btn-outline ag-btn-sm">
-                Explore all 18 portfolio websites
+                See all client work and designs
                 <ArrowIcon size={14} />
               </Link>
             </Reveal>

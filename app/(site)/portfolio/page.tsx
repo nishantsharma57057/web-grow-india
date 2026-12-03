@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import ClientWork from "@/components/ClientWork";
 import PortfolioGrid from "@/components/PortfolioGrid";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import { clients } from "@/lib/clients";
 
 export const metadata: Metadata = {
-  title: "Portfolio & Website Demos",
+  title: "Portfolio — Client Websites & Industry Designs",
   description:
-    "Eighteen realistic website demos across nine industries — interiors, makeup, real estate, dental clinics, weddings, photography, coaching, hospitality and jewellery. Explore Basic and Business Pro versions.",
+    "Live client websites we designed and built, plus nine industry-specific website designs for interiors, makeup, real estate, dental clinics, weddings, photography, coaching, hospitality and jewellery — each in a Basic and Business Pro version.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -31,10 +33,10 @@ const proIncludes = [
 ];
 
 const stats = [
-  { value: "18", label: "demo websites to explore" },
-  { value: "9", label: "industry-specific designs" },
-  { value: "2", label: "versions of every site" },
-  { value: "100%", label: "sample, clearly labelled" },
+  { value: String(clients.length), label: "client websites live" },
+  { value: "9", label: "industry designs" },
+  { value: "2", label: "versions of each" },
+  { value: "₹5,999", label: "starting price" },
 ];
 
 const CheckIcon = () => (
@@ -50,12 +52,12 @@ export default function PortfolioPage() {
         eyebrow="Portfolio"
         title={
           <>
-            Eighteen demos.
+            Websites running for real businesses.
             <br />
-            Nine very different businesses.
+            And designs for the ones that come next.
           </>
         }
-        description="Every demo below is a complete website designed for a specific industry — not a recoloured template. Open the Basic version to see the five-page website, or the Business Pro version to explore the admin dashboard."
+        description="This page has two halves. First, the client websites we built and still maintain — open any of them and you are looking at a live business. Below that, nine designs we made for industries we work with often, each written around the questions that industry's customers actually ask."
         aside={
           <div className="ag-mini-stats">
             {stats.map((stat) => (
@@ -67,6 +69,8 @@ export default function PortfolioPage() {
           </div>
         }
       />
+
+      <ClientWork />
 
       <PortfolioGrid />
 
@@ -100,7 +104,7 @@ export default function PortfolioPage() {
                 </ul>
                 <div className="ag-pkg-foot">
                   <Link href="/demos/interior-designers/basic" className="ag-btn ag-btn-outline">
-                    Open a Basic demo
+                    Open a Basic design
                   </Link>
                 </div>
               </article>
@@ -130,7 +134,7 @@ export default function PortfolioPage() {
                 </ul>
                 <div className="ag-pkg-foot">
                   <Link href="/demos/interior-designers/pro/admin" className="ag-btn ag-btn-violet">
-                    Explore a Pro dashboard
+                    Try a Pro dashboard
                   </Link>
                 </div>
               </article>
@@ -140,8 +144,8 @@ export default function PortfolioPage() {
           <div className="ag-checks" style={{ marginTop: 28 }}>
             <div className="ag-check">
               <CheckIcon />
-              Both versions include the contact form, WhatsApp button and a demo
-              admin panel you can open.
+              Both versions include the contact form, WhatsApp button and a working
+              admin panel you can open and click through yourself.
             </div>
           </div>
         </div>

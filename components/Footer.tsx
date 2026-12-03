@@ -137,9 +137,10 @@ export default function Footer() {
           </div>
         </div>
         <p className="mt-4 max-w-3xl text-[11.5px] leading-relaxed text-white/30">
-          Portfolio demos on this website are sample designs created by WEB GROW
-          INDIA for illustration. Business names, content and admin data shown
-          inside demos are fictional samples, not real client websites.
+          Client websites listed in our portfolio are real businesses and link to
+          their live domains. The industry designs are samples created by WEB GROW
+          INDIA for illustration — business names, content and admin data inside
+          them are written examples, not real client records.
         </p>
       </div>
     </footer>

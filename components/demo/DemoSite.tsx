@@ -42,7 +42,7 @@ export default function DemoSite({
           className="px-4 py-1.5 text-center text-[9px] font-medium tracking-[0.14em] uppercase"
           style={{ background: "var(--d-ink)", color: "var(--d-bg)" }}
         >
-          Demo website · {tier === "pro" ? "Business Pro with admin dashboard" : "Basic website"} ·
+          Website design · {tier === "pro" ? "Business Pro with admin dashboard" : "Basic website"} ·
           Sample content
         </div>
       ) : null}
@@ -77,9 +77,9 @@ export default function DemoSite({
                 {industry.brandNote}
               </p>
               <p className="mt-5 max-w-[280px] text-[10.5px] leading-relaxed" style={{ color: "var(--d-muted)", opacity: 0.7 }}>
-                This is a sample website created by WEB GROW INDIA to show the{" "}
+                A sample website designed by WEB GROW INDIA for the{" "}
                 {tier === "pro" ? "Business Pro" : "Basic"} package. All business
-                details are fictional.
+                details here are written examples.
               </p>
             </div>
 
@@ -143,7 +143,7 @@ export default function DemoSite({
             className="mt-10 flex flex-col gap-2 border-t pt-5 text-[10px] sm:flex-row sm:items-center sm:justify-between"
             style={{ borderColor: "var(--d-line)", color: "var(--d-muted)" }}
           >
-            <p>© {new Date().getFullYear()} {industry.brand} (demo). Sample content.</p>
+            <p>© {new Date().getFullYear()} {industry.brand} · sample content.</p>
             <Link href="/portfolio" className="font-semibold hover:opacity-70">
               Designed by WEB GROW INDIA →
             </Link>

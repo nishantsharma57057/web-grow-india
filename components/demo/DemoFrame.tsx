@@ -46,7 +46,7 @@ export default function DemoFrame({
 
           <div className="flex min-w-0 items-center gap-2">
             <span className="rounded-full bg-lime px-2 py-[3px] text-[9px] font-extrabold uppercase tracking-[0.1em] text-ink">
-              Demo
+              Design
             </span>
             <span className="truncate text-[11px] font-medium text-white/45">
               {industryName}
@@ -122,7 +122,7 @@ export default function DemoFrame({
               />
             </div>
             <p className="mt-4 text-center text-[10.5px] text-white/35">
-              Mobile preview · {tier === "pro" ? "Business Pro" : "Basic"} demo ·
+              Mobile preview · {tier === "pro" ? "Business Pro" : "Basic"} ·
               Sample content
             </p>
           </div>
@@ -133,9 +133,10 @@ export default function DemoFrame({
 
       <div className="border-t border-white/10 bg-[#080d1a] px-4 py-4 text-center">
         <p className="mx-auto max-w-3xl text-[10.5px] leading-relaxed text-white/35">
-          This is a demo website designed by WEB GROW INDIA. The business,
-          content, photographs and dashboard data shown are fictional samples
-          for illustration. Want a website like this for your business?{" "}
+          A website design by WEB GROW INDIA, built as a working sample for this
+          industry. The business, content, photographs and dashboard data are
+          written examples, not a real company. Want a website like this for
+          your business?{" "}
           <Link href={projectUrl} className="text-lime underline underline-offset-2">
             Start your project
           </Link>

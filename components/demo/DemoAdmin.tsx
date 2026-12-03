@@ -55,7 +55,7 @@ export default function DemoAdmin({ industry }: { industry: Industry }) {
   const signIn = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (email.trim().toLowerCase() !== DEMO_EMAIL || password !== DEMO_PASSWORD) {
-      setLoginError("Use the demo credentials shown below the form.");
+      setLoginError("Use the preview details shown below the form.");
       return;
     }
     setLoginError("");
@@ -95,8 +95,8 @@ export default function DemoAdmin({ industry }: { industry: Industry }) {
     setFormOpen(false);
     flash(
       editingIndex === null
-        ? "Sample item added to this demo table."
-        : "Sample item updated in this demo table.",
+        ? "Sample item added to this table."
+        : "Sample item updated in this table.",
     );
   };
 
@@ -152,15 +152,15 @@ export default function DemoAdmin({ industry }: { industry: Industry }) {
               {industry.brand}
             </span>
             <span className="rounded-full px-2 py-1 text-[8px] font-bold uppercase tracking-[0.1em]" style={{ background: "var(--d-surface)", color: "var(--d-muted)" }}>
-              Demo login
+              Preview login
             </span>
           </div>
           <h1 className="mt-4 text-[22px]" style={{ fontFamily: "var(--d-display)" }}>
             Admin sign in
           </h1>
           <p className="mt-1.5 text-[11px] leading-relaxed" style={{ color: "var(--d-muted)" }}>
-            This is a demonstration of the admin panel included with the Business
-            Pro package. No real business data is stored here.
+            A working preview of the admin panel included with the Business Pro
+            package. Nothing here is connected to a real business.
           </p>
 
           <form onSubmit={signIn} className="mt-5 space-y-3">
@@ -211,7 +211,7 @@ export default function DemoAdmin({ industry }: { industry: Industry }) {
             style={{ borderColor: "var(--d-line)", background: "var(--d-surface)", color: "var(--d-muted)" }}
           >
             <p className="font-semibold" style={{ color: "var(--d-ink)" }}>
-              Demo credentials
+              Preview login
             </p>
             <p className="mt-1 font-mono">{DEMO_EMAIL}</p>
             <p className="font-mono">{DEMO_PASSWORD}</p>
@@ -222,7 +222,7 @@ export default function DemoAdmin({ industry }: { industry: Industry }) {
             className="mt-4 block text-center text-[9.5px] underline underline-offset-2"
             style={{ color: "var(--d-muted)" }}
           >
-            ← Back to the demo website
+            ← Back to the website
           </Link>
         </div>
 
@@ -247,7 +247,7 @@ export default function DemoAdmin({ industry }: { industry: Industry }) {
               {industry.brand}
             </p>
             <p className="mt-0.5 text-[8.5px] uppercase tracking-[0.16em] text-white/35">
-              Admin dashboard · demo
+              Admin dashboard · preview
             </p>
           </div>
 
@@ -296,7 +296,7 @@ export default function DemoAdmin({ industry }: { industry: Industry }) {
               Sign out
             </button>
             <p className="mt-3 px-2 text-[8px] leading-relaxed text-white/25">
-              Demo mode · changes are not saved
+              Preview mode · changes are not saved
             </p>
           </div>
         </aside>
@@ -331,14 +331,14 @@ export default function DemoAdmin({ industry }: { industry: Industry }) {
                     {activeModule?.label}
                   </p>
                   <p className="text-[9.5px] text-[#5c6675]">
-                    Business Pro demo dashboard · sample data only
+                    Business Pro dashboard · sample data
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
                 <span className="hidden rounded-full bg-amber-100 px-2.5 py-1 text-[8.5px] font-bold uppercase tracking-[0.08em] text-amber-800 sm:block">
-                  Demo mode
+                  Preview
                 </span>
                 <span className="grid h-8 w-8 place-items-center rounded-full text-[10px] font-bold text-white" style={{ background: accentBg, color: "var(--d-accent-ink)" }}>
                   {industry.brand.slice(0, 1)}
@@ -580,8 +580,7 @@ export default function DemoAdmin({ industry }: { industry: Industry }) {
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/8 px-4 py-3">
                 <p className="text-[8.5px] leading-relaxed text-[#9aa2ae]">
-                  Demo dashboard · sample content for {industry.brand} · no real
-                  customer data
+                  Preview dashboard · sample content for {industry.brand}
                 </p>
                 <span className="rounded-full bg-[#fdf2d7] px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.06em] text-[#92640a]">
                   Not connected

@@ -151,7 +151,7 @@ function HomeSections({ industry, tier }: { industry: Industry; tier: Tier }) {
 function ContactDetails({ industry }: { industry: Industry }) {
   return (
     <div className="space-y-6">
-      <SectionHead kicker="Visit or call" title="We would love to hear from you." text="This is a demo contact page — the details below are fictional samples." />
+      <SectionHead kicker="Visit or call" title="We would love to hear from you." text="A sample contact page — the details below are written examples." />
       <dl className="divide-y" style={{ borderColor: "var(--d-line)" }}>
         {[
           ["Phone", industry.contact.phone],
@@ -252,7 +252,7 @@ function DemoContent({
   if (kind === "team") {
     return (
       <>
-        <PageHeader kicker="Our people" title={page.label} text="Sample profiles of the team behind the demo website." />
+        <PageHeader kicker="Our people" title={page.label} text="Sample profiles of the team behind this website design." />
         <TeamSection industry={industry} tier={tier} title={page.label} kicker="Profiles" />
         <CtaSection industry={industry} tier={tier} />
       </>
@@ -298,14 +298,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { industry: slug, tier, page } = await params;
   const industry = getIndustry(slug);
-  if (!industry || !isTier(tier)) return { title: "Demo not found" };
+  if (!industry || !isTier(tier)) return { title: "Page not found" };
 
   const pageLabel = page?.[0]
-    ? industry.pages.find((item) => item.slug === page[0])?.label ?? "Demo"
+    ? industry.pages.find((item) => item.slug === page[0])?.label ?? "Overview"
     : "Home";
 
   return {
-    title: `${industry.name} — ${tier === "pro" ? "Business Pro" : "Basic"} website demo (${pageLabel})`,
+    title: `${industry.name} — ${tier === "pro" ? "Business Pro" : "Basic"} website design (${pageLabel})`,
     description: `${industry.description} Sample ${tier === "pro" ? "admin-managed" : "portfolio"} website design by WEB GROW INDIA.`,
     alternates: { canonical: `/demos/${slug}/${tier}` },
   };

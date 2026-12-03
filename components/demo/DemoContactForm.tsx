@@ -56,10 +56,10 @@ export default function DemoContactForm({ serviceOptions }: { serviceOptions: st
           </svg>
         </span>
         <h3 className="mt-4 text-[18px]" style={{ fontFamily: "var(--d-display)", color: "var(--d-ink)" }}>
-          Form validated — nothing was sent.
+          Your details check out — nothing was sent.
         </h3>
         <p className="mt-2 text-[11.5px] leading-[1.8]" style={{ color: "var(--d-muted)" }}>
-          This is a demo website, so the inquiry was not delivered. In the live
+          This is a sample website, so the inquiry was not delivered. In the live
           version, {values.name.split(" ")[0] || "your"} inquiry would be saved in
           the admin dashboard and emailed to the business owner.
         </p>
@@ -72,7 +72,7 @@ export default function DemoContactForm({ serviceOptions }: { serviceOptions: st
           className="mt-5 px-4 py-2 text-[10px] font-semibold"
           style={{ background: "var(--d-ink)", color: "var(--d-bg)", borderRadius: "var(--d-radius)" }}
         >
-          Try the demo again
+          Try the form again
         </button>
       </div>
     );
@@ -93,7 +93,7 @@ export default function DemoContactForm({ serviceOptions }: { serviceOptions: st
           className="rounded-full px-2 py-1 text-[8.5px] font-bold uppercase tracking-[0.1em]"
           style={{ background: "var(--d-surface)", color: "var(--d-accent)" }}
         >
-          Demo form
+          Sample form
         </span>
       </div>
 
@@ -190,7 +190,7 @@ export default function DemoContactForm({ serviceOptions }: { serviceOptions: st
         Submit inquiry
       </button>
       <p className="mt-2.5 text-[9px] leading-relaxed" style={{ color: "var(--d-muted)" }}>
-        Demo only — this form validates input but does not send or store
+        Sample only — this form validates input but does not send or store
         anything. Live websites save every inquiry to the admin dashboard.
       </p>
     </form>

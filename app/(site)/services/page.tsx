@@ -26,9 +26,9 @@ const CheckIcon = () => (
 );
 
 const demoLink: Record<string, { href: string; label: string }> = {
-  "business-websites": { href: "/demos/interior-designers/basic", label: "See a demo" },
+  "business-websites": { href: "/demos/interior-designers/basic", label: "View a design" },
   "admin-dashboards": { href: "/demos/dental-clinics/pro/admin", label: "See the dashboard" },
-  ecommerce: { href: "/demos/jewellery-boutiques/pro", label: "See a boutique demo" },
+  ecommerce: { href: "/demos/jewellery-boutiques/pro", label: "View the boutique design" },
 };
 
 export default function ServicesPage() {

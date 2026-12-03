@@ -55,7 +55,7 @@ const principles = [
   },
   {
     title: "No fake proof",
-    text: "No invented client counts, awards or testimonials. The demos are labelled as demos.",
+    text: "No invented client counts, awards or testimonials. Industry designs are labelled as illustrations, and client work links to a live website.",
   },
   {
     title: "Clear pricing",
@@ -172,7 +172,7 @@ export default function AboutPage() {
               <div className="ag-story-metric">
                 <div>
                   <strong>18</strong>
-                  <span>Demo websites</span>
+                  <span>Industry designs</span>
                 </div>
               </div>
             </div>
@@ -264,7 +264,7 @@ export default function AboutPage() {
                 </ul>
                 <div className="ag-actions" style={{ marginTop: 22 }}>
                   <Link href="/portfolio" className="ag-btn ag-btn-outline ag-btn-sm">
-                    Browse the demos
+                    Browse the portfolio
                     <ArrowIcon />
                   </Link>
                 </div>

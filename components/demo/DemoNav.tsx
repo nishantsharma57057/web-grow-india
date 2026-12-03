@@ -69,7 +69,7 @@ export default function DemoNav({
           ) : null}
         </Link>
 
-        <nav aria-label="Demo navigation" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Website navigation" className="hidden items-center gap-6 md:flex">
           {allPages.map((page) => (
             <Link
               key={page.slug || "home"}
@@ -114,7 +114,7 @@ export default function DemoNav({
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="demo-mobile-menu"
-            aria-label={open ? "Close demo menu" : "Open demo menu"}
+            aria-label={open ? "Close menu" : "Open menu"}
             className="grid h-9 w-9 place-items-center md:hidden"
             style={{ color: "var(--d-ink)" }}
           >
@@ -142,7 +142,7 @@ export default function DemoNav({
           className="border-t md:hidden"
           style={{ borderColor: "var(--d-line)", background: "var(--d-bg)" }}
         >
-          <nav className="container-d flex flex-col py-2" aria-label="Demo mobile navigation">
+          <nav className="container-d flex flex-col py-2" aria-label="Mobile navigation">
             {allPages.map((page) => (
               <Link
                 key={page.slug || "home"}
