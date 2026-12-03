@@ -3974,24 +3974,6 @@
   background: linear-gradient(180deg, var(--ag-paper) 0%, #ffffff 100%);
 }
 
-/* enquiry + whatsapp split bar */
-.ag-pkg-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: 30px;
-  border: 1px solid var(--ag-line);
-  border-radius: 22px;
-  padding: 16px 18px;
-  background: #fff;
-  box-shadow: 0 30px 60px -52px rgba(41, 20, 110, 0.6);
-}
-
-.ag-pkg-cta .ag-btn {
-  justify-content: center;
-}
-
 @media (max-width: 700px) {
   .ag-client-body {
     padding: 18px 18px 16px;
@@ -4001,12 +3983,4 @@
     margin-top: 28px;
   }
 
-  .ag-pkg-cta {
-    flex-direction: column-reverse;
-    gap: 10px;
-  }
-
-  .ag-pkg-cta .ag-btn {
-    width: 100%;
-  }
 }
