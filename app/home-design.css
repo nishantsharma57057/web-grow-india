@@ -1260,6 +1260,18 @@
   background: rgba(13, 11, 31, 0.06);
 }
 
+.ag-shot {
+  position: relative;
+  aspect-ratio: 16 / 10.4;
+  overflow: hidden;
+  background: #f4f1ff;
+}
+
+.ag-shot img {
+  object-fit: cover;
+  object-position: top center;
+}
+
 .ag-mock {
   position: relative;
   aspect-ratio: 16 / 10.4;

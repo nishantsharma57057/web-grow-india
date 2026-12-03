@@ -558,40 +558,13 @@ export default function HomePage() {
                         <i />
                         <span />
                       </div>
-                      <div
-                        className="ag-mock"
-                        style={{ "--accent": demo.theme.accent } as CSSProperties}
-                        aria-hidden="true"
-                      >
-                        <div className="ag-mock-top">
-                          <span className="ag-mock-logo">
-                            <i />
-                            {demo.brand.split(" ")[0]}
-                          </span>
-                          <span className="ag-mock-nav">
-                            <i />
-                            <i />
-                            <i />
-                          </span>
-                        </div>
-                        <div className="ag-mock-hero">
-                          <div className="ag-mock-lines">
-                            <b />
-                            <b />
-                            <b />
-                            <span />
-                            <div className="ag-mock-cta">
-                              <i />
-                              <i />
-                            </div>
-                          </div>
-                          <div className="ag-mock-art" />
-                        </div>
-                        <div className="ag-mock-strip">
-                          <i />
-                          <i />
-                          <i />
-                        </div>
+                      <div className="ag-shot">
+                        <Image
+                          src={`/demos/shots/${demo.slug}.jpg`}
+                          alt={`Home page of the ${demo.name} website design`}
+                          fill
+                          sizes="(max-width: 700px) 92vw, (max-width: 900px) 84vw, 560px"
+                        />
                       </div>
                     </div>
 
