@@ -52,16 +52,6 @@ export default function ClientWork({ variant = "full", perPage = 6 }: ClientWork
                   : "Real businesses. Real websites. Running today."}
               </h2>
             </div>
-            <div className="ag-mini-stats is-light" style={{ minWidth: 240 }}>
-              <div>
-                <strong>{clients.length}</strong>
-                <span>client websites live</span>
-              </div>
-              <div>
-                <strong>100%</strong>
-                <span>online and maintained by us</span>
-              </div>
-            </div>
           </div>
           <p className="ag-lede">
             These are not mockups. Every website below belongs to a business we

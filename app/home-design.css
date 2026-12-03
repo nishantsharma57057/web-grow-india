@@ -2694,6 +2694,26 @@
   border-color: var(--ag-line);
 }
 
+/* enquiry + WhatsApp sit side by side, each covering half the card width */
+.ag-pkg-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* cards in a two-column split share one height, so both footers line up */
+.ag-split.is-even.ag-split-cards {
+  align-items: stretch;
+}
+
+.ag-split-cards > * {
+  display: flex;
+}
+
+.ag-split-cards > * > * {
+  width: 100%;
+}
+
 .ag-pkg-more {
   text-align: center;
   font-size: 11.5px;
@@ -3654,6 +3674,11 @@
    ============================================================ */
 .ag-clients {
   background: linear-gradient(180deg, #ffffff 0%, #f7f4ff 100%);
+}
+
+/* with the stats card gone, the intro runs the full width of the section */
+.ag-clients .ag-lede {
+  max-width: none;
 }
 
 .ag-client-grid {

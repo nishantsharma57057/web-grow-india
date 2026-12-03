@@ -92,7 +92,7 @@ export default function PortfolioPage() {
             />
           </Reveal>
 
-          <div className="ag-split is-even" style={{ marginTop: 40 }}>
+          <div className="ag-split is-even ag-split-cards" style={{ marginTop: 40 }}>
             <Reveal>
               <article className="ag-pkg">
                 <h3 className="ag-pkg-name">Basic website</h3>
@@ -114,8 +114,10 @@ export default function PortfolioPage() {
                   <Link href="/demos/interior-designers/basic" className="ag-btn ag-btn-outline">
                     Open a Basic design
                   </Link>
-                  <EnquiryNow />
-                  <WhatsAppUs />
+                  <div className="ag-pkg-actions">
+                    <EnquiryNow />
+                    <WhatsAppUs />
+                  </div>
                 </div>
               </article>
             </Reveal>
@@ -146,8 +148,10 @@ export default function PortfolioPage() {
                   <Link href="/demos/interior-designers/pro/admin" className="ag-btn ag-btn-violet">
                     Try a Pro dashboard
                   </Link>
-                  <EnquiryNow />
-                  <WhatsAppUs />
+                  <div className="ag-pkg-actions">
+                    <EnquiryNow />
+                    <WhatsAppUs />
+                  </div>
                 </div>
               </article>
             </Reveal>

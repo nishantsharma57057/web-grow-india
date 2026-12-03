@@ -407,16 +407,16 @@ export default function HomePage() {
                 <span className="ag-dots" aria-hidden="true" />
                 <div className="ag-collage-main">
                   <Image
-                    src="/design/hero.jpg"
-                    alt="The Web Grow India team working on a website layout"
+                    src="/design/story-team.jpg"
+                    alt="Indian web designers reviewing a client website together on a studio monitor"
                     fill
                     sizes="(max-width: 920px) 90vw, 45vw"
                   />
                 </div>
                 <div className="ag-collage-small">
                   <Image
-                    src="/design/insight-2.jpg"
-                    alt="Strategy session with wireframes on a glass wall"
+                    src="/design/story-team-2.jpg"
+                    alt="Two Indian colleagues planning a website layout with wireframes and a laptop"
                     fill
                     sizes="(max-width: 920px) 45vw, 22vw"
                   />
