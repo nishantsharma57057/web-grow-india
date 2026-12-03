@@ -2669,6 +2669,13 @@
 .ag-pkg-foot .ag-btn {
   width: 100%;
   justify-content: center;
+  /* keep link and button variants the same height, icon or not */
+  border: 1px solid transparent;
+  min-height: 46px;
+}
+
+.ag-pkg-foot .ag-btn-outline {
+  border-color: var(--ag-line);
 }
 
 .ag-pkg-more {
