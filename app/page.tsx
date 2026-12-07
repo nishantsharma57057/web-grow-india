@@ -197,7 +197,10 @@ export default function HomePage() {
                 </span>
 
                 <h1>
-                  Website Design in India, <em>Built to Grow Your Business</em>
+                  Website Design in India,{" "}
+                  <em>
+                    Built to Grow <span>Your Business</span>
+                  </em>
                 </h1>
 
                 <p>
