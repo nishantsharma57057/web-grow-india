@@ -77,7 +77,7 @@ export default function DemoSite({
                 {industry.brandNote}
               </p>
               <p className="mt-5 max-w-[280px] text-[10.5px] leading-relaxed" style={{ color: "var(--d-muted)", opacity: 0.7 }}>
-                A sample website designed by WEB GROW INDIA for the{" "}
+                A sample website designed by Grow Online India for the{" "}
                 {tier === "pro" ? "Business Pro" : "Basic"} package. All business
                 details here are written examples.
               </p>
@@ -145,7 +145,7 @@ export default function DemoSite({
           >
             <p>© {new Date().getFullYear()} {industry.brand} · sample content.</p>
             <Link href="/portfolio" className="font-semibold hover:opacity-70">
-              Designed by WEB GROW INDIA →
+              Designed by Grow Online India →
             </Link>
           </div>
         </div>

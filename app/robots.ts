@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/admin/", "/api/"],
       },
     ],
-    sitemap: "https://webgrowindia.in/sitemap.xml",
+    sitemap: "https://growonlineindia.in/sitemap.xml",
   };
 }

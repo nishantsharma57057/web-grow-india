@@ -1,13 +1,29 @@
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://growonlineindia.in";
+
 export const site = {
-  name: "WEB GROW INDIA",
-  wordmark: { top: "WEB GROW", bottom: "INDIA" },
+  name: "Grow Online India",
+  legalName: "Grow Online India",
+  wordmark: { top: "GROW ONLINE", bottom: "INDIA" },
   tagline: "Your Business Deserves a Better Website.",
   description:
-    "We design and build professional websites for Indian businesses — clear packages, honest pricing and a direct line to the people writing your code.",
+    "Grow Online India is a website design and development company for Indian businesses — business websites from ₹5,999, admin dashboards at ₹12,000 and e-commerce builds from ₹12,000.",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 98765 43210",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@webgrowindia.in",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@growonlineindia.in",
   location: "Remote-first studio · Serving businesses across India",
+  areaServed: [
+    "Delhi NCR",
+    "Mumbai",
+    "Bengaluru",
+    "Hyderabad",
+    "Pune",
+    "Jaipur",
+    "Ahmedabad",
+    "Chandigarh",
+    "Lucknow",
+    "Indore",
+  ],
   hours: "Mon – Sat · 10:00 AM to 7:00 PM IST",
   // Replace these placeholder destinations with the real business profiles.
   socials: [
@@ -20,8 +36,23 @@ export const site = {
 export const whatsappLink = (message?: string) =>
   `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
     message ||
-      "Hi WEB GROW INDIA, I would like to know more about getting a website for my business.",
+      "Hi Grow Online India, I would like to know more about getting a website for my business.",
   )}`;
+
+export const seoKeywords = [
+  "website design company in India",
+  "website development company India",
+  "affordable website design India",
+  "website design price in India",
+  "business website packages India",
+  "website with admin dashboard",
+  "ecommerce website development India",
+  "small business website India",
+  "website designer near me",
+  "professional website for Indian business",
+  "portfolio website design India",
+  "website redesign India",
+];
 
 export const nav = [
   { label: "Home", href: "/" },
@@ -242,4 +273,60 @@ export const inquiryPackages = [
   "Business Pro Website — ₹12,000",
   "E-commerce & Custom — ₹12,000 – ₹15,000",
   "Not sure yet",
+];
+
+export type Faq = { q: string; a: string };
+
+// Written to answer the questions people actually type into Google, ChatGPT and
+// Perplexity before they buy a website. Every answer states a real price or a
+// real limit — no invented statistics. The homepage renders this list and the
+// same array feeds the FAQPage structured data.
+export const homeFaqs: Faq[] = [
+  {
+    q: "How much does a website cost in India?",
+    a: "A complete five-page business website from Grow Online India costs ₹5,999 as a one-time starting price. A website with an admin dashboard costs ₹12,000, and e-commerce or custom builds are quoted between ₹12,000 and ₹15,000 after the scope is agreed. Domain and hosting are billed separately at actual cost.",
+  },
+  {
+    q: "What is included in the ₹5,999 website package?",
+    a: "The Basic package includes up to five pages, a custom mobile-first design, a contact form, WhatsApp and Google Maps integration, social links, basic on-page SEO, speed optimisation and help connecting your domain and hosting. There is no hidden charge for design revisions within the agreed scope.",
+  },
+  {
+    q: "How long does it take to build a website?",
+    a: "A five-page website is typically ready in about a week once your content and photographs are in hand. A Business Pro website with an admin dashboard or an e-commerce build takes longer, and the exact timeline is confirmed in writing before work begins.",
+  },
+  {
+    q: "Will my website rank on Google?",
+    a: "Every website we build ships with clean, search-friendly foundations: fast loading pages, proper headings, page titles and descriptions, mobile-friendly layouts, a sitemap and structured data. Ranking for competitive keywords also depends on content, reviews and time, so we set up the technical base and tell you honestly what else is needed — we do not promise a number one position.",
+  },
+  {
+    q: "Can I update the website myself after launch?",
+    a: "Yes. The Business Pro package includes a secure admin dashboard for editing pages, services, galleries, products and inquiries without a developer. The Basic package is a static website, so small content changes are handled by us on request.",
+  },
+  {
+    q: "Do you build online stores and payment gateways?",
+    a: "Yes. The E-commerce & Custom package covers a product catalogue, shopping cart, online ordering, product and order management, customer management and payment gateway integration, with a fixed quote agreed before development.",
+  },
+  {
+    q: "Who owns the website, domain and content?",
+    a: "You do. Once the project is complete and paid for, the design, code and content belong to you, and the domain is registered in your own name. We do not lock clients into a proprietary platform.",
+  },
+  {
+    q: "Do you work with businesses outside your city?",
+    a: "Yes. We work remotely with businesses across India — Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Jaipur, Ahmedabad, Chandigarh and smaller cities too. Calls, WhatsApp and screen sharing cover everything a physical meeting would.",
+  },
+];
+
+export const serviceAreas = [
+  "Delhi NCR",
+  "Mumbai",
+  "Bengaluru",
+  "Hyderabad",
+  "Pune",
+  "Jaipur",
+  "Ahmedabad",
+  "Chandigarh",
+  "Lucknow",
+  "Indore",
+  "Kolkata",
+  "Chennai",
 ];

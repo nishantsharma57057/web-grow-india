@@ -6,13 +6,30 @@ import ComparisonTable from "@/components/ComparisonTable";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import JsonLd from "@/components/JsonLd";
 import { whatsappLink } from "@/lib/site";
+import { faqSchema, priceListSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Website Packages & Pricing",
+  title: "Website Design Price in India — Packages from ₹5,999",
   description:
-    "Transparent website pricing for Indian businesses: Basic website from ₹5,999, Business Pro with admin dashboard at ₹12,000, and e-commerce or custom builds from ₹12,000 to ₹15,000.",
+    "Website design price in India with nothing hidden: a five-page business website from ₹5,999, a website with an admin dashboard at ₹12,000, and e-commerce or custom builds from ₹12,000 to ₹15,000.",
+  keywords: [
+    "website design price in India",
+    "website packages India",
+    "affordable website design India",
+    "business website cost India",
+    "website with admin dashboard price",
+    "ecommerce website cost India",
+  ],
   alternates: { canonical: "/pricing" },
+  openGraph: {
+    title: "Website Packages & Pricing — Grow Online India",
+    description:
+      "Basic website ₹5,999 · Business Pro with admin dashboard ₹12,000 · E-commerce and custom builds ₹12,000–₹15,000. One-time prices, written scope.",
+    url: "/pricing",
+    type: "website",
+  },
 };
 
 const faqs = [
@@ -57,6 +74,7 @@ const includedAlways = [
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={[priceListSchema(), faqSchema(faqs)]} />
       <PageHero
         eyebrow="Pricing"
         title={
@@ -135,7 +153,7 @@ export default function PricingPage() {
             </p>
             <a
               href={whatsappLink(
-                "Hi WEB GROW INDIA, I have a question about website packages and pricing.",
+                "Hi Grow Online India, I have a question about website packages and pricing.",
               )}
               target="_blank"
               rel="noopener noreferrer"

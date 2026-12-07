@@ -5,10 +5,23 @@ import Reveal from "@/components/Reveal";
 import { inquiryPackages, processSteps, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Get a Website — Project Inquiry",
+  title: "Get a Website — Start Your Project from ₹5,999",
   description:
-    "Start a website project with WEB GROW INDIA. Share your business details, website type and preferred package, and we will reply with a clear recommendation and fixed price.",
+    "Start a website project with Grow Online India. Share your business details, website type and preferred package, and we will reply within one working day with a clear recommendation and a fixed price from ₹5,999.",
+  keywords: [
+    "get a website built India",
+    "website design booking India",
+    "website project enquiry",
+    "business website from 5999",
+  ],
   alternates: { canonical: "/start-project" },
+  openGraph: {
+    title: "Start a Website Project — Grow Online India",
+    description:
+      "Tell us what your business needs and get a recommendation with a fixed price from ₹5,999. Nothing is charged until you approve the quote.",
+    url: "/start-project",
+    type: "website",
+  },
 };
 
 export default function StartProjectPage() {
@@ -27,7 +40,7 @@ export default function StartProjectPage() {
         aside={
           <a
             href={whatsappLink(
-              "Hi WEB GROW INDIA, I want to get a website built for my business. Here are my requirements:",
+              "Hi Grow Online India, I want to get a website built for my business. Here are my requirements:",
             )}
             target="_blank"
             rel="noopener noreferrer"

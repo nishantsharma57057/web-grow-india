@@ -12,13 +12,42 @@ import CountUp from "@/components/design/CountUp";
 import Reveal from "@/components/Reveal";
 import { industries } from "@/lib/industries";
 import { services as serviceList } from "@/lib/services";
-import { packages, processSteps, testimonials, whyUs } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { faqSchema, priceListSchema } from "@/lib/schema";
+import {
+  homeFaqs,
+  packages,
+  processSteps,
+  serviceAreas,
+  testimonials,
+  whyUs,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Website Design & Development for Indian Businesses",
+  title: {
+    absolute:
+      "Grow Online India — Website Design Company in India from ₹5,999",
+  },
   description:
-    "WEB GROW INDIA designs and builds professional websites for Indian businesses — business websites from ₹5,999, admin dashboards at ₹12,000 and custom builds. Published prices, portfolio you can open.",
+    "Grow Online India designs and builds professional websites for Indian businesses — business websites from ₹5,999, websites with an admin dashboard at ₹12,000 and e-commerce stores from ₹12,000. Published prices, fixed scope, fast delivery.",
+  keywords: [
+    "website design company in India",
+    "website development company India",
+    "affordable website design India",
+    "website design price in India",
+    "business website packages India",
+    "website with admin dashboard",
+    "ecommerce website development India",
+    "small business website India",
+  ],
   alternates: { canonical: "/" },
+  openGraph: {
+    title: "Website Design Company in India — Websites from ₹5,999",
+    description:
+      "Business websites from ₹5,999, admin dashboards at ₹12,000 and online stores from ₹12,000. Fixed scope, published prices, built for Indian businesses.",
+    url: "/",
+    type: "website",
+  },
 };
 
 const ArrowIcon = ({ size = 15 }: { size?: number }) => (
@@ -148,6 +177,8 @@ export default function HomePage() {
       <DesignHeader />
 
       <main id="main">
+        <JsonLd data={[faqSchema(), priceListSchema()]} />
+
         {/* ---------------- hero ---------------- */}
         <section className="ag-hero">
           <div className="ag-hero-grid" aria-hidden="true" />
@@ -160,18 +191,18 @@ export default function HomePage() {
                 <span className="ag-hero-tag">
                   <b>
                     <span className="ag-pulse" />
-                    Studio
+                    Website design studio · India
                   </b>
                   Two partners · published starting prices
                 </span>
 
                 <h1>
-                  Websites, Dashboards &amp; <em>Online Stores</em> For Your
-                  Business
+                  Website Design in India, <em>Built to Grow Your Business</em>
                 </h1>
 
                 <p>
-                  We design and build websites for Indian businesses — clear
+                  Grow Online India designs and builds fast, mobile-first
+                  business websites, admin dashboards and online stores — clear
                   packages from ₹5,999, fixed scope in writing, and a direct line
                   to the two people doing the work.
                 </p>
@@ -196,7 +227,9 @@ export default function HomePage() {
                 </div>
                 <p className="ag-hero-note">
                   One-time starting prices. Domain, hosting and paid third-party
-                  services are billed separately at cost.
+                  services are billed separately at cost. Working with businesses
+                  in Delhi NCR, Mumbai, Bengaluru, Jaipur, Pune, Hyderabad and
+                  across India.
                 </p>
               </div>
 
@@ -281,8 +314,10 @@ export default function HomePage() {
                 </div>
               </div>
               <p className="ag-lede">
-                A professional website from WEB GROW INDIA helps you reach more
-                customers, build trust and grow sales — even while you sleep.
+                A professional website from Grow Online India helps you get found
+                on Google, build trust and sell more — even while you sleep. Every
+                site is designed mobile-first, loaded with on-page SEO and built
+                to turn visitors into enquiries and orders.
               </p>
             </Reveal>
 
@@ -340,9 +375,9 @@ export default function HomePage() {
                 </Link>
               </div>
               <p className="ag-lede">
-                Prices are published, not quoted after a sales call. Pick the
-                smallest package that does the job — we will say so if that is
-                the ₹5,999 one.
+                Website design prices in India are usually hidden behind a sales
+                call. Ours are published: pick the smallest package that does the
+                job — we will say so if that is the ₹5,999 one.
               </p>
             </Reveal>
 
@@ -432,10 +467,11 @@ export default function HomePage() {
               <span className="ag-eyebrow">Who we are</span>
               <h2 className="ag-h2">Websites built around your business</h2>
               <p className="ag-lede">
-                We are a two-partner studio. One of us leads design, the other
-                leads development, and both of us speak to clients. Every project
-                starts with a written scope and a published starting price, so
-                there are no surprises halfway through.
+                Grow Online India is a website design company in India run by two
+                partners. One of us leads design, the other leads development,
+                and both of us speak to clients. Every project starts with a
+                written scope and a published starting price, so there are no
+                surprises halfway through.
               </p>
 
               <div className="ag-checks">
@@ -666,6 +702,55 @@ export default function HomePage() {
                   </article>
                 </Reveal>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------- faq ---------------- */}
+        <section className="ag-section ag-white" id="faq">
+          <div className="ag-shell">
+            <div className="ag-split">
+              <Reveal>
+                <div className="ag-sticky">
+                  <span className="ag-eyebrow">Website questions, answered</span>
+                  <h2 className="ag-h2">What you need to know before you buy.</h2>
+                  <p className="ag-lede">
+                    Straight answers on website cost in India, delivery time,
+                    SEO, ownership and payments. If your question is not here,
+                    ask us on WhatsApp — you will get a real answer, not a sales
+                    call.
+                  </p>
+                  <div className="ag-actions">
+                    <Link href="/pricing" className="ag-btn ag-btn-outline">
+                      See full pricing
+                      <ArrowIcon />
+                    </Link>
+                  </div>
+                  <p className="ag-faq-areas">
+                    Working with businesses across{" "}
+                    {serviceAreas.slice(0, -1).join(", ")} and{" "}
+                    {serviceAreas[serviceAreas.length - 1]}.
+                  </p>
+                </div>
+              </Reveal>
+
+              <Reveal delay={60}>
+                <div className="ag-faqs">
+                  {homeFaqs.map((faq, index) => (
+                    <details key={faq.q} className="ag-faq" open={index === 0}>
+                      <summary>
+                        {faq.q}
+                        <span aria-hidden="true">
+                          <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.8">
+                            <path d="M8 3v10M3 8h10" strokeLinecap="round" />
+                          </svg>
+                        </span>
+                      </summary>
+                      <p>{faq.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>

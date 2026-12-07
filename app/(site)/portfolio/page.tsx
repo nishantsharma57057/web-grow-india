@@ -8,9 +8,19 @@ import EnquiryPopup from "@/components/EnquiryPopup";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { whatsappLink } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Portfolio — Client Websites & Industry Designs",
+  title: "Website Portfolio — Client Websites & Industry Designs",
+  keywords: [
+    "website portfolio India",
+    "website design examples India",
+    "small business website design",
+    "interior designer website design",
+    "dental clinic website design",
+    "hotel website design India",
+  ],
   description:
     "Live client websites we designed and built, plus nine industry-specific website designs for interiors, makeup, real estate, dental clinics, weddings, photography, coaching, hospitality and jewellery — each in a Basic and Business Pro version.",
   alternates: { canonical: "/portfolio" },
@@ -52,7 +62,7 @@ const EnquiryNow = () => (
 const WhatsAppUs = () => (
   <a
     href={whatsappLink(
-      "Hi WEB GROW INDIA, I want to know whether the Basic website or Business Pro fits my business.",
+      "Hi Grow Online India, I want to know whether the Basic website or Business Pro fits my business.",
     )}
     target="_blank"
     rel="noopener noreferrer"
@@ -66,6 +76,12 @@ const WhatsAppUs = () => (
 export default function PortfolioPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Portfolio", path: "/portfolio" },
+        ])}
+      />
       <PageHero
         eyebrow="Portfolio"
         title={

@@ -123,7 +123,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 text-[12px] text-white/40 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} WEB GROW INDIA. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Grow Online India. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/privacy" className="transition-colors hover:text-white">
               Privacy Policy
@@ -138,8 +138,8 @@ export default function Footer() {
         </div>
         <p className="mt-4 max-w-3xl text-[11.5px] leading-relaxed text-white/30">
           Client websites listed in our portfolio are real businesses and link to
-          their live domains. The industry designs are samples created by WEB GROW
-          INDIA for illustration — business names, content and admin data inside
+          their live domains. The industry designs are samples created by Grow Online
+          India for illustration — business names, content and admin data inside
           them are written examples, not real client records.
         </p>
       </div>

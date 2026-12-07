@@ -64,10 +64,10 @@ export default function DesignHeader() {
       />
 
       <div className="ag-shell ag-header-inner">
-        <a href="#main" className="ag-logo" aria-label="Web Grow India — home">
-          <span className="ag-logo-mark">W</span>
+        <a href="#main" className="ag-logo" aria-label="Grow Online India — home">
+          <span className="ag-logo-mark">G</span>
           <span className="ag-logo-text">
-            <strong>WEB GROW</strong>
+            <strong>GROW ONLINE</strong>
             <span>INDIA</span>
           </span>
         </a>

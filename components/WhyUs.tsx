@@ -20,7 +20,7 @@ export default function WhyUs() {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             index="04"
-            eyebrow="Why WEB GROW INDIA"
+            eyebrow="Why Grow Online India"
             title={
               <>
                 Professional websites.

@@ -28,7 +28,7 @@ export default function AboutTeaser() {
                   </span>
                 </p>
                 <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-white/55">
-                  WEB GROW INDIA is run by two partners who design, build and
+                  Grow Online India is run by two partners who design, build and
                   support every website themselves. The person who answers your
                   message is the person writing your code.
                 </p>
@@ -72,7 +72,7 @@ export default function AboutTeaser() {
                 Helping businesses grow through better websites.
               </h2>
               <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-slate">
-                WEB GROW INDIA helps small and growing businesses establish a
+                Grow Online India helps small and growing businesses establish a
                 professional online presence through affordable website
                 development. Our approach is simple and repeatable.
               </p>

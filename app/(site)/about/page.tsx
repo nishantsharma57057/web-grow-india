@@ -5,12 +5,27 @@ import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "About the Studio",
+  title: { absolute: "About Grow Online India — Website Design Studio" },
   description:
-    "WEB GROW INDIA is a two-partner website design and development studio helping small and growing Indian businesses build a professional online presence affordably.",
+    "Grow Online India is a two-partner website design and development studio in India, helping small and growing businesses build a professional online presence at published, affordable prices.",
+  keywords: [
+    "website design studio India",
+    "website design company India",
+    "affordable website developer India",
+    "freelance website designer India",
+  ],
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Grow Online India — Website Design Studio",
+    description:
+      "Two partners who design, build and support websites for Indian businesses — with published prices and direct contact.",
+    url: "/about",
+    type: "website",
+  },
 };
 
 const approach = [
@@ -78,6 +93,12 @@ const ArrowIcon = () => (
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       <PageHero
         eyebrow="About"
         title={
@@ -87,7 +108,7 @@ export default function AboutPage() {
             through better websites.
           </>
         }
-        description="WEB GROW INDIA helps small and growing businesses establish a professional online presence through affordable website development."
+        description="Grow Online India helps small and growing businesses establish a professional online presence through affordable website development."
         aside={
           <div className="ag-glass">
             <span className="ag-glass-label">The short version</span>
@@ -108,7 +129,7 @@ export default function AboutPage() {
               <div className="ag-collage-main">
                 <Image
                   src="/design/hero.jpg"
-                  alt="The Web Grow India team working on a website layout"
+                  alt="The Grow Online India team working on a website layout"
                   fill
                   sizes="(max-width: 920px) 90vw, 45vw"
                 />
@@ -139,7 +160,7 @@ export default function AboutPage() {
               sense for a clinic, a studio or a shop.
             </p>
             <p className="ag-lede">
-              WEB GROW INDIA was started to close that gap: professionally
+              Grow Online India was started to close that gap: professionally
               designed websites with clear, published pricing, built by the people
               you actually speak to. We work with a small number of clients at a
               time so the quality does not slip.

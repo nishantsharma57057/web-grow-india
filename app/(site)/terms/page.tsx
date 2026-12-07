@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "The terms that apply to website design and development projects with WEB GROW INDIA.",
+    "The terms that apply to website design and development projects with Grow Online India.",
   alternates: { canonical: "/terms" },
 };
 
@@ -14,7 +14,7 @@ const sections = [
   {
     title: "1. About these terms",
     body: [
-      "These terms apply to website design, development and support services provided by WEB GROW INDIA. A project-specific quote or agreement may add to or vary them; where it does, the signed quote takes precedence.",
+      "These terms apply to website design, development and support services provided by Grow Online India. A project-specific quote or agreement may add to or vary them; where it does, the signed quote takes precedence.",
     ],
   },
   {
@@ -79,7 +79,7 @@ export default function TermsPage() {
       <PageHero
         eyebrow="Terms & Conditions"
         title="Clear terms, before we start."
-        description="The commercial basics for working with WEB GROW INDIA — scope, payment, ownership and what happens after launch."
+        description="The commercial basics for working with Grow Online India — scope, payment, ownership and what happens after launch."
       />
 
       <section className="ag-section">

@@ -7,10 +7,10 @@ export default function DesignFooter() {
       <div className="ag-shell ag-footer-inner">
         <div className="ag-footer-grid">
           <div>
-            <a href="/#main" className="ag-logo" aria-label="Web Grow India — back to top">
-              <span className="ag-logo-mark">W</span>
+            <a href="/#main" className="ag-logo" aria-label="Grow Online India — back to top">
+              <span className="ag-logo-mark">G</span>
               <span className="ag-logo-text">
-                <strong>WEB GROW</strong>
+                <strong>GROW ONLINE</strong>
                 <span>INDIA</span>
               </span>
             </a>
@@ -120,11 +120,11 @@ export default function DesignFooter() {
         </div>
 
         <div className="ag-footer-wordmark" aria-hidden="true">
-          WEB GROW
+          GROW ONLINE
         </div>
 
         <div className="ag-footer-bottom">
-          <p>© {new Date().getFullYear()} WEB GROW INDIA. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Grow Online India. All rights reserved.</p>
           <nav aria-label="Legal">
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/terms">Terms &amp; Conditions</Link>

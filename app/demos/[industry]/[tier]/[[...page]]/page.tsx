@@ -306,7 +306,7 @@ export async function generateMetadata({
 
   return {
     title: `${industry.name} — ${tier === "pro" ? "Business Pro" : "Basic"} website design (${pageLabel})`,
-    description: `${industry.description} Sample ${tier === "pro" ? "admin-managed" : "portfolio"} website design by WEB GROW INDIA.`,
+    description: `${industry.description} Sample ${tier === "pro" ? "admin-managed" : "portfolio"} website design by Grow Online India.`,
     alternates: { canonical: `/demos/${slug}/${tier}` },
   };
 }

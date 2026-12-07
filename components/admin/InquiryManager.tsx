@@ -387,7 +387,7 @@ export default function InquiryManager({
 
                     <a
                       href={`https://wa.me/91${inquiry.phone.replace(/[^\d]/g, "").slice(-10)}?text=${encodeURIComponent(
-                        `Hi ${inquiry.name}, this is WEB GROW INDIA. Thank you for your website inquiry ${inquiry.id}.`,
+                        `Hi ${inquiry.name}, this is Grow Online India. Thank you for your website inquiry ${inquiry.id}.`,
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

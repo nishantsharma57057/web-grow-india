@@ -225,7 +225,7 @@ export default function ContactForm({
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href={whatsappLink(
-              `Hi WEB GROW INDIA, I just submitted inquiry ${reference}. Here is a bit more about my business:`,
+              `Hi Grow Online India, I just submitted inquiry ${reference}. Here is a bit more about my business:`,
             )}
             target="_blank"
             rel="noopener noreferrer"

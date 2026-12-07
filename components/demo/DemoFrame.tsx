@@ -38,7 +38,7 @@ export default function DemoFrame({
             <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <path d="M12.5 8h-9M7 4.5 3.5 8 7 11.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span className="hidden sm:inline">WEB GROW INDIA</span>
+            <span className="hidden sm:inline">Grow Online India</span>
             <span className="sm:hidden">Back</span>
           </Link>
 
@@ -133,7 +133,7 @@ export default function DemoFrame({
 
       <div className="border-t border-white/10 bg-[#080d1a] px-4 py-4 text-center">
         <p className="mx-auto max-w-3xl text-[10.5px] leading-relaxed text-white/35">
-          A website design by WEB GROW INDIA, built as a working sample for this
+          A website design by Grow Online India, built as a working sample for this
           industry. The business, content, photographs and dashboard data are
           written examples, not a real company. Want a website like this for
           your business?{" "}

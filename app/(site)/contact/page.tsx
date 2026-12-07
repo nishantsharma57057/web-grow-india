@@ -6,10 +6,23 @@ import Reveal from "@/components/Reveal";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact WEB GROW INDIA",
+  title: "Contact — Get a Website Quote Today",
   description:
-    "Talk to WEB GROW INDIA about a website for your business. Call, email or send an inquiry — we reply within one working day.",
+    "Talk to Grow Online India about a website for your business. Call, WhatsApp, email or send an inquiry — we reply within one working day with a recommendation and a fixed price.",
+  keywords: [
+    "website designer near me",
+    "get a website quote India",
+    "website design enquiry India",
+    "hire website developer India",
+  ],
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact Grow Online India — Website Design Enquiries",
+    description:
+      "Call, WhatsApp or email Grow Online India. Replies within one working day, with a clear recommendation and a fixed price.",
+    url: "/contact",
+    type: "website",
+  },
 };
 
 const channels = [

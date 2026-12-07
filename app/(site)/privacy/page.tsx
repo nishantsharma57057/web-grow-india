@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How WEB GROW INDIA collects, uses and protects the information you share through website inquiries.",
+    "How Grow Online India collects, uses and protects the information you share through website inquiries.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -28,7 +28,7 @@ const sections = [
   {
     title: "3. Where it is stored",
     body: [
-      "Inquiries are stored in a database managed by WEB GROW INDIA and are accessible only through a password-protected admin dashboard. Access is limited to the partners who need it to respond to you.",
+      "Inquiries are stored in a database managed by Grow Online India and are accessible only through a password-protected admin dashboard. Access is limited to the partners who need it to respond to you.",
       "If you ask us to delete your inquiry, we will remove it from the database unless we are required to retain it for legal or accounting reasons.",
     ],
   },

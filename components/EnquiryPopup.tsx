@@ -145,7 +145,7 @@ export default function EnquiryPopup({
                 <div className="ag-modal-actions">
                   <a
                     href={whatsappLink(
-                      "Hi WEB GROW INDIA, I just submitted an enquiry.",
+                      "Hi Grow Online India, I just submitted an enquiry.",
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

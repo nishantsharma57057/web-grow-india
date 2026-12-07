@@ -1,4 +1,4 @@
-# WEB GROW INDIA
+# Grow Online India
 
 Marketing website, nine industry demo sites (Basic + Business Pro), a real
 inquiry pipeline with SQLite storage, and a password-protected admin dashboard.

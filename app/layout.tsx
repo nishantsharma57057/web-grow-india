@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { site, siteUrl } from "@/lib/site";
+import { seoKeywords } from "@/lib/site";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
 
 const fontHref =
@@ -19,36 +23,48 @@ const fontHref =
   "&display=swap";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://webgrowindia.in"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "WEB GROW INDIA — Professional Websites from ₹5,999",
-    template: "%s — WEB GROW INDIA",
+    default:
+      "Grow Online India — Website Design Company in India from ₹5,999",
+    template: "%s — Grow Online India",
   },
   description:
-    "WEB GROW INDIA designs and builds professional, affordable websites for Indian businesses — business websites from ₹5,999, admin dashboards from ₹12,000 and custom e-commerce builds up to ₹15,000.",
-  keywords: [
-    "website development India",
-    "affordable website design",
-    "business website with admin dashboard",
-    "e-commerce website development",
-    "portfolio website design",
-    "website redesign India",
-  ],
+    "Grow Online India is a website design and development company in India. Affordable business websites from ₹5,999, websites with an admin dashboard at ₹12,000 and e-commerce builds from ₹12,000 — fixed scope, published prices, delivered fast.",
+  keywords: seoKeywords,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: siteUrl }],
+  creator: site.name,
+  publisher: site.name,
+  category: "Website Design & Development",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "WEB GROW INDIA — Your Business Deserves a Better Website",
+    title: "Grow Online India — Website Design Company in India from ₹5,999",
     description:
-      "Beautiful, professional and affordable websites for Indian businesses. Starting at ₹5,999 with admin dashboard and e-commerce options.",
+      "Professional, affordable websites for Indian businesses. Business websites from ₹5,999, admin dashboards at ₹12,000 and online stores from ₹12,000.",
     type: "website",
     locale: "en_IN",
-    siteName: "WEB GROW INDIA",
+    url: siteUrl,
+    siteName: site.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "WEB GROW INDIA — Your Business Deserves a Better Website",
+    title: "Grow Online India — Website Design Company in India",
     description:
       "Professional websites for Indian businesses. Business sites from ₹5,999, admin dashboards from ₹12,000.",
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  formatDetection: { telephone: true, email: true, address: false },
 };
 
 export default function RootLayout({
@@ -65,6 +81,7 @@ export default function RootLayout({
         />
         <link rel="stylesheet" href={fontHref} />
         <meta name="theme-color" content="#0d0b1f" />
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </head>
       <body>
         <a

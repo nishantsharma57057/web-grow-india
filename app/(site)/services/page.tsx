@@ -5,12 +5,29 @@ import ProcessTimeline from "@/components/ProcessTimeline";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import { services } from "@/lib/services";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema, servicesSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Website Design & Development Services",
+  title: "Website Design & Development Services in India",
   description:
-    "Business and portfolio websites, websites with admin dashboards, e-commerce development, custom functionality and website redesigns for Indian businesses.",
+    "Website design and development services for Indian businesses: business and portfolio websites, websites with admin dashboards, e-commerce development, custom functionality and website redesigns — from ₹5,999.",
+  keywords: [
+    "website design services India",
+    "website development services India",
+    "business website design",
+    "website with admin dashboard development",
+    "ecommerce website development India",
+    "website redesign services India",
+  ],
   alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Website Design & Development Services — Grow Online India",
+    description:
+      "Business websites from ₹5,999, admin dashboards at ₹12,000, e-commerce and custom builds. Designed and built in-house for Indian businesses.",
+    url: "/services",
+    type: "website",
+  },
 };
 
 const ArrowIcon = () => (
@@ -34,6 +51,15 @@ const demoLink: Record<string, { href: string; label: string }> = {
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          servicesSchema(),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+        ]}
+      />
       <PageHero
         eyebrow="Services"
         title={

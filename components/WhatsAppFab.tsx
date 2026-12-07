@@ -6,7 +6,7 @@ export default function WhatsAppFab() {
       href={whatsappLink()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Message WEB GROW INDIA on WhatsApp"
+      aria-label="Message Grow Online India on WhatsApp"
       className="group fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full bg-[#1faa54] py-3 pl-3 pr-3.5 text-white shadow-[0_18px_40px_-14px_rgba(20,90,45,0.7)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#188f45] sm:bottom-7 sm:right-7"
     >
       <span className="relative grid h-7 w-7 place-items-center">
