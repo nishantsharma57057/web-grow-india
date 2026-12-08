@@ -424,7 +424,7 @@
 }
 
 .ag-mobile-menu.is-open {
-  max-height: 480px;
+  max-height: 560px;
   opacity: 1;
   background: rgba(10, 8, 24, 0.96);
   backdrop-filter: blur(18px) saturate(140%);
@@ -452,6 +452,18 @@
 
 .ag-mobile-menu .ag-btn {
   margin-top: 18px;
+}
+
+.ag-mobile-menu .ag-mobile-logo {
+  display: flex;
+  align-items: center;
+  padding: 18px 0 2px;
+  border-bottom: 0;
+}
+
+.ag-mobile-menu .ag-mobile-logo img {
+  width: clamp(150px, 46vw, 196px);
+  height: auto;
 }
 
 /* ============================================================

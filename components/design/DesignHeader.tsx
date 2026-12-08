@@ -67,10 +67,10 @@ export default function DesignHeader() {
       <div className="ag-shell ag-header-inner">
         <a href="#main" className="ag-logo" aria-label="Grow Online India — home">
           <Image
-            src="/brand/logo-mark.webp"
+            src="/brand/logo-mark-on-dark.webp"
             alt=""
-            width={283}
-            height={256}
+            width={400}
+            height={352}
             priority
             className="ag-logo-mark"
           />
@@ -135,6 +135,14 @@ export default function DesignHeader() {
         className={`ag-mobile-menu ${open ? "is-open" : ""}`}
       >
         <div className="ag-shell">
+          <a href="#main" className="ag-mobile-logo" aria-label="Grow Online India — home">
+            <Image
+              src="/brand/logo-on-dark.webp"
+              alt="Grow Online India — Build, Grow, Succeed Online"
+              width={800}
+              height={290}
+            />
+          </a>
           <nav aria-label="Mobile">
             {links.map((link) => (
               <a

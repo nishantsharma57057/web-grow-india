@@ -16,8 +16,8 @@ export default function DesignFooter() {
               <Image
                 src="/brand/logo.webp"
                 alt="Grow Online India — Build, Grow, Succeed Online"
-                width={640}
-                height={185}
+                width={800}
+                height={290}
                 className="ag-footer-logo-img"
               />
             </a>
