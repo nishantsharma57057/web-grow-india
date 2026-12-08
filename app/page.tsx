@@ -158,12 +158,6 @@ const reasons = [
   },
 ];
 
-const heroFacts = [
-  { label: "Basic website", value: "₹5,999" },
-  { label: "Business Pro", value: "₹12,000" },
-  { label: "Portfolio websites", value: "18" },
-];
-
 const reviewAverage = testimonials.length
   ? (
       testimonials.reduce((total, review) => total + review.rating, 0) /
@@ -220,20 +214,6 @@ export default function HomePage() {
                   </a>
                 </div>
 
-                <div className="ag-hero-facts">
-                  {heroFacts.map((fact) => (
-                    <div key={fact.label}>
-                      <small>{fact.label}</small>
-                      <strong>{fact.value}</strong>
-                    </div>
-                  ))}
-                </div>
-                <p className="ag-hero-note">
-                  One-time starting prices. Domain, hosting and paid third-party
-                  services are billed separately at cost. Working with businesses
-                  in Delhi NCR, Mumbai, Bengaluru, Jaipur, Pune, Hyderabad and
-                  across India.
-                </p>
               </div>
 
               <div className="ag-hero-visual">
