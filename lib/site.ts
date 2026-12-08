@@ -1,5 +1,5 @@
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://growonlineindia.in";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://growonlineindia.com";
 
 export const site = {
   name: "Grow Online India",
@@ -10,7 +10,7 @@ export const site = {
     "Grow Online India is a website design and development company for Indian businesses — business websites from ₹5,999, admin dashboards at ₹12,000 and e-commerce builds from ₹12,000.",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 98765 43210",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@growonlineindia.in",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@growonlineindia.com",
   location: "Remote-first studio · Serving businesses across India",
   areaServed: [
     "Delhi NCR",
