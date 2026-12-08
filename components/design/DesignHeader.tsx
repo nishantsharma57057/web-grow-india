@@ -67,17 +67,13 @@ export default function DesignHeader() {
       <div className="ag-shell ag-header-inner">
         <a href="#main" className="ag-logo" aria-label="Grow Online India — home">
           <Image
-            src="/brand/logo-mark-on-dark.webp"
-            alt=""
-            width={400}
-            height={352}
+            src="/brand/logo-on-dark.webp"
+            alt="Grow Online India — Build, Grow, Succeed Online"
+            width={800}
+            height={290}
             priority
-            className="ag-logo-mark"
+            className="ag-header-logo"
           />
-          <span className="ag-logo-text">
-            <strong>GROW ONLINE</strong>
-            <span>INDIA</span>
-          </span>
         </a>
 
         <nav className="ag-nav" aria-label="Primary">
