@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
@@ -7,12 +8,18 @@ export default function DesignFooter() {
       <div className="ag-shell ag-footer-inner">
         <div className="ag-footer-grid">
           <div>
-            <a href="/#main" className="ag-logo" aria-label="Grow Online India — back to top">
-              <span className="ag-logo-mark">G</span>
-              <span className="ag-logo-text">
-                <strong>GROW ONLINE</strong>
-                <span>INDIA</span>
-              </span>
+            <a
+              href="/#main"
+              className="ag-footer-logo"
+              aria-label="Grow Online India — back to top"
+            >
+              <Image
+                src="/brand/logo.webp"
+                alt="Grow Online India — Build, Grow, Succeed Online"
+                width={640}
+                height={185}
+                className="ag-footer-logo-img"
+              />
             </a>
             <p className="ag-footer-about">
               A two-partner website studio helping Indian businesses get a

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import { site } from "@/lib/site";
 import EnquiryPopup from "@/components/EnquiryPopup";
 
@@ -65,7 +66,14 @@ export default function DesignHeader() {
 
       <div className="ag-shell ag-header-inner">
         <a href="#main" className="ag-logo" aria-label="Grow Online India — home">
-          <span className="ag-logo-mark">G</span>
+          <Image
+            src="/brand/logo-mark.webp"
+            alt=""
+            width={283}
+            height={256}
+            priority
+            className="ag-logo-mark"
+          />
           <span className="ag-logo-text">
             <strong>GROW ONLINE</strong>
             <span>INDIA</span>
