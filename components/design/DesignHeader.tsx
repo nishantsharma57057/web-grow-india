@@ -72,6 +72,8 @@ export default function DesignHeader() {
             width={900}
             height={200}
             priority
+            fetchPriority="high"
+            loading="eager"
             className="ag-header-logo"
           />
         </a>
@@ -137,6 +139,9 @@ export default function DesignHeader() {
               alt="Grow Online India"
               width={900}
               height={200}
+              priority
+              fetchPriority="high"
+              loading="eager"
             />
           </a>
           <nav aria-label="Mobile">
