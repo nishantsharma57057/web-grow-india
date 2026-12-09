@@ -46,11 +46,11 @@ const featureOptions = [
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-function validate(form: FormState, features: string[]) {
+function validate(form: FormState) {
   const errors: Record<string, string> = {};
   if (form.name.trim().length < 2) errors.name = "Please enter your full name.";
-  if (form.businessName.trim().length < 2)
-    errors.businessName = "Please enter your business name.";
+  if (form.businessName.trim().length === 1)
+    errors.businessName = "Please check your business name.";
 
   const digits = form.phone.replace(/[^\d]/g, "");
   const phone =
@@ -64,13 +64,8 @@ function validate(form: FormState, features: string[]) {
     errors.phone = "Enter a valid 10-digit Indian mobile number.";
   if (!EMAIL_RE.test(form.email.trim()))
     errors.email = "Enter a valid email address.";
-  if (!form.category) errors.category = "Select your business category.";
-  if (!form.websiteType) errors.websiteType = "Select the website type you need.";
-  if (!form.packageInterest)
-    errors.packageInterest = "Select the package you are interested in.";
-  if (features.length === 0 && form.message.trim().length < 1) {
-    errors.features = "Add at least one feature, or describe what you need.";
-  }
+  // Quick enquiry: only name, mobile and email are required. The other
+  // answers are optional and are collected in the follow-up conversation.
   return errors;
 }
 
@@ -141,7 +136,7 @@ export default function ContactForm({
     event.preventDefault();
     setMessage("");
 
-    const clientErrors = validate(form, features);
+    const clientErrors = validate(form);
     if (Object.keys(clientErrors).length > 0) {
       setErrors(clientErrors);
       const first = Object.keys(clientErrors)[0];
@@ -271,7 +266,8 @@ export default function ContactForm({
             Tell us about your business
           </h3>
           <p className="mt-1 text-[12.5px] text-slate">
-            Fields marked <span className="text-electric">*</span> are required.
+            Only your name, mobile number and email are required. The rest helps
+            us quote faster.
           </p>
         </div>
         <span className="hidden rounded-full bg-paper px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate/70 ring-1 ring-line sm:block">
@@ -319,7 +315,7 @@ export default function ContactForm({
 
         <div>
           <label htmlFor={`${uid}-business`} className="label">
-            Business name <span className="text-electric">*</span>
+            Business name
           </label>
           <input
             id={`${uid}-business`}
@@ -332,7 +328,6 @@ export default function ContactForm({
             onChange={update("businessName")}
             aria-invalid={invalid("businessName")}
             aria-describedby={describedBy("businessName")}
-            required
           />
           {fieldError("businessName")}
         </div>
@@ -380,7 +375,7 @@ export default function ContactForm({
 
         <div>
           <label htmlFor={`${uid}-category`} className="label">
-            Business category <span className="text-electric">*</span>
+            Business category
           </label>
           <select
             id={`${uid}-category`}
@@ -390,7 +385,6 @@ export default function ContactForm({
             onChange={update("category")}
             aria-invalid={invalid("category")}
             aria-describedby={describedBy("category")}
-            required
           >
             <option value="">Select your category</option>
             {industriesList.map((item) => (
@@ -404,7 +398,7 @@ export default function ContactForm({
 
         <div>
           <label htmlFor={`${uid}-websiteType`} className="label">
-            Website type <span className="text-electric">*</span>
+            Website type
           </label>
           <select
             id={`${uid}-websiteType`}
@@ -414,7 +408,6 @@ export default function ContactForm({
             onChange={update("websiteType")}
             aria-invalid={invalid("websiteType")}
             aria-describedby={describedBy("websiteType")}
-            required
           >
             <option value="">Select website type</option>
             {websiteTypes.map((item) => (
@@ -428,7 +421,7 @@ export default function ContactForm({
 
         <div className={compact ? "" : "sm:col-span-2"}>
           <label htmlFor={`${uid}-packageInterest`} className="label">
-            Preferred package <span className="text-electric">*</span>
+            Preferred package
           </label>
           <select
             id={`${uid}-packageInterest`}
@@ -438,7 +431,6 @@ export default function ContactForm({
             onChange={update("packageInterest")}
             aria-invalid={invalid("packageInterest")}
             aria-describedby={describedBy("packageInterest")}
-            required
           >
             <option value="">Select a package</option>
             {inquiryPackages.map((item) => (
@@ -457,7 +449,7 @@ export default function ContactForm({
       </div>
 
       <fieldset className="mt-5">
-        <legend className="label">Required features</legend>
+        <legend className="label">Features you need</legend>
         <div className="flex flex-wrap gap-2">
           {featureOptions.map((feature) => {
             const selected = features.includes(feature);

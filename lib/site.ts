@@ -177,8 +177,8 @@ export const whyUs = [
     text: "Most of your customers arrive on a phone. Every layout is built for small screens first.",
   },
   {
-    title: "Admin dashboard options",
-    text: "Change content, services, galleries and inquiries yourself — no developer needed.",
+    title: "Admin dashboard on Business Pro",
+    text: "With the Business Pro package you change content, services, galleries and inquiries yourself — no developer needed. Basic content edits are done by us on request.",
   },
   {
     title: "Direct developer contact",
@@ -309,6 +309,22 @@ export const homeFaqs: Faq[] = [
   {
     q: "Who owns the website, domain and content?",
     a: "You do. Once the project is complete and paid for, the design, code and content belong to you, and the domain is registered in your own name. We do not lock clients into a proprietary platform.",
+  },
+  {
+    q: "Are these prices inclusive of GST?",
+    a: "No. The prices shown are starting prices before tax. Where GST applies, it is charged at the current rate and shown as a separate line on the invoice, so you always see the full amount before you pay.",
+  },
+  {
+    q: "What happens to my domain and hosting renewal?",
+    a: "Domain and hosting are registered in your own name, so the renewal reminder and the payment go to you, at the registrar's own rate. We help you set up the first year and tell you the renewal cost up front. We never hold your domain on our account.",
+  },
+  {
+    q: "What if I cancel the project after paying?",
+    a: "If you cancel before design starts, we refund the advance minus any work already done and billed. Once a design is approved and development has begun, the advance covers the work delivered up to that point. The exact terms are written in your quote before you pay anything.",
+  },
+  {
+    q: "What support do I get after the website goes live?",
+    a: "Every project ends with a handover: domain, hosting and admin credentials in your name, plus a written support period for fixing anything in the work we delivered. New pages, new features and ongoing content updates are quoted separately. The support period is stated in your quote.",
   },
   {
     q: "Do you work with businesses outside your city?",

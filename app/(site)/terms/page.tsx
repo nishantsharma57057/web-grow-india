@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "The terms that apply to website design and development projects with Grow Online India.",
+    "The terms that apply to website design and development projects with Grow Online India — pricing, GST, payments, cancellations, revisions, hosting renewals, handover and support.",
   alternates: { canonical: "/terms" },
 };
 
@@ -20,53 +20,90 @@ const sections = [
   {
     title: "2. Quotations and pricing",
     body: [
-      "Prices published on this website are starting prices for the scope described in each package. A final quotation is issued after we understand your requirements.",
-      "Domain registration, hosting, paid plugins, payment gateway charges and other third-party costs are additional and are billed at actual cost. Any custom development outside the agreed scope is quoted separately and approved in writing before it begins.",
+      "Prices published on this website are starting prices for the scope described in each package. A final quotation is issued after we understand your requirements, and that written quotation is the price you pay for the stated scope.",
+      "The Basic package includes up to five pages and the Business Pro package includes up to ten pages plus dynamic sections. Additional pages, custom features and extra design directions are quoted separately and approved in writing before the work begins.",
+      "Domain registration, hosting, paid plugins, payment gateway charges and other third-party costs are additional and are billed at actual cost.",
     ],
   },
   {
-    title: "3. Payments",
+    title: "3. GST and invoicing",
     body: [
-      "Unless the quotation states otherwise, projects begin with an advance payment and the balance is due before the website is transferred to your hosting account or handed over.",
+      "Prices shown on this website are starting prices before tax. Where GST applies, it is charged at the current rate and shown as a separate line on the invoice.",
+      "An invoice is issued for every payment, with the project description, the amount received and the balance due. Ask for a GST invoice with your business details at the start of the project so it is recorded correctly.",
+    ],
+  },
+  {
+    title: "4. Payments",
+    body: [
+      "Unless the quotation states otherwise, projects begin with an advance payment and the balance is due before the website is transferred to your hosting account or handed over. The advance amount and the payment stages are written in your quotation.",
       "Work may be paused if an invoice remains unpaid for more than fourteen days.",
     ],
   },
   {
-    title: "4. Client responsibilities",
+    title: "5. Cancellation and refunds",
     body: [
-      "You agree to provide accurate business information, content, images and any required credentials in a timely manner, and to review designs and approvals promptly. Delays in content or feedback will move the delivery timeline accordingly.",
-      "You confirm that any text, images or logos you supply are yours to use or properly licensed.",
+      "You may cancel a project at any time in writing. If you cancel before design work starts, the advance is refunded minus any work already completed and billed.",
+      "If you cancel after a design direction has been approved or after development has started, the advance covers the work delivered up to that point and is not refunded in full. Any amount for work not yet started is returned.",
+      "Domain, hosting and other third-party payments already made to a registrar, host or gateway are governed by that provider's own refund policy.",
     ],
   },
   {
-    title: "5. Revisions",
+    title: "6. Client responsibilities and delays",
     body: [
-      "Each package includes a reasonable round of revisions within the agreed scope. Additional design directions, page structures or feature changes after approval may be quoted separately.",
+      "You agree to provide accurate business information, content, images and any required credentials in a timely manner, and to review designs and approvals promptly. Delays in content or feedback move the delivery timeline by the same period.",
+      "You confirm that any text, images or logos you supply are yours to use or properly licensed. We are not responsible for claims that arise from content you supplied.",
     ],
   },
   {
-    title: "6. Launch, hosting and handover",
+    title: "7. Revisions and scope changes",
     body: [
-      "We assist with domain and hosting setup, but hosting accounts should be registered in your name. Once final payment is received, you own the website design, code and content created for your project.",
-      "Support after launch covers guidance and fixes for a reasonable period. Ongoing content updates and maintenance can be arranged separately.",
+      "Each package includes two rounds of revisions within the agreed scope: one on the design and one after development. Further rounds, new page structures, new sections or a change of design direction after approval are a scope change and are quoted separately.",
+      "A scope change is confirmed in writing with its price and its effect on the delivery date before the work starts.",
     ],
   },
   {
-    title: "7. Portfolio and industry designs",
+    title: "8. Launch, hosting and renewals",
+    body: [
+      "We help you register the domain and set up hosting in your own name and your own account. Renewal reminders and renewal payments then come to you directly, at the registrar's and host's own rates, and we confirm the expected renewal cost before you buy.",
+      "We do not hold your domain, hosting account or admin credentials on your behalf after handover.",
+    ],
+  },
+  {
+    title: "9. Handover and ownership",
+    body: [
+      "Once the final payment is received, you own the website design, code and content created for your project. We hand over the source code, the admin login details and a short written guide to editing the site.",
+      "Third-party components, fonts, images and plugins remain under their own licences, and we tell you which ones your website uses.",
+    ],
+  },
+  {
+    title: "10. Support after launch",
+    body: [
+      "Your quotation states the support period that follows launch. During that period we fix any problem in the work we delivered at no charge.",
+      "New pages, new features, redesigns and ongoing content updates are not part of support and are quoted separately. Ongoing maintenance can be arranged as a separate agreement.",
+    ],
+  },
+  {
+    title: "11. Portfolio and industry designs",
     body: [
       "The industry designs on this website are sample designs. Business names, photographs, reviews and dashboard data shown inside them are written examples and exist only to demonstrate the packages. They are not real client websites or real customer records. Client websites listed under the portfolio are real businesses and link to their live domains.",
       "We may show completed client work in our portfolio unless you ask us not to.",
     ],
   },
   {
-    title: "8. Limitation of liability",
+    title: "12. Data and privacy",
+    body: [
+      "Inquiry details are stored only to respond to you and to deliver a project, and are handled as described in our privacy policy. Website data collected from your own site's visitors belongs to you, and we delete working copies after handover unless you ask us to keep a backup.",
+    ],
+  },
+  {
+    title: "13. Limitation of liability",
     body: [
       "We aim to deliver a working, tested website, but we do not guarantee specific traffic, search rankings, sales or business outcomes. Third-party services such as hosting providers, payment gateways and domain registrars operate under their own terms.",
       "Our liability for any claim relating to a project is limited to the fees paid for that project.",
     ],
   },
   {
-    title: "9. Governing law",
+    title: "14. Governing law",
     body: [
       "These terms are governed by the laws of India, and disputes are subject to the jurisdiction of courts in India.",
     ],
@@ -79,7 +116,7 @@ export default function TermsPage() {
       <PageHero
         eyebrow="Terms & Conditions"
         title="Clear terms, before we start."
-        description="The commercial basics for working with Grow Online India — scope, payment, ownership and what happens after launch."
+        description="The commercial basics for working with Grow Online India — scope, price, GST, payment, cancellation, ownership and support after launch."
       />
 
       <section className="ag-section">
@@ -96,7 +133,7 @@ export default function TermsPage() {
                   color: "var(--ag-ink)",
                 }}
               >
-                1 December 2026
+                9 December 2026
               </p>
               <p
                 style={{

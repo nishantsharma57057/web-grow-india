@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import Reveal from "./Reveal";
 import { clients } from "@/lib/clients";
 
@@ -26,18 +23,9 @@ type ClientWorkProps = {
   perPage?: number;
 };
 
-export default function ClientWork({ variant = "full", perPage = 6 }: ClientWorkProps) {
-  const [page, setPage] = useState(1);
+export default function ClientWork({ variant = "full", perPage }: ClientWorkProps) {
   const isHome = variant === "home";
-  const pageCount = Math.max(1, Math.ceil(clients.length / perPage));
-  const start = (page - 1) * perPage;
-  const visible = isHome ? clients.slice(0, perPage) : clients.slice(start, start + perPage);
-
-  const goToPage = (next: number) => {
-    const target = Math.min(Math.max(next, 1), pageCount);
-    setPage(target);
-    document.getElementById("clients")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  const visible = isHome && perPage ? clients.slice(0, perPage) : clients;
 
   return (
     <section id="clients" className={`ag-section ag-clients${isHome ? " is-home" : ""}`}>
@@ -116,48 +104,11 @@ export default function ClientWork({ variant = "full", perPage = 6 }: ClientWork
           ))}
         </div>
 
-        {!isHome && pageCount > 1 ? (
-          <div className="ag-clients-pager">
-            <button
-              type="button"
-              className="ag-pager-btn"
-              onClick={() => goToPage(page - 1)}
-              disabled={page === 1}
-            >
-              Previous
-            </button>
-
-            <div className="ag-pager-nums">
-              {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (
-                <button
-                  key={number}
-                  type="button"
-                  className={`ag-pager-num${number === page ? " is-active" : ""}`}
-                  onClick={() => goToPage(number)}
-                  aria-label={`Page ${number} of ${pageCount}`}
-                  aria-current={number === page ? "page" : undefined}
-                >
-                  {number}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="ag-pager-btn"
-              onClick={() => goToPage(page + 1)}
-              disabled={page === pageCount}
-            >
-              Next
-            </button>
-          </div>
-        ) : null}
-
         {isHome ? (
           <Reveal className="ag-work-foot">
             <p>
-              Seven client websites are live today. Two more are in build — we
-              add them here only after launch.
+              Client websites, live today. Two more are in build — we add them
+              here only after launch.
             </p>
             <Link href="/portfolio#clients" className="ag-btn ag-btn-outline ag-btn-sm">
               See all client websites

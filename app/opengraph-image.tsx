@@ -20,7 +20,7 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "72px 76px",
           background:
-            "radial-gradient(circle at 18% 12%, #2b1d63 0%, #120f2c 46%, #0b0918 100%)",
+            "radial-gradient(circle at 18% 12%, #3a2578 0%, #1b1540 46%, #0d0b20 100%)",
           color: "#f4f1ff",
           fontFamily: "Helvetica, Arial, sans-serif",
         }}
@@ -34,8 +34,8 @@ export default function OpenGraphImage() {
               width: 62,
               height: 62,
               borderRadius: 18,
-              background: "#c8ff5a",
-              color: "#0b0918",
+              background: "linear-gradient(140deg, #6c4bff 0%, #a58cff 100%)",
+              color: "#ffffff",
               fontSize: 34,
               fontWeight: 800,
             }}
@@ -71,24 +71,26 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          {["Basic Rs 5,999", "Business Pro Rs 12,000", "E-commerce Rs 12,000+"].map(
-            (label) => (
-              <div
-                key={label}
-                style={{
-                  display: "flex",
-                  padding: "16px 26px",
-                  borderRadius: 999,
-                  border: "1px solid rgba(244,241,255,0.24)",
-                  background: "rgba(255,255,255,0.06)",
-                  fontSize: 26,
-                  fontWeight: 600,
-                }}
-              >
-                {label}
-              </div>
-            ),
-          )}
+          {[
+            "Basic ₹5,999",
+            "Business Pro ₹12,000",
+            "E-commerce ₹12,000–₹15,000",
+          ].map((label) => (
+            <div
+              key={label}
+              style={{
+                display: "flex",
+                padding: "16px 26px",
+                borderRadius: 999,
+                border: "1px solid rgba(244,241,255,0.24)",
+                background: "rgba(255,255,255,0.06)",
+                fontSize: 26,
+                fontWeight: 600,
+              }}
+            >
+              {label}
+            </div>
+          ))}
         </div>
       </div>
     ),

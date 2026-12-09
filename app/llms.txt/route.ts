@@ -6,6 +6,8 @@ import {
   siteUrl,
 } from "@/lib/site";
 import { services } from "@/lib/services";
+import { clients } from "@/lib/clients";
+import { industries } from "@/lib/industries";
 
 // /llms.txt — a plain-text summary for AI answer engines (ChatGPT, Perplexity,
 // Claude, Gemini). Implements the llms.txt convention so generative search
@@ -27,8 +29,11 @@ export function GET() {
     `- Phone / WhatsApp: ${site.phone}`,
     `- Hours: ${site.hours}`,
     `- Location: ${site.location}`,
-    `- Currency: Indian Rupees (INR), one-time starting prices`,
+    `- Currency: Indian Rupees (INR), one-time starting prices, before GST`,
+    `- Taxes: prices are shown before GST; GST is added at the current rate and itemised on the invoice where it applies`,
     `- Serving: ${serviceAreas.join(", ")}, and the rest of India remotely`,
+    `- Live client websites: ${clients.length}, each linked from ${siteUrl}/portfolio`,
+    `- Industry website designs: ${industries.length} industries × 2 versions = ${industries.length * 2} designs, clearly labelled as samples`,
     "",
     "## Website packages and prices",
     "",
@@ -39,7 +44,7 @@ export function GET() {
       `Best for: ${pkg.bestFor.join(", ")}.`,
       "",
     ]),
-    "Domain and hosting are billed separately at actual cost and stay in the client's name. Additional pages or custom features are quoted in writing before work begins.",
+    "Domain and hosting are billed separately at actual cost and are registered in the client's own name, so renewals stay with the client. Additional pages or custom features are quoted in writing before work begins. The Basic package has no admin dashboard; the Business Pro package includes one.",
     "",
     "## Services",
     "",
@@ -66,7 +71,8 @@ export function GET() {
     "",
     "## Notes",
     "",
-    "- Prices published here are current starting prices for the listed scope.",
+    "- Prices published here are current starting prices for the listed scope, before GST.",
+    "- Two revision rounds, cancellation and refund terms, domain renewals and the post-launch support period are described at /terms.",
     "- Client work and industry sample designs are labelled separately on the portfolio page.",
     "- Testimonials are published only with the client's approved wording; there are no invented reviews or statistics on this site.",
   ];

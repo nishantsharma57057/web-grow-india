@@ -5,6 +5,8 @@ import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
+import { clients } from "@/lib/clients";
+import { industries } from "@/lib/industries";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
@@ -186,13 +188,19 @@ export default function AboutPage() {
               </Link>
               <div className="ag-story-metric">
                 <div>
-                  <strong>9</strong>
+                  <strong>{clients.length}</strong>
+                  <span>Live client websites</span>
+                </div>
+              </div>
+              <div className="ag-story-metric">
+                <div>
+                  <strong>{industries.length}</strong>
                   <span>Industries covered</span>
                 </div>
               </div>
               <div className="ag-story-metric">
                 <div>
-                  <strong>18</strong>
+                  <strong>{industries.length * 2}</strong>
                   <span>Industry designs</span>
                 </div>
               </div>

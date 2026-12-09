@@ -49,8 +49,8 @@ export function validateInquiry(payload: unknown): ValidationResult {
   const message = clean(body.message, 2000);
 
   if (name.length < 2) errors.name = "Please enter your full name.";
-  if (businessName.length < 2)
-    errors.businessName = "Please enter your business name.";
+  if (businessName.length > 0 && businessName.length < 2)
+    errors.businessName = "Please check your business name.";
 
   const phone = normalizePhone(phoneRaw);
   if (!/^[6-9]\d{9}$/.test(phone))
@@ -58,11 +58,13 @@ export function validateInquiry(payload: unknown): ValidationResult {
 
   if (!EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
 
-  if (!industriesList.includes(category))
+  // The quick-enquiry form asks for the essentials only: name, phone and
+  // email are required, the rest is optional and can be collected later.
+  if (category.length > 0 && !industriesList.includes(category))
     errors.category = "Select your business category.";
-  if (!websiteTypes.includes(websiteType))
+  if (websiteType.length > 0 && !websiteTypes.includes(websiteType))
     errors.websiteType = "Select the type of website you need.";
-  if (!inquiryPackages.includes(packageInterest))
+  if (packageInterest.length > 0 && !inquiryPackages.includes(packageInterest))
     errors.packageInterest = "Select a package of interest.";
 
   if (clean(body.website, 50).length > 0) {

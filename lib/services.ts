@@ -60,7 +60,7 @@ export const services: Service[] = [
       "Payment gateway integration",
       "Order notification emails",
     ],
-    price: "₹12,000 – ₹15,000+",
+    price: "₹12,000 – ₹15,000",
     bestFor: "Boutiques, D2C brands, restaurants and stores",
   },
   {

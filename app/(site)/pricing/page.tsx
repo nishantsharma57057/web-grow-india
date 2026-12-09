@@ -61,6 +61,26 @@ const faqs = [
     q: "What do you need from me to start?",
     a: "Your business details, the pages you need, any logo or photographs you already have, and a rough idea of the enquiries you want to receive. If something is missing, we tell you what to prepare.",
   },
+  {
+    q: "Are these prices inclusive of GST?",
+    a: "No. The prices shown are starting prices before tax. Where GST applies, it is charged at the current rate and shown as a separate line on the invoice, so the full amount is clear before you pay.",
+  },
+  {
+    q: "Who pays the domain and hosting renewal next year?",
+    a: "You do, and that is deliberate. The domain and hosting are registered in your own name and your own account, so the renewal comes to you at the registrar's own rate and nobody can hold your website hostage. We confirm the expected renewal cost before you buy.",
+  },
+  {
+    q: "What if I cancel the project after paying?",
+    a: "Before design starts, the advance is refunded minus any work already completed. After a design is approved or development has started, the advance covers the work delivered up to that point. The exact terms are written in your quotation before you pay.",
+  },
+  {
+    q: "How many revisions are included?",
+    a: "Two rounds within the agreed scope: one on the design and one after development. Further rounds, new pages or a change of design direction after approval are a scope change, quoted in writing with its effect on the delivery date before it starts.",
+  },
+  {
+    q: "Is support included after launch?",
+    a: "Yes. Your quotation states the support period after launch, and during that period we fix any problem in the work we delivered at no charge. New pages, new features and ongoing content updates are quoted separately.",
+  },
 ];
 
 const includedAlways = [
@@ -123,11 +143,14 @@ export default function PricingPage() {
           </Reveal>
 
           <p className="ag-lede" style={{ marginTop: 30, fontSize: 12.5 }}>
-            All prices shown are one-time starting prices in Indian Rupees.
-            Domain, hosting and any paid third-party services are billed
-            separately at cost. Custom pricing is finalised after understanding
-            your requirements, and features requiring additional development may
-            be quoted separately.
+            All prices shown are one-time starting prices in Indian Rupees,
+            before GST. Where GST applies it is added at the current rate and
+            shown on the invoice. Domain registration and hosting are billed at
+            actual cost and registered in your own name, so renewals stay in your
+            control. E-commerce and custom work is quoted up to ₹15,000 for a
+            standard build; larger catalogues and custom workflows are quoted
+            separately. Revisions, cancellation and support terms are listed in
+            our <Link href="/terms">terms</Link>.
           </p>
         </div>
       </section>

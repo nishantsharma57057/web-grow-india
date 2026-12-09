@@ -21,7 +21,7 @@ export const organizationSchema = () => ({
   alternateName: "GROW ONLINE INDIA",
   legalName: site.legalName,
   url: siteUrl,
-  logo: `${siteUrl}/icon.svg`,
+  logo: `${siteUrl}/icon.png`,
   image: `${siteUrl}/design/hero-team.jpg`,
   description: site.description,
   email: site.email,

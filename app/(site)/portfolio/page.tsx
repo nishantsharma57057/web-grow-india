@@ -36,7 +36,7 @@ const basicIncludes = [
 
 const proIncludes = [
   "Everything in the Basic version",
-  "Secure admin login and dashboard",
+  "Secure admin login and dashboard (Business Pro only)",
   "Add, edit and delete content yourself",
   "Manage gallery images, services and prices",
   "Inquiry inbox with status tracking",
@@ -176,8 +176,9 @@ export default function PortfolioPage() {
           <div className="ag-checks" style={{ marginTop: 28 }}>
             <div className="ag-check">
               <CheckIcon />
-              Both versions include the contact form, WhatsApp button and a working
-              admin panel you can open and click through yourself.
+              Both versions include the contact form, the WhatsApp button and a
+              mobile-first design. The admin dashboard is part of Business Pro only
+              — on the Basic package we make content changes for you on request.
             </div>
           </div>
         </div>

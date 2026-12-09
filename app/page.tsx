@@ -11,6 +11,7 @@ import ClientWork from "@/components/ClientWork";
 import CountUp from "@/components/design/CountUp";
 import Reveal from "@/components/Reveal";
 import { industries } from "@/lib/industries";
+import { clients } from "@/lib/clients";
 import { services as serviceList } from "@/lib/services";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema, priceListSchema } from "@/lib/schema";
@@ -158,6 +159,10 @@ const reasons = [
   },
 ];
 
+const liveClientCount = clients.length;
+const industryCount = industries.length;
+const designVersionCount = industries.length * 2;
+
 const reviewAverage = testimonials.length
   ? (
       testimonials.reduce((total, review) => total + review.rating, 0) /
@@ -205,7 +210,7 @@ export default function HomePage() {
                 </p>
 
                 <div className="ag-hero-actions">
-                  <EnquiryPopup className="ag-btn ag-btn-violet" label="Enquiry now" />
+                  <EnquiryPopup className="ag-btn ag-btn-violet" label="Get My Website" />
                   <a href="#packages" className="ag-btn ag-btn-glass">
                     <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
                       <path d="M5 3.2 12.5 8 5 12.8V3.2Z" />
@@ -213,6 +218,13 @@ export default function HomePage() {
                     See packages &amp; prices
                   </a>
                 </div>
+
+                <p className="ag-hero-links">
+                  <Link href="/pricing">Prices from ₹5,999</Link>
+                  <Link href="/portfolio#clients">
+                    {liveClientCount} live client websites
+                  </Link>
+                </p>
 
               </div>
 
@@ -250,8 +262,10 @@ export default function HomePage() {
 
                 <div className="ag-float-card ag-float-growth">
                   <span>
-                    <small>Portfolio websites</small>
-                    <strong>18 <em>across 9 industries</em></strong>
+                    <small>Industry designs</small>
+                    <strong>
+                      {designVersionCount} <em>across {industryCount} industries</em>
+                    </strong>
                   </span>
                 </div>
               </div>
@@ -260,27 +274,27 @@ export default function HomePage() {
             <div className="ag-hero-strip">
               <div className="ag-hero-stat">
                 <strong>
-                  <CountUp value={18} />
+                  <CountUp value={liveClientCount} />
                 </strong>
-                <p>Portfolio websites built</p>
+                <p>Live client websites</p>
               </div>
               <div className="ag-hero-stat">
                 <strong>
-                  <CountUp value={9} />
+                  <CountUp value={industryCount} />
                 </strong>
                 <p>Industries covered</p>
+              </div>
+              <div className="ag-hero-stat">
+                <strong>
+                  <CountUp value={designVersionCount} />
+                </strong>
+                <p>Industry design versions</p>
               </div>
               <div className="ag-hero-stat">
                 <strong>
                   <CountUp value={3} />
                 </strong>
                 <p>Published packages</p>
-              </div>
-              <div className="ag-hero-stat">
-                <strong>
-                  <CountUp value={2} />
-                </strong>
-                <p>Partners, direct contact</p>
               </div>
             </div>
           </div>
@@ -479,14 +493,14 @@ export default function HomePage() {
                 </Link>
                 <div className="ag-story-metric">
                   <div>
-                    <strong>18</strong>
-                    <span>Portfolio websites</span>
+                    <strong>{liveClientCount}</strong>
+                    <span>Live client websites</span>
                   </div>
                 </div>
                 <div className="ag-story-metric">
                   <div>
-                    <strong>9</strong>
-                    <span>Industries covered</span>
+                    <strong>{designVersionCount}</strong>
+                    <span>Industry designs</span>
                   </div>
                 </div>
               </div>
@@ -551,7 +565,7 @@ export default function HomePage() {
         </section>
 
         {/* ---------------- live clients ---------------- */}
-        <ClientWork variant="home" />
+        <ClientWork variant="home" perPage={6} />
 
         {/* ---------------- work ---------------- */}
         <section className="ag-section ag-work" id="work">
