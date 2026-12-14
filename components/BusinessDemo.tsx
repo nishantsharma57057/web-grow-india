@@ -4,12 +4,13 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { guidePath } from "@/lib/guides";
 import { whatsappLink } from "@/lib/site";
 import EnquiryPopup from "./EnquiryPopup";
 
 const examples = [
   {
-    label: "Real estate", image: "realestate-2", alt: "Poolside villa with a courtyard",
+    label: "Real estate", guide: "real-estate-agents", image: "realestate-2", alt: "Poolside villa with a courtyard",
     question: "Can we see the property this weekend?",
     explanation: "Let buyers compare locations, prices and photos before they call. A site visit request tells you which property they want to see.",
     heading: "Book a site visit", field: "Choose a property",
@@ -18,7 +19,7 @@ const examples = [
     demo: "real-estate", link: "Explore property listings",
   },
   {
-    label: "Schools", image: "coaching-2", alt: "Sunlit classroom with desks and a whiteboard",
+    label: "Schools", guide: "schools", image: "coaching-2", alt: "Sunlit classroom with desks and a whiteboard",
     question: "Are admissions open for my child’s class?",
     explanation: "Give parents fees, eligibility and transport details in one place. Your admissions team can follow up with the right class information.",
     heading: "Admissions enquiry", field: "Class for admission",
@@ -27,7 +28,7 @@ const examples = [
     demo: "coaching-institutes", link: "Explore a coaching institute demo",
   },
   {
-    label: "Doctors", image: "dental-2", alt: "Dental consultation room",
+    label: "Doctors", guide: "doctors", image: "dental-2", alt: "Dental consultation room",
     question: "Can I get an appointment after work?",
     explanation: "Show your doctors, clinic hours and directions. Patients can request a convenient time and your reception team can confirm it.",
     heading: "Request an appointment", field: "Preferred time",
@@ -36,7 +37,7 @@ const examples = [
     demo: "dental-clinics", link: "Explore a dental clinic demo",
   },
   {
-    label: "Fashion designers", image: "photographer-2", alt: "A couple in traditional Indian wedding attire",
+    label: "Fashion designers", guide: "fashion-designers", image: "photographer-2", alt: "A couple in traditional Indian wedding attire",
     question: "Can you make this for my wedding?",
     explanation: "Turn your lookbook into a starting point for a fitting. Customers can choose a design and ask about customisation before visiting.",
     heading: "Plan a fitting", field: "Choose a collection",
@@ -87,6 +88,7 @@ export default function BusinessDemo() {
         </div>
       </div>
       <div className="demo-links">
+        <Link href={guidePath(item.guide)}>Features and costs for {item.label.toLowerCase()} →</Link>
         <Link href={`/demos/${item.demo}/basic`}>{item.link} ↗</Link>
         <Link href={`/demos/${item.demo}/pro`}>See the admin version ↗</Link>
         <Link href="/portfolio#designs">All nine industry demos →</Link>

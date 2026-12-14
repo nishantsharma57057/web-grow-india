@@ -49,9 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Grow Online India — Website Design Company in India",
-    description:
-      "Professional websites for Indian businesses. Business sites from ₹5,999, admin dashboards from ₹12,000.",
+
   },
   robots: {
     index: true,

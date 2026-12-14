@@ -6,8 +6,6 @@ import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 import { industries } from "@/lib/industries";
-import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: { absolute: "About Grow Online India — Website Design Agency" },
@@ -94,22 +92,12 @@ const ArrowIcon = () => (
 export default function AboutPage() {
   return (
     <>
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "About", path: "/about" },
-        ])}
-      />
+
       <PageHero
+        path="/about"
         eyebrow="About"
-        title={
-          <>
-            Helping businesses grow
-            <br />
-            through better websites.
-          </>
-        }
-        description="Grow Online India helps small and growing businesses establish a professional online presence through affordable website development."
+        title="Meet the people building your website"
+        description="Grow Online India is a two-partner web design agency serving Indian businesses. You work directly with the people who plan, build and launch your site."
         aside={
           <div className="ag-glass">
             <span className="ag-glass-label">The short version</span>

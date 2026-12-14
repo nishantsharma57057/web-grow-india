@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
     "The terms that apply to website design and development projects with Grow Online India — pricing, GST, payments, cancellations, revisions, hosting renewals, handover and support.",
+  openGraph: { title: "Terms & Conditions", description: "The terms that apply to website design and development projects with Grow Online India — pricing, GST, payments, cancellations, revisions, hosting renewals, handover and support.", url: "/terms", type: "website" },
   alternates: { canonical: "/terms" },
 };
 
@@ -114,6 +115,7 @@ export default function TermsPage() {
   return (
     <>
       <PageHero
+        path="/terms"
         eyebrow="Terms & Conditions"
         title="Clear terms, before we start."
         description="The commercial basics for working with Grow Online India — scope, price, GST, payment, cancellation, ownership and support after launch."

@@ -7,6 +7,7 @@ import {
 } from "@/lib/site";
 import { services } from "@/lib/services";
 
+import { guides, guidePath } from "@/lib/guides";
 import { industries } from "@/lib/industries";
 
 // /llms.txt — a plain-text summary for AI answer engines (ChatGPT, Perplexity,
@@ -67,14 +68,15 @@ export function GET() {
     `- About: ${siteUrl}/about`,
     `- Contact: ${siteUrl}/contact`,
     `- Start a project: ${siteUrl}/start-project`,
-    `- Industry website designs: ${siteUrl}/demos`,
+    `- Industry website designs: ${siteUrl}/portfolio#designs`,
+    ...guides.map(g => `- [${g.title}](${siteUrl}${guidePath(g.slug)}): ${g.intro}`),
     "",
     "## Notes",
     "",
     "- Prices published here are current starting prices for the listed scope, before GST.",
     "- Two revision rounds, cancellation and refund terms, domain renewals and the post-launch support period are described at /terms.",
     "- Client work and industry sample designs are labelled separately on the portfolio page.",
-    "- Testimonials are published only with the client's approved wording; there are no invented reviews or statistics on this site.",
+    "- Names, ratings and enquiry records inside demos are examples, not client reviews.",
   ];
 
   return new Response(`${lines.join("\n")}\n`, {

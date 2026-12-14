@@ -1,3 +1,4 @@
+import { guides, guidePath } from "@/lib/guides";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
@@ -76,6 +77,10 @@ export default function DesignFooter() {
           </div>
         </div>
 
+        <nav className="guide-nav" aria-label="Website design by industry">
+          <strong>Website design for</strong>
+          {guides.map(g => <Link key={g.slug} href={guidePath(g.slug)}>{g.name}</Link>)}
+        </nav>
         <div className="ag-footer-wordmark" aria-hidden="true">
           GROW ONLINE
         </div>

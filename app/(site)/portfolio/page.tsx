@@ -8,8 +8,6 @@ import EnquiryPopup from "@/components/EnquiryPopup";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { whatsappLink } from "@/lib/site";
-import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Website Portfolio — Client Websites & Industry Designs",
@@ -23,6 +21,7 @@ export const metadata: Metadata = {
   ],
   description:
     "Live client websites we designed and built, plus nine industry-specific website designs for interiors, makeup, real estate, dental clinics, weddings, photography, coaching, hospitality and jewellery — each in a Basic and Business Pro version.",
+  openGraph: { title: "Website Portfolio — Client Websites & Industry Designs", description: "Visit client projects, then try nine industry demos. Each demo shows a basic website and a version with an admin dashboard.", url: "/portfolio", type: "website" },
   alternates: { canonical: "/portfolio" },
 };
 
@@ -76,20 +75,12 @@ const WhatsAppUs = () => (
 export default function PortfolioPage() {
   return (
     <>
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Portfolio", path: "/portfolio" },
-        ])}
-      />
+
       <PageHero
+        path="/portfolio"
         eyebrow="Portfolio"
-        title={
-          <>
-            Client projects and industry demos
-          </>
-        }
-        description="Visit a client website or try a sample design for your business."
+        title="Client websites and interactive demos"
+        description="Visit client projects, then try nine industry demos. Each demo shows a basic website and a version with an admin dashboard."
       />
 
       <ClientWork />

@@ -1,63 +1,43 @@
 import {
   homeFaqs,
   packages,
-  seoKeywords,
   site,
   siteUrl,
   type Faq,
 } from "@/lib/site";
 import { services } from "@/lib/services";
 
-const priceValue = (price: string) => {
-  const digits = price.replace(/[^\d]/g, "");
-  return digits ? Number(digits.slice(0, 5)) : undefined;
+const offerPrice = (price: string) => {
+  const [low, high] = (price.match(/[0-9,]+/g) ?? []).map(p => Number(p.replaceAll(",", "")));
+  if (!low) return {};
+  return high
+    ? { priceSpecification: { "@type": "PriceSpecification", minPrice: low, maxPrice: high, priceCurrency: "INR" } }
+    : { price: low, priceCurrency: "INR" };
 };
 
 export const organizationSchema = () => ({
   "@context": "https://schema.org",
-  "@type": ["ProfessionalService", "Organization"],
+  "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
   name: site.name,
   alternateName: "GROW ONLINE INDIA",
   legalName: site.legalName,
   url: siteUrl,
-  logo: `${siteUrl}/icon.png`,
-  image: `${siteUrl}/design/hero-team.jpg`,
+  logo: `${siteUrl}/brand/logo-mark.webp`,
+  image: `${siteUrl}/brand/logo.webp`,
   description: site.description,
   email: site.email,
   telephone: site.phone,
-  priceRange: "₹5,999 – ₹15,000",
-  currenciesAccepted: "INR",
-  paymentAccepted: "Bank transfer, UPI",
-  areaServed: site.areaServed.map((city) => ({
-    "@type": "City",
-    name: city,
-  })),
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "IN",
-    addressRegion: "India",
-  },
-  knowsAbout: seoKeywords,
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-    ],
-    opens: "10:00",
-    closes: "19:00",
+  areaServed: { "@type": "Country", name: "India" },
+  contactPoint: {
+    "@type": "ContactPoint", contactType: "sales", telephone: site.phone,
+    email: site.email, url: siteUrl + "/contact", areaServed: "IN",
   },
   makesOffer: packages.map((pkg) => ({
     "@type": "Offer",
     name: pkg.name,
     description: pkg.summary,
-    price: priceValue(pkg.price),
-    priceCurrency: "INR",
+    ...offerPrice(pkg.price),
     url: `${siteUrl}/pricing#${pkg.tier}`,
     availability: "https://schema.org/InStock",
   })),
@@ -74,10 +54,10 @@ export const websiteSchema = () => ({
   publisher: { "@id": `${siteUrl}/#organization` },
 });
 
-export const faqSchema = (faqs: Faq[] = homeFaqs) => ({
+export const faqSchema = (faqs: Faq[] = homeFaqs, path = "") => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": `${siteUrl}/#faq`,
+  "@id": `${siteUrl}${path || "/"}#faq`,
   mainEntity: faqs.map((faq) => ({
     "@type": "Question",
     name: faq.q,
@@ -106,8 +86,7 @@ export const servicesSchema = () => ({
       areaServed: { "@type": "Country", name: "India" },
       offers: {
         "@type": "Offer",
-        price: priceValue(service.price),
-        priceCurrency: "INR",
+        ...offerPrice(service.price),
         url: `${siteUrl}/pricing`,
       },
     },
@@ -125,8 +104,7 @@ export const priceListSchema = () => ({
     "@type": "Offer",
     name: pkg.name,
     description: pkg.summary,
-    price: priceValue(pkg.price),
-    priceCurrency: "INR",
+    ...offerPrice(pkg.price),
     url: `${siteUrl}/pricing#${pkg.tier}`,
     availability: "https://schema.org/InStock",
     itemOffered: {

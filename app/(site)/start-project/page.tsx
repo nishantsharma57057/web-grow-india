@@ -28,13 +28,10 @@ export default function StartProjectPage() {
   return (
     <>
       <PageHero
+        path="/start-project"
         eyebrow="Project inquiry"
-        title={
-          <>
-            Get a website quote
-          </>
-        }
-        description="Fill in the form and we will reply with a recommendation, a clear scope and a fixed price. Nothing is charged until you approve the quote."
+        title="Get a website quote"
+        description="Only your name and mobile number are required. Share your goals and preferred package for a more specific estimate."
         aside={
           <a
             href={whatsappLink(

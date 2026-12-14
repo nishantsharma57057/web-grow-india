@@ -55,15 +55,10 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        path="/contact"
         eyebrow="Contact"
-        title={
-          <>
-            Tell us about
-            <br />
-            your business.
-          </>
-        }
-        description="Share a few details and we will help you find the right website package. If you are in a hurry, WhatsApp is the fastest way to reach us."
+        title="Talk to our website design team"
+        description="Call or WhatsApp us for a quick question. For a written quote, share your business type, the features you need and any existing website link."
         aside={
           <div className="ag-glass">
             <span className="ag-glass-label">What to send</span>

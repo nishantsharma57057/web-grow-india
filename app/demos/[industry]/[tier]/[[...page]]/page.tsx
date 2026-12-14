@@ -307,7 +307,13 @@ export async function generateMetadata({
   return {
     title: `${industry.name} — ${tier === "pro" ? "Business Pro" : "Basic"} website design (${pageLabel})`,
     description: `${industry.description} Sample ${tier === "pro" ? "admin-managed" : "portfolio"} website design by Grow Online India.`,
-    alternates: { canonical: `/demos/${slug}/${tier}` },
+    alternates: { canonical: `/demos/${slug}/${tier}${page?.length ? "/" + page[0] : ""}` },
+    robots: { index: !page?.length, follow: true },
+    openGraph: {
+      title: `${industry.name} — ${tier === "pro" ? "Business Pro" : "Basic"} design demo`,
+      description: `Explore a sample website for ${industry.name} by Grow Online India.`,
+      url: `/demos/${slug}/${tier}`, images: [`/demos/shots/${slug}.jpg`],
+    },
   };
 }
 
@@ -322,7 +328,7 @@ export default async function DemoPage({
   const query = await searchParams;
   const industry = getIndustry(resolved.industry);
 
-  if (!industry || !isTier(resolved.tier)) notFound();
+  if (!industry || !isTier(resolved.tier) || (resolved.page?.length ?? 0) > 1) notFound();
 
   const tier = resolved.tier;
   const pageSlug = resolved.page?.[0] ?? "";

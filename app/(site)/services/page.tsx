@@ -6,7 +6,7 @@ import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import { services } from "@/lib/services";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbSchema, servicesSchema } from "@/lib/schema";
+import { servicesSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Website Design & Development Services in India",
@@ -51,24 +51,12 @@ const demoLink: Record<string, { href: string; label: string }> = {
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd
-        data={[
-          servicesSchema(),
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Services", path: "/services" },
-          ]),
-        ]}
-      />
+      <JsonLd data={servicesSchema()} />
       <PageHero
+        path="/services"
         eyebrow="Services"
-        title={
-          <>
-            Websites that do
-            <br />a specific job.
-          </>
-        }
-        description="We keep the service list deliberately short. Everything below is designed, built and supported in-house by the two of us — no outsourcing, no handovers to an account manager."
+        title="Website design and development for Indian businesses"
+        description="Choose a portfolio site for enquiries, a dashboard to update your own content or an online store for orders and payments. Websites start at ₹5,999."
         aside={
           <div className="ag-glass">
             <span className="ag-glass-label">Not sure what you need?</span>

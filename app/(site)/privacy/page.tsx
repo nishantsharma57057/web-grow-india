@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How Grow Online India collects, uses and protects the information you share through website inquiries.",
+  openGraph: { title: "Privacy Policy", description: "How Grow Online India collects, uses and protects the information you share through website inquiries.", url: "/privacy", type: "website" },
   alternates: { canonical: "/privacy" },
 };
 
@@ -64,6 +65,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero
+        path="/privacy"
         eyebrow="Privacy Policy"
         title="Your information, handled carefully."
         description="This policy explains what we collect when you send an inquiry, why we collect it, and how you can have it removed."

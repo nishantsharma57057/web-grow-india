@@ -94,17 +94,12 @@ const includedAlways = [
 export default function PricingPage() {
   return (
     <>
-      <JsonLd data={[priceListSchema(), faqSchema(faqs)]} />
+      <JsonLd data={[priceListSchema(), faqSchema(faqs, "/pricing")]} />
       <PageHero
+        path="/pricing"
         eyebrow="Pricing"
-        title={
-          <>
-            A professional website
-            <br />
-            at a price that makes sense.
-          </>
-        }
-        description="Website packages for Indian businesses, with the features and limits written down. Start with a five-page website or add an admin dashboard and manage the site yourself."
+        title="How much does a business website cost in India?"
+        description="A five-page website starts at ₹5,999. A website with an admin dashboard costs ₹12,000. Online stores cost ₹12,000–₹15,000 depending on scope. Domain, hosting and applicable GST are extra."
         aside={
           <div className="ag-glass">
             <span className="ag-glass-label">Every package includes</span>
@@ -123,7 +118,7 @@ export default function PricingPage() {
             <div className="ag-head-row">
               <div>
                 <span className="ag-eyebrow">Website packages</span>
-                <h2 className="ag-h2">Three packages. One honest price list.</h2>
+                <h2 className="ag-h2">Compare website packages</h2>
               </div>
               <Link href="#compare" className="ag-btn ag-btn-outline ag-btn-sm">
                 Compare all features
