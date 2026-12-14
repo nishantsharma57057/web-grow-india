@@ -23,7 +23,7 @@ export default function PricingCards() {
             id={pkg.tier}
             className={`ag-pkg ${pkg.highlight ? "is-featured" : ""}`}
           >
-            {pkg.highlight ? <span className="ag-pkg-badge">Most chosen</span> : null}
+            {pkg.highlight ? <span className="ag-pkg-badge">Includes admin</span> : null}
             <h3 className="ag-pkg-name">{pkg.name}</h3>
             <p className="ag-pkg-label">{pkg.label}</p>
             <p className="ag-pkg-price">{pkg.price}</p>

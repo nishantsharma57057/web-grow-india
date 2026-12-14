@@ -25,7 +25,8 @@ type ClientWorkProps = {
 
 export default function ClientWork({ variant = "full", perPage }: ClientWorkProps) {
   const isHome = variant === "home";
-  const visible = isHome && perPage ? clients.slice(0, perPage) : clients;
+  const projects = clients.filter(client => client.image);
+  const visible = isHome && perPage ? projects.slice(0, perPage) : projects;
 
   return (
     <section id="clients" className={`ag-section ag-clients${isHome ? " is-home" : ""}`}>
@@ -37,15 +38,12 @@ export default function ClientWork({ variant = "full", perPage }: ClientWorkProp
               <h2 className="ag-h2">
                 {isHome
                   ? "Real businesses, live on the internet right now."
-                  : "Real businesses. Real websites. Running today."}
+                  : "Selected client projects"}
               </h2>
             </div>
           </div>
           <p className="ag-lede">
-            These are not mockups. Every website below belongs to a business we
-            designed and built for, and each one is online right now for its own
-            customers. Open any of them — the content inside is the client&apos;s
-            own.
+            Open a project to see how customers browse products, book a table or make an enquiry.
           </p>
         </Reveal>
 
@@ -104,11 +102,19 @@ export default function ClientWork({ variant = "full", perPage }: ClientWorkProp
           ))}
         </div>
 
+        {!isHome && (
+          <div className="project-links">
+            {clients.filter(client => !client.image).map(client => (
+              <a key={client.domain} href={client.url} target="_blank" rel="noopener noreferrer">
+                {client.name} <ArrowIcon />
+              </a>
+            ))}
+          </div>
+        )}
         {isHome ? (
           <Reveal className="ag-work-foot">
             <p>
-              Client websites, live today. Two more are in build — we add them
-              here only after launch.
+              Explore more projects in our portfolio.
             </p>
             <Link href="/portfolio#clients" className="ag-btn ag-btn-outline ag-btn-sm">
               See all client websites

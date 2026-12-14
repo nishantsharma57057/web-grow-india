@@ -34,9 +34,6 @@ bun run start
 | `ADMIN_SESSION_SECRET` | Recommended | Signs the admin session cookie. `openssl rand -hex 32`. |
 | `ADMIN_NOTIFY_WEBHOOK` | Optional | JSON webhook (Slack / Google Chat / Discord / n8n / Zapier) that receives a summary for every new inquiry. |
 | `DB_PATH` | Optional | SQLite file path. Defaults to `data/webgrow.db`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Shown in the footer and contact page. |
-| `NEXT_PUBLIC_CONTACT_PHONE` | Optional | Shown in the footer and contact page. |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional | Digits only with country code, e.g. `919876543210`. |
 
 Admin access is disabled (the login screen tells you why) until
 `ADMIN_PASSWORD` is set.
@@ -108,3 +105,7 @@ inquiries to persist.
 18 demo roots + sample subpages, valid/invalid inquiry submissions, cross-origin
 rejection, admin login (correct and incorrect password), authenticated status
 update and delete, and unauthenticated dashboard redirect.
+
+## Photography
+
+Delhi shopkeeper by [Alin Andersen](https://unsplash.com/photos/ppc5hXesrKY), used under the [Unsplash License](https://unsplash.com/license). Public enquiries use the phone and email in lib/site.ts.

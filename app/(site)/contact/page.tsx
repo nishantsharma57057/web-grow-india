@@ -8,7 +8,7 @@ import { site, whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact — Get a Website Quote Today",
   description:
-    "Talk to Grow Online India about a website for your business. Call, WhatsApp, email or send an inquiry — we reply within one working day with a recommendation and a fixed price.",
+    "Talk to Grow Online India about a website for your business. Call, WhatsApp, email or send an inquiry — we respond with a recommendation and a fixed price.",
   keywords: [
     "website designer near me",
     "get a website quote India",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Grow Online India — Website Design Enquiries",
     description:
-      "Call, WhatsApp or email Grow Online India. Replies within one working day, with a clear recommendation and a fixed price.",
+      "Call, WhatsApp or email Grow Online India. Get a clear recommendation and a fixed price.",
     url: "/contact",
     type: "website",
   },
@@ -39,12 +39,12 @@ const channels = [
     label: "Email",
     value: site.email,
     href: `mailto:${site.email}`,
-    note: "Replies within one working day",
+    note: "Send a project brief",
     icon: <path d="M3 6h18v12H3zM3 6l9 7 9-7" />,
   },
   {
     label: "WhatsApp",
-    value: "Message the studio",
+    value: "Chat on WhatsApp",
     href: whatsappLink(),
     note: "Fastest for quick questions",
     icon: <path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.4-1.3A9 9 0 1 0 12 3Z" />,
@@ -66,11 +66,8 @@ export default function ContactPage() {
         description="Share a few details and we will help you find the right website package. If you are in a hurry, WhatsApp is the fastest way to reach us."
         aside={
           <div className="ag-glass">
-            <span className="ag-glass-label">Reply time</span>
-            <p>
-              Every inquiry gets a reply within one working day — a real answer
-              with a package recommendation, not an automated acknowledgement.
-            </p>
+            <span className="ag-glass-label">What to send</span>
+            <p>Share what you sell, who you serve and what you want visitors to do. If you have a website, include the link.</p>
             <p style={{ marginTop: 12, fontSize: 11.5 }}>{site.hours}</p>
           </div>
         }
@@ -112,20 +109,7 @@ export default function ContactPage() {
                 ))}
               </div>
 
-              <div className="ag-panel" style={{ marginTop: 16 }}>
-                <span className="ag-panel-label">Studio</span>
-                <p
-                  style={{
-                    marginTop: 10,
-                    fontSize: 13,
-                    lineHeight: 1.7,
-                    color: "var(--ag-muted)",
-                  }}
-                >
-                  {site.location}. We work with businesses across India and meet
-                  online; in-person meetings can be arranged for local projects.
-                </p>
-              </div>
+
 
               <div className="ag-quote" style={{ marginTop: 16 }}>
                 <span style={{ marginTop: 0 }}>Already have a website?</span>

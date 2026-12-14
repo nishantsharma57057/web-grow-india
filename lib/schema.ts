@@ -39,7 +39,6 @@ export const organizationSchema = () => ({
     addressRegion: "India",
   },
   knowsAbout: seoKeywords,
-  sameAs: site.socials.map((social) => social.href),
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: [

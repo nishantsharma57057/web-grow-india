@@ -8,10 +8,10 @@ export const site = {
   tagline: "Your Business Deserves a Better Website.",
   description:
     "Grow Online India is a website design and development company for Indian businesses — business websites from ₹5,999, admin dashboards at ₹12,000 and e-commerce builds from ₹12,000.",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210",
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 98765 43210",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@growonlineindia.com",
-  location: "Remote-first studio · Serving businesses across India",
+  whatsappNumber: "918433156260",
+  phone: "+91 84331 56260",
+  email: "info@growonlineindia.com",
+  location: "Serving businesses across India",
   areaServed: [
     "Delhi NCR",
     "Mumbai",
@@ -25,12 +25,7 @@ export const site = {
     "Indore",
   ],
   hours: "Mon – Sat · 10:00 AM to 7:00 PM IST",
-  // Replace these placeholder destinations with the real business profiles.
-  socials: [
-    { label: "Instagram", href: "https://www.instagram.com/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
-    { label: "Facebook", href: "https://www.facebook.com/" },
-  ],
+  socials: [] as { label: string; href: string }[],
 };
 
 export const whatsappLink = (message?: string) =>

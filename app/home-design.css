@@ -4035,3 +4035,97 @@
   }
 
 }
+
+/* Agency homepage and shared contact controls */
+.ag { --ag-ink:#100c1d; --ag-paper:#faf9fc; --ag-radius:16px }
+.ag .ag-header { background:#100c1df7; border-color:#ffffff15 }
+.ag .ag-phone { font-size:16px; font-variant-numeric:tabular-nums }
+.ag .ag-btn, .ag-modal .ag-btn { border-radius:10px; box-shadow:none }
+.ag-btn::after { display:none }
+.ag-modal { max-height:calc(100dvh - 40px); overflow-y:auto }
+.ag-mobile-menu.is-open { overflow-y:auto; max-height:calc(100dvh - 92px) }
+.direct-contact { position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom)); display:grid; gap:10px; z-index:40 }
+.direct-contact a { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#5636db; color:white; box-shadow:0 4px 18px #100c1d30 }
+.direct-contact a:last-child { background:#08884b }
+.direct-contact svg { width:26px; height:26px }
+.agency { background:white; color:#100c1d }
+.agency .duo { display:grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); align-items:center; gap:5% }
+.agency .intro { background:#100c1d; color:white; padding:clamp(142px,12vw,184px) 0 clamp(66px,7vw,114px) }
+.agency .agency-kicker { font:700 12px/1.5 var(--font-sans); letter-spacing:.14em; text-transform:uppercase; color:#5937da; margin-bottom:20px }
+.agency .intro .agency-kicker { color:#bcaeff }
+.agency h1,.agency h2,.agency h3 { font-family:var(--font-display); font-weight:700; letter-spacing:-.055em; text-wrap:balance; line-height:1.07 }
+.agency h1 { font-size:clamp(50px,5.1vw,73px); color:white }
+.agency h1 em { color:#b8a8ff; font-style:normal }
+.agency .pitch,.agency .story p:not(.agency-kicker) { font-size:17px; line-height:1.7; margin:24px 0 30px; max-width:48ch }
+.agency .pitch { color:#d7d4e2 }
+.agency .actions,.agency .picker,.agency .caption { display:flex; align-items:center; gap:24px; flex-wrap:wrap }
+.agency .actions .ag-btn { font-size:16px; padding:18px 26px; background:#6140ee }
+.agency .rate { margin-top:19px; color:#c4bfce; font-size:14px }
+.agency .rate strong { color:white; font-size:17px }
+.agency .picker { gap:22px; margin-bottom:16px }
+.agency .picker button { font-size:14px; font-weight:600; color:#c1bccd; cursor:pointer; border-bottom:2px solid transparent; padding:10px 0 }
+.agency .picker [aria-pressed=true] { color:white; border-color:#a38eff }
+.agency .screen { display:block; position:relative; aspect-ratio:1.52; background:#272237; border-radius:14px; overflow:hidden; box-shadow:0 0 0 1px #ffffff30,0 20px 48px #0003 }
+.agency .screen img { object-fit:cover; object-position:top }
+.agency .caption { justify-content:space-between; font-size:14px; gap:10px; margin-top:20px }
+.agency a { font-weight:650 }
+.agency .caption a:last-child { color:#cabfff }
+.agency .band { padding-block:clamp(60px,7vw,102px); scroll-margin-top:70px }
+.agency h2 { font-size:clamp(34px,3.5vw,50px); line-height:1.14 }
+.agency .offers { display:grid; grid-template-columns:repeat(3,1fr); gap:4%; margin:44px 0 30px }
+.agency article { border-top:2px solid #100c1d; padding-block:24px; display:flex; flex-direction:column; align-items:start }
+.agency article h3 { font-size:20px; letter-spacing:-.03em }
+.agency article strong { font:700 clamp(24px,2.1vw,30px)/1.2 var(--font-display); letter-spacing:-.05em; margin-top:18px }
+.agency article p,.agency details p,.agency .story p:not(.agency-kicker) { color:#524e61; line-height:1.7 }
+.agency article p { margin:16px 0 24px }
+.agency article a { margin-top:auto }
+.agency .band a { color:#5030cd }
+.agency .story { background:#f4f2fa }
+.agency .story img { width:100%; border-radius:14px }
+.agency .questions { align-items:start }
+.agency .questions h2 { margin-bottom:26px }
+.agency details { border-bottom:1px solid #dcd9e5; padding:19px 0 }
+.agency details p { margin-top:12px }
+.agency summary { font-weight:650; cursor:pointer; display:flex; justify-content:space-between; gap:24px }
+.agency summary::after { content:"+"; color:#573ad2 }
+.agency details[open] summary::after { content:"−" }
+.agency a:hover { text-decoration:underline; text-underline-offset:5px }
+.agency :focus-visible,.direct-contact a:focus-visible { outline:3px solid #9682ff; outline-offset:4px }
+@media (prefers-reduced-motion:no-preference) {
+  .agency .screen img { animation:project-in .28s ease-out; transition:transform .45s ease }
+  .agency .screen:hover img { transform:scale(1.018) }
+  .direct-contact a { transition:transform .2s ease }
+  .direct-contact a:hover { transform:translateY(-3px) }
+}
+@keyframes project-in { from { opacity:.65; transform:translateY(5px) } }
+@media(max-width:900px){
+  .agency .duo,.agency .offers { grid-template-columns:1fr; gap:36px }
+  .agency .offers { gap:8px }
+  .agency .intro { padding:124px 0 56px }
+  .agency h1 { font-size:clamp(40px,9vw,66px); max-width:15ch }
+  .agency .pitch { margin:20px 0 24px; font-size:16px }
+  .agency .actions { gap:18px }
+  .agency .actions .ag-btn { padding:16px 19px }
+  .agency .caption,.agency .picker button { font-size:13px }
+  .direct-contact { right:10px; bottom:calc(12px + env(safe-area-inset-bottom)) }
+  .direct-contact a { width:44px; height:44px }
+  .ag-footer { padding-bottom:120px }
+  .agency .questions summary { padding-right:32px }
+}
+@media(prefers-reduced-motion:reduce){
+  .ag *, .ag-modal-overlay * { animation:none!important; transition:none!important }
+}
+.cost-note { margin-bottom:12px; color:#524e61; font-size:14px }
+.project-links { margin-top:24px; display:flex; flex-wrap:wrap; gap:22px }
+.project-links a { display:inline-flex; align-items:center; gap:6px; color:#5030cd; font-weight:600 }
+.direct-contact span { display:none }
+.ag-story-metric strong { font-size:32px }
+.agency #work, .agency #about { scroll-margin-top:100px }
+@media(max-width:900px) {
+  .direct-contact { inset:auto 0 0; display:flex; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid #e6e1f5 }
+  .direct-contact a { display:flex; justify-content:center; flex:1; gap:8px; box-shadow:none; border-radius:9px; font-size:14px; font-weight:650 }
+  .direct-contact span { display:inline }
+  .direct-contact svg { width:21px; height:21px }
+  .ag input, .ag select, .ag textarea, .ag-modal input, .ag-modal select { font-size:16px }
+  html:has(.direct-contact) { scroll-padding-bottom:82px }
+}

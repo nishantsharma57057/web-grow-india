@@ -9,9 +9,9 @@ export default function DesignFooter() {
         <div className="ag-footer-grid">
           <div>
             <a
-              href="/#main"
+              href="/"
               className="ag-footer-logo"
-              aria-label="Grow Online India — back to top"
+              aria-label="Grow Online India — home"
             >
               <Image
                 src="/brand/logo.webp"
@@ -22,54 +22,11 @@ export default function DesignFooter() {
               />
             </a>
             <p className="ag-footer-about">
-              A two-partner website studio helping Indian businesses get a
+              A two-partner web agency helping Indian businesses get a
               professional online presence — with published prices and a direct
               line to the people doing the work.
             </p>
-            <div className="ag-socials">
-              {[
-                {
-                  label: "Instagram",
-                  href: site.socials[0].href,
-                  icon: (
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                      <rect x="4" y="4" width="16" height="16" rx="5" />
-                      <circle cx="12" cy="12" r="3.4" />
-                      <path d="M16.8 7.4h.01" strokeLinecap="round" />
-                    </svg>
-                  ),
-                },
-                {
-                  label: "LinkedIn",
-                  href: site.socials[1].href,
-                  icon: (
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                      <rect x="4" y="4" width="16" height="16" rx="3" />
-                      <path d="M8 10.5V16M8 7.8v.1M12 16v-3.2a2 2 0 0 1 4 0V16" strokeLinecap="round" />
-                    </svg>
-                  ),
-                },
-                {
-                  label: "Facebook",
-                  href: site.socials[2].href,
-                  icon: (
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                      <path d="M14.5 20v-6h2.2l.4-2.6h-2.6V9.7c0-.8.3-1.4 1.4-1.4h1.3V6a17 17 0 0 0-1.9-.1c-2 0-3.4 1.2-3.4 3.5v2H10V14h2.3v6" strokeLinejoin="round" />
-                    </svg>
-                  ),
-                },
-              ].map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
+
           </div>
 
           <div>
@@ -95,13 +52,6 @@ export default function DesignFooter() {
           <div>
             <h4>Get in touch</h4>
             <div className="ag-footer-contact">
-              <div>
-                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                  <path d="M10 17s5.5-4.6 5.5-9A5.5 5.5 0 0 0 4.5 8c0 4.4 5.5 9 5.5 9Z" strokeLinejoin="round" />
-                  <circle cx="10" cy="8" r="2" />
-                </svg>
-                <span>{site.location}</span>
-              </div>
               <div>
                 <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                   <rect x="3" y="5" width="14" height="10" rx="2" />

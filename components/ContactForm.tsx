@@ -62,9 +62,9 @@ function validate(form: FormState) {
 
   if (!/^[6-9]\d{9}$/.test(phone))
     errors.phone = "Enter a valid 10-digit Indian mobile number.";
-  if (!EMAIL_RE.test(form.email.trim()))
+  if (form.email.trim() && !EMAIL_RE.test(form.email.trim()))
     errors.email = "Enter a valid email address.";
-  // Quick enquiry: only name, mobile and email are required. The other
+  // Quick enquiry: only name and mobile are required. The other
   // answers are optional and are collected in the follow-up conversation.
   return errors;
 }
@@ -92,7 +92,6 @@ export default function ContactForm({
   const successRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!defaultPackage) return;
     const params = new URLSearchParams(window.location.search);
     const requested = params.get("package");
     if (requested && inquiryPackages.includes(requested)) {
@@ -199,14 +198,13 @@ export default function ContactForm({
           Your inquiry has been received.
         </h3>
         <p className="mt-2 max-w-md text-[13.5px] leading-relaxed text-slate">
-          Thank you. We will get back to you within one working day on the phone
-          number and email you shared. Your reference number is{" "}
+          Thank you. We will call the number you shared. Your reference number is{" "}
           <span className="font-mono text-[13px] font-bold text-ink">{reference}</span>.
         </p>
         <div className="mt-5 rounded-xl border border-line bg-paper p-4 text-[12.5px] leading-relaxed text-slate">
           <p className="font-semibold text-ink">What happens next</p>
           <ol className="mt-2 list-decimal space-y-1 pl-4">
-            <li>We review your requirements and reply within one working day.</li>
+            <li>We review your requirements before calling.</li>
             <li>You get a clear recommendation, scope and fixed price.</li>
             <li>If it fits, we share a start date and begin the design.</li>
           </ol>
@@ -266,12 +264,12 @@ export default function ContactForm({
             Tell us about your business
           </h3>
           <p className="mt-1 text-[12.5px] text-slate">
-            Only your name, mobile number and email are required. The rest helps
+            Only your name and mobile number are required. The rest helps
             us quote faster.
           </p>
         </div>
         <span className="hidden rounded-full bg-paper px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate/70 ring-1 ring-line sm:block">
-          Reply in 1 working day
+          Request a callback
         </span>
       </div>
 
@@ -343,7 +341,7 @@ export default function ContactForm({
             inputMode="tel"
             autoComplete="tel"
             className="field"
-            placeholder="+91 98765 43210"
+            placeholder="10-digit mobile number"
             value={form.phone}
             onChange={update("phone")}
             aria-invalid={invalid("phone")}
@@ -355,7 +353,7 @@ export default function ContactForm({
 
         <div>
           <label htmlFor={`${uid}-email`} className="label">
-            Email address <span className="text-electric">*</span>
+            Email address (optional)
           </label>
           <input
             id={`${uid}-email`}
