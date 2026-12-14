@@ -21,9 +21,11 @@ const TYPE_MAP: Record<string, string> = {
 export default function EnquiryPopup({
   className = "ag-btn ag-btn-violet ag-btn-sm",
   label = "Enquiry now",
+  brief = "",
 }: {
   className?: string;
   label?: string;
+  brief?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -61,7 +63,7 @@ export default function EnquiryPopup({
           websiteType: TYPE_MAP[form.websiteType],
           packageInterest: "Not sure yet",
           features: "",
-          message: "",
+          message: brief,
         }),
       });
       const data = await response.json().catch(() => null);
@@ -135,7 +137,7 @@ export default function EnquiryPopup({
         >
           <div className="ag-modal" onClick={(e) => e.stopPropagation()}>
             <div className="ag-modal-head">
-              <h3>Enquiry now</h3>
+              <h3>{brief || "Enquiry now"}</h3>
               <button
                 type="button"
                 className="ag-modal-close"
@@ -237,7 +239,7 @@ export default function EnquiryPopup({
                 </button>
 
                 <a
-                  href={whatsappLink()}
+                  href={whatsappLink(brief ? `Hi Grow Online India, I am interested in ${brief}.` : undefined)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ag-btn ag-btn-whatsapp w-full"

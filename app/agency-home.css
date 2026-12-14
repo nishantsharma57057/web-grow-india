@@ -1,0 +1,74 @@
+.agency .intro h1 { font-size:clamp(46px,4.6vw,66px) }
+.agency .launch-link { display:inline-block; margin-top:8px; color:#c6baff; font-size:14px }
+.agency .band .ag-btn-violet { color:white; min-height:48px; padding:14px 21px; background:#5934de }
+.agency .band .ag-btn-violet:hover { background:#482ab7 }
+.agency .showcase .pitch,.agency .launch .pitch,.agency .cases p,.agency .process p { color:#524e61; line-height:1.7 }
+.agency .sectors,.agency .demo-links { display:flex; flex-wrap:wrap; gap:12px; margin:32px 0 44px }
+.sectors button { border:1px solid #d8d4e4; border-radius:40px; padding:12px 21px; font-weight:600; cursor:pointer; font-size:15px }
+.sectors button:hover { border-color:#6748eb }
+.sectors button[aria-pressed=true] { background:#100c1d; color:white; border-color:#100c1d }
+.agency .showcase h3 { font-size:clamp(31px,3vw,43px); line-height:1.18; letter-spacing:-.04em }
+.agency .text-link { display:block; margin-top:20px; font-size:15px }
+.agency .sample { border-radius:20px; border:1px solid #e3deed; overflow:hidden; box-shadow:0 20px 70px #21134812 }
+.agency .sample img { width:100%; height:clamp(145px,15vw,216px); object-fit:cover }
+.sample > div { padding:22px 28px 28px }
+.sample small { color:#5940b3; font-weight:650 }
+.sample h4 { font:700 24px/1.25 var(--font-display); letter-spacing:-.04em; margin:6px 0 18px }
+.sample label { display:block; font-size:14px; font-weight:600 }
+.sample select,.sample button { margin-top:9px; width:100%; min-height:48px; padding:10px 14px; border:1px solid #d9d4e5; border-radius:9px; background:white; font-size:16px; cursor:pointer }
+.sample button { background:#19142c; color:white; font-weight:600; border:none; margin-top:14px }
+.sample p { margin-top:16px; padding:15px; line-height:1.6; background:#f4f2fa; border-radius:10px }
+.agency .demo-links { margin:42px 0 0; gap:16px 36px; padding-top:24px; border-top:1px solid #e6e1f5; font-size:15px }
+.agency .journey,.agency .closing { background:#161129; color:white }
+.agency .journey .agency-kicker,.agency .journey a { color:#c8bcff }
+.agency .journey .pitch { margin:18px 0 }
+.path-chart { background:#241c41; padding:32px; border-radius:20px }
+.path-chart svg { width:100%; overflow:visible }
+.path-chart p { color:#ccc5de; font-size:13px; line-height:1.6; margin:26px 0 0 }
+.agency .cases h2,.agency .closing h2 { max-width:21ch }
+.agency .cases .duo { align-items:start; margin:40px 0 32px }
+.agency .cases img { width:100%; aspect-ratio:1.56; object-fit:cover; object-position:top; margin-bottom:20px; border:1px solid #e6e1f5; border-radius:16px }
+.agency .cases .duo a { font:700 21px/1.3 var(--font-display); color:#100c1d; letter-spacing:-.03em }
+.agency .cases p:not(.agency-kicker),.agency .process li p { margin-top:12px }
+.launch { background:#eee9ff; scroll-margin-top:80px }
+.agency .launch .pitch { margin-bottom:0 }
+.availability { padding:32px 36px; background:white; border-radius:18px }
+.availability strong { font:750 54px/1.2 var(--font-display); letter-spacing:-.055em }
+.availability strong span { font-size:30px; color:#706985 }
+.availability progress { display:block; width:100%; height:12px; margin:22px 0; border:none; border-radius:8px; overflow:hidden; background:#ede9fa; color:#6845ed; accent-color:#6845ed }
+.availability progress::-webkit-progress-bar { background:#ede9fa }
+.availability progress::-webkit-progress-value { background:#6845ed }
+.availability progress::-moz-progress-bar { background:#6845ed }
+.agency .availability h3,.agency .process h3 { font-size:22px; line-height:1.35; letter-spacing:-.04em }
+.availability button { margin-top:20px }
+.process ol { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin:40px 0 28px; list-style:none; padding:0; counter-reset:step }
+.process li::before { counter-increment:step; content:counter(step,decimal-leading-zero); display:block; color:#603eec; font:650 30px/1 var(--font-display); margin-bottom:16px }
+.agency .questions { border-top:1px solid #e6e1f5 }
+.closing p { margin:22px 0 30px; max-width:56ch; line-height:1.7; color:#ded9f0 }
+.agency .closing a { color:white }
+@media(prefers-reduced-motion:no-preference) {
+  .drawing .trend { stroke-dasharray:1; animation:draw-path 1.8s ease-out both }
+  .drawing g { animation:appear .35s both }
+  .drawing g:nth-of-type(2) { animation-delay:.42s }
+  .drawing g:nth-of-type(3) { animation-delay:.82s }
+  .drawing g:nth-of-type(4) { animation-delay:1.35s }
+  .sample img { animation:appear .25s both }
+}
+@keyframes draw-path { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes appear { from { opacity:0 } to { opacity:1 } }
+@media(max-width:900px) {
+  .agency .intro h1 { font-size:clamp(38px,8.5vw,60px) }
+  .agency .process ol { grid-template-columns:1fr; gap:26px }
+  .availability,.sample > div { padding:20px }
+  .path-chart { padding:18px }
+  .agency .intro .actions { gap:16px }
+}
+@media(max-width:560px) {
+  .agency .sectors { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:24px 0 32px }
+  .sectors button { padding:10px 4px; font-size:14px; min-height:46px }
+  .agency .showcase .duo { gap:22px }
+  .agency .showcase .sample { order:-1 }
+  .agency .demo-links { flex-direction:column; margin-top:28px }
+  .agency .band .ag-btn-violet { white-space:normal; padding-inline:15px }
+  .agency .intro .actions .ag-btn { padding-inline:14px; font-size:15px }
+}
