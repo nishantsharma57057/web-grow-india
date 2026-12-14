@@ -72,3 +72,29 @@
   .agency .band .ag-btn-violet { white-space:normal; padding-inline:15px }
   .agency .intro .actions .ag-btn { padding-inline:14px; font-size:15px }
 }
+
+.agency .intro { position:relative; isolation:isolate; overflow:clip }
+.hero-graph {
+  position:absolute; inset:auto 0 0; width:100%; height:88%; z-index:-1;
+  pointer-events:none; mask-image:linear-gradient(to right,#000,rgba(0,0,0,.14) 12%,rgba(0,0,0,.14) 35%,#000 55%);
+}
+.hero-trace { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  .hero-trace {
+    display:block; stroke-dasharray:.08 1.1;
+    filter:drop-shadow(0 0 6px #b69aff);
+    animation:hero-growth 8s linear infinite;
+  }
+}
+@keyframes hero-growth {
+  from { stroke-dashoffset:.08 }
+  to { stroke-dashoffset:-1.1 }
+}
+.agency a[href^="https://wa.me/"] {
+  display:inline-flex; gap:9px; align-items:center; min-height:44px;
+}
+.agency .wa-mark { color:#09844b; flex:none }
+.agency .closing .wa-mark { color:#54e797 }
+@media (max-width:900px) {
+  .hero-graph { height:48%; opacity:.7 }
+}

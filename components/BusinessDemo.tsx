@@ -1,5 +1,6 @@
 "use client";
 
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -68,7 +69,7 @@ export default function BusinessDemo() {
           <h3>“{item.question}”</h3>
           <p className="pitch">{item.explanation}</p>
           <EnquiryPopup label="I want this for my business" brief={brief} />
-          <a className="text-link" href={whatsappLink(`Hi Grow Online India, I liked the ${item.label} demo. Can we discuss a website with this feature — ${item.heading}?`)}>Discuss this on WhatsApp ↗</a>
+          <a className="text-link" href={whatsappLink(`Hi Grow Online India, I liked the ${item.label} demo. Can we discuss a website with this feature — ${item.heading}?`)}><WhatsAppIcon /><span>Discuss this on WhatsApp</span></a>
         </div>
         <div className="sample">
           <Image key={item.image} src={`/demos/${item.image}.jpg`} width={780} height={350} sizes="(max-width:900px) 95vw, 560px" alt={item.alt} />

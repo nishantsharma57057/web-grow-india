@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Image from "next/image";
 import Link from "next/link";
 import EnquiryPopup from "@/components/EnquiryPopup";
@@ -10,6 +11,7 @@ import JsonLd from "@/components/JsonLd";
 import { faqSchema, priceListSchema } from "@/lib/schema";
 import { homeFaqs, packages, inquiryPackages, whatsappLink } from "@/lib/site";
 import BusinessDemo from "@/components/BusinessDemo";
+import HeroGraph from "@/components/HeroGraph";
 import GrowthPath from "@/components/GrowthPath";
 import { clients } from "@/lib/clients";
 import "./home-design.css";
@@ -60,6 +62,7 @@ export default function HomePage() {
       <main id="main" className="agency">
         <JsonLd data={[faqSchema(), priceListSchema()]} />
         <section className="intro">
+          <HeroGraph />
           <div className="ag-shell duo">
             <div>
               <p className="agency-kicker">Web design agency · India</p>
@@ -165,7 +168,7 @@ export default function HomePage() {
           <div>
             <p className="agency-kicker">Before you decide</p>
             <h2>Questions about your project?</h2>
-            <a href={whatsappLink()}>Ask us on WhatsApp ↗</a>
+            <a href={whatsappLink()}><WhatsAppIcon /><span>Ask us on WhatsApp</span></a>
           </div>
           <div>
             {homeFaqs.map(({q, a}) => (
@@ -179,7 +182,7 @@ export default function HomePage() {
             <p>Send us your business name and one task, like booking a visit or requesting a quote. We’ll suggest a suitable demo and package.</p>
             <div className="actions">
               <EnquiryPopup label="Request a callback" />
-              <a href={whatsappLink("Hi Grow Online India, my business is ____. I want customers to ____. Which demo would you recommend?")}>Chat on WhatsApp ↗</a>
+              <a href={whatsappLink("Hi Grow Online India, my business is ____. I want customers to ____. Which demo would you recommend?")}><WhatsAppIcon /><span>Chat on WhatsApp</span></a>
             </div>
           </div>
         </section>
