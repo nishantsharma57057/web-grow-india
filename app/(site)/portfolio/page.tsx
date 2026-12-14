@@ -86,12 +86,10 @@ export default function PortfolioPage() {
         eyebrow="Portfolio"
         title={
           <>
-            Websites running for real businesses.
-            <br />
-            And designs for the ones that come next.
+            Client projects and industry demos
           </>
         }
-        description="This page has two halves. First, the client websites we built and still maintain — open any of them and you are looking at a live business. Below that, nine designs we made for industries we work with often, each written around the questions that industry's customers actually ask."
+        description="Visit a client website or try a sample design for your business."
       />
 
       <ClientWork />
@@ -140,7 +138,7 @@ export default function PortfolioPage() {
 
             <Reveal delay={80}>
               <article className="ag-pkg is-featured">
-                <span className="ag-pkg-badge">Most chosen</span>
+                <span className="ag-pkg-badge">Includes admin</span>
                 <h3 className="ag-pkg-name">Business Pro</h3>
                 <p className="ag-pkg-label">The same website, with a dashboard behind it.</p>
                 <p className="ag-pkg-price">₹12,000</p>

@@ -65,7 +65,7 @@ export default function DesignHeader() {
       />
 
       <div className="ag-shell ag-header-inner">
-        <a href="#main" className="ag-logo" aria-label="Grow Online India — home">
+        <a href="/" className="ag-logo" aria-label="Grow Online India — home">
           <Image
             src="/brand/logo-header.webp"
             alt="Grow Online India"
@@ -109,7 +109,7 @@ export default function DesignHeader() {
             {site.phone}
           </a>
 
-          <EnquiryPopup className="ag-btn ag-btn-violet ag-btn-sm" label="Enquiry now" />
+          <EnquiryPopup className="ag-btn ag-btn-violet ag-btn-sm" label="Enquiry Now" />
 
           <button
             type="button"
@@ -129,11 +129,11 @@ export default function DesignHeader() {
       </div>
 
       <div
-        id="ag-mobile-menu"
+        id="ag-mobile-menu" inert={!open}
         className={`ag-mobile-menu ${open ? "is-open" : ""}`}
       >
         <div className="ag-shell">
-          <a href="#main" className="ag-mobile-logo" aria-label="Grow Online India — home">
+          <a href="/" className="ag-mobile-logo" aria-label="Grow Online India — home">
             <Image
               src="/brand/logo-header.webp"
               alt="Grow Online India"
@@ -165,7 +165,7 @@ export default function DesignHeader() {
                 </svg>
               </a>
             ))}
-            <EnquiryPopup className="ag-btn ag-btn-violet" label="Enquiry now" />
+            <EnquiryPopup className="ag-btn ag-btn-violet" label="Enquiry Now" />
           </nav>
         </div>
       </div>

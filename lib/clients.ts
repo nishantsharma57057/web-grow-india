@@ -12,9 +12,9 @@ export type ClientSite = {
 export const clients: ClientSite[] = [
   {
     name: "Aanch The Fire",
-    url: "http://aanchthefire.com/",
+    url: "https://aanchthefire.com/",
     domain: "aanchthefire.com",
-    niche: "Restro & party hall",
+    niche: "Restaurant & events",
     location: "Sikandra, Agra",
     summary:
       "A restaurant site people can actually use at the table: the full menu with printed prices, dine-in pre-orders, table requests, and a separate enquiry route for birthdays and ring ceremonies in the party hall.",

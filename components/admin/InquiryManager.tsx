@@ -395,14 +395,14 @@ export default function InquiryManager({
                     >
                       WhatsApp reply
                     </a>
-                    <a
+                    {inquiry.email && <a
                       href={`mailto:${inquiry.email}?subject=${encodeURIComponent(
                         `Your website inquiry ${inquiry.id}`,
                       )}`}
                       className="rounded-full border border-ink/15 px-3 py-1.5 text-[10.5px] font-semibold text-ink"
                     >
                       Email reply
-                    </a>
+                    </a>}
                     <a
                       href={`tel:${inquiry.phone}`}
                       className="rounded-full border border-ink/15 px-3 py-1.5 text-[10.5px] font-semibold text-ink"

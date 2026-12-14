@@ -56,10 +56,9 @@ export function validateInquiry(payload: unknown): ValidationResult {
   if (!/^[6-9]\d{9}$/.test(phone))
     errors.phone = "Enter a valid 10-digit Indian mobile number.";
 
-  if (!EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
+  if (email && !EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
 
-  // The quick-enquiry form asks for the essentials only: name, phone and
-  // email are required, the rest is optional and can be collected later.
+  // A name and Indian mobile number are enough for a callback.
   if (category.length > 0 && !industriesList.includes(category))
     errors.category = "Select your business category.";
   if (websiteType.length > 0 && !websiteTypes.includes(websiteType))

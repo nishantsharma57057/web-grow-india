@@ -56,7 +56,7 @@ export async function POST(request: Request) {
         id: inquiry.id,
         notified,
         message:
-          "Thank you — your inquiry has been received. We will contact you within one working day.",
+          "Thank you — your inquiry has been received.",
       },
       { status: 201 },
     );

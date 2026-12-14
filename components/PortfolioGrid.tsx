@@ -1,20 +1,10 @@
 import Link from "next/link";
-import MiniSite, { type MiniPreset } from "./MiniSite";
+import Image from "next/image";
 import Reveal from "./Reveal";
 import { industries } from "@/lib/industries";
 import { portfolioNotes } from "@/lib/portfolio-notes";
 
-const presetBySlug: Record<string, MiniPreset> = {
-  "interior-designers": "interior",
-  "makeup-artists": "makeup",
-  "real-estate": "realestate",
-  "dental-clinics": "dental",
-  "wedding-planners": "wedding",
-  "wedding-photographers": "photographer",
-  "coaching-institutes": "coaching",
-  "hotels-resorts": "hotel",
-  "jewellery-boutiques": "jewellery",
-};
+
 
 export default function PortfolioGrid({ compact = false }: { compact?: boolean }) {
   return (
@@ -24,7 +14,7 @@ export default function PortfolioGrid({ compact = false }: { compact?: boolean }
           <div className="ag-head-row">
             <div>
               <span className="ag-eyebrow">Designs by industry</span>
-              <h2 className="ag-h2">One design for each kind of business.</h2>
+              <h2 className="ag-h2">Explore the demos</h2>
             </div>
             <div className="ag-mini-stats is-light" style={{ minWidth: 260 }}>
               <div>
@@ -38,17 +28,13 @@ export default function PortfolioGrid({ compact = false }: { compact?: boolean }
             </div>
           </div>
           <p className="ag-lede">
-            None of these are recoloured templates. Each design started from one
-            question a real business owner asked us — what does a guest need to see
-            before booking, what does a parent compare before paying fees — and was
-            built around that answer. Read the brief under each one; if it sounds
-            like your business, that design is already half-done for you.
+            Choose your industry and compare the basic website with the version that includes an admin dashboard.
           </p>
         </Reveal>
 
         <div className="ag-work-grid is-three">
           {industries.map((industry, index) => {
-            const preset = presetBySlug[industry.slug] ?? "interior";
+
             const note = portfolioNotes[industry.slug];
             return (
               <Reveal key={industry.slug} delay={(index % 3) * 70} className="ag-cell">
@@ -68,8 +54,8 @@ export default function PortfolioGrid({ compact = false }: { compact?: boolean }
                       <i />
                       <span />
                     </div>
-                    <div style={{ padding: 12 }}>
-                      <MiniSite preset={preset} />
+                    <div className="ag-shot">
+                      <Image src={`/demos/shots/${industry.slug}.jpg`} alt={industry.name + " demo homepage"} fill sizes="(max-width: 800px) 95vw, 360px" />
                     </div>
                   </Link>
 

@@ -7,7 +7,7 @@ import { inquiryPackages, processSteps, whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Get a Website — Start Your Project from ₹5,999",
   description:
-    "Start a website project with Grow Online India. Share your business details, website type and preferred package, and we will reply within one working day with a clear recommendation and a fixed price from ₹5,999.",
+    "Start a website project with Grow Online India. Share your business details, website type and preferred package, and we will reply with a clear recommendation and a fixed price from ₹5,999.",
   keywords: [
     "get a website built India",
     "website design booking India",
@@ -31,12 +31,10 @@ export default function StartProjectPage() {
         eyebrow="Project inquiry"
         title={
           <>
-            Get your website
-            <br />
-            started this week.
+            Get a website quote
           </>
         }
-        description="Fill in the form and we will reply within one working day with a recommendation, a clear scope and a fixed price. Nothing is charged until you approve the quote."
+        description="Fill in the form and we will reply with a recommendation, a clear scope and a fixed price. Nothing is charged until you approve the quote."
         aside={
           <a
             href={whatsappLink(

@@ -5,24 +5,23 @@ import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
-import { clients } from "@/lib/clients";
 import { industries } from "@/lib/industries";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: { absolute: "About Grow Online India — Website Design Studio" },
+  title: { absolute: "About Grow Online India — Website Design Agency" },
   description:
-    "Grow Online India is a two-partner website design and development studio in India, helping small and growing businesses build a professional online presence at published, affordable prices.",
+    "Grow Online India is a two-partner website design and development agency in India, helping small and growing businesses build a professional online presence at published, affordable prices.",
   keywords: [
-    "website design studio India",
+    "website design agency India",
     "website design company India",
     "affordable website developer India",
     "freelance website designer India",
   ],
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Grow Online India — Website Design Studio",
+    title: "About Grow Online India — Website Design Agency",
     description:
       "Two partners who design, build and support websites for Indian businesses — with published prices and direct contact.",
     url: "/about",
@@ -71,8 +70,8 @@ const principles = [
     text: "Most of your customers will arrive on a phone, so every layout is designed there first.",
   },
   {
-    title: "No fake proof",
-    text: "No invented client counts, awards or testimonials. Industry designs are labelled as illustrations, and client work links to a live website.",
+    title: "Projects you can explore",
+    text: "Open a client website to explore the finished work, or try an industry demo to plan your own pages.",
   },
   {
     title: "Clear pricing",
@@ -118,7 +117,7 @@ export default function AboutPage() {
               Two partners. Design and development in-house. Published pricing.
               Websites that are built to be updated, not rebuilt every two years.
             </p>
-            <p style={{ marginTop: 12, fontSize: 11.5 }}>{site.location}</p>
+
           </div>
         }
       />
@@ -130,16 +129,16 @@ export default function AboutPage() {
               <span className="ag-dots" aria-hidden="true" />
               <div className="ag-collage-main">
                 <Image
-                  src="/design/hero.jpg"
-                  alt="The Grow Online India team working on a website layout"
+                  src="/clients/aanch.jpg"
+                  alt="Aanch The Fire restaurant website"
                   fill
                   sizes="(max-width: 920px) 90vw, 45vw"
                 />
               </div>
               <div className="ag-collage-small">
                 <Image
-                  src="/design/insight-2.jpg"
-                  alt="Strategy session with wireframes on a glass wall"
+                  src="/clients/amc.jpg"
+                  alt="AMC Infotech laptop catalogue"
                   fill
                   sizes="(max-width: 920px) 45vw, 22vw"
                 />
@@ -152,7 +151,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={120}>
-            <span className="ag-eyebrow">Why the studio exists</span>
+            <span className="ag-eyebrow">Why we started the agency</span>
             <h2 className="ag-h2">Good websites were priced out of reach.</h2>
             <p className="ag-lede">
               A lot of small Indian businesses are still invisible online, or
@@ -186,12 +185,7 @@ export default function AboutPage() {
                 Start a project
                 <ArrowIcon />
               </Link>
-              <div className="ag-story-metric">
-                <div>
-                  <strong>{clients.length}</strong>
-                  <span>Live client websites</span>
-                </div>
-              </div>
+
               <div className="ag-story-metric">
                 <div>
                   <strong>{industries.length}</strong>

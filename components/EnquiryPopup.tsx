@@ -5,12 +5,14 @@ import { createPortal } from "react-dom";
 import { whatsappLink } from "@/lib/site";
 
 const WEBSITE_TYPE_OPTIONS = [
+  { value: "basic", label: "Five-page website" },
   { value: "ecommerce", label: "E-commerce" },
-  { value: "business", label: "Business" },
+  { value: "business", label: "Website with admin dashboard" },
   { value: "other", label: "Other" },
 ];
 
 const TYPE_MAP: Record<string, string> = {
+  basic: "Basic 5-page Website",
   ecommerce: "E-commerce Website",
   business: "Business Website with Admin Dashboard",
   other: "Custom Website",
@@ -29,7 +31,7 @@ export default function EnquiryPopup({
     name: "",
     phone: "",
     email: "",
-    websiteType: "business",
+    websiteType: "basic",
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle",
@@ -52,7 +54,7 @@ export default function EnquiryPopup({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           name: form.name,
-          businessName: form.name,
+          businessName: "",
           phone: form.phone,
           email: form.email,
           category: "Other / Not sure yet",
@@ -66,7 +68,7 @@ export default function EnquiryPopup({
       if (!response.ok || !data?.ok) {
         setStatus("error");
         setMessage(
-          data?.message ||
+          Object.values(data?.errors ?? {}).join(" ") || data?.message ||
             "Something went wrong. Please try again or message us on WhatsApp.",
         );
         return;
@@ -89,10 +91,17 @@ export default function EnquiryPopup({
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+    const previous = document.activeElement;
+    const page = document.querySelector<HTMLElement>(".ag");
+    if (page) page.inert = true;
+    document.querySelector<HTMLElement>(".ag-modal-close")?.focus();
+    const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      if (page) page.inert = false;
+      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+      document.body.style.overflow = overflow;
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -100,7 +109,7 @@ export default function EnquiryPopup({
   const reset = () => {
     setStatus("idle");
     setMessage("");
-    setForm({ name: "", phone: "", email: "", websiteType: "business" });
+    setForm({ name: "", phone: "", email: "", websiteType: "basic" });
   };
 
   return (
@@ -120,7 +129,7 @@ export default function EnquiryPopup({
         ? createPortal(
             <div
               className="ag-modal-overlay"
-          role="dialog"
+          role="dialog" aria-label="Website enquiry"
           aria-modal="true"
           onClick={() => setOpen(false)}
         >
@@ -139,8 +148,8 @@ export default function EnquiryPopup({
 
             {status === "success" ? (
               <div className="ag-modal-body">
-                <p className="ag-modal-success">
-                  Thank you! We will get back to you within one working day.
+                <p role="status" className="ag-modal-success">
+                  Thank you! We will get back to you.
                 </p>
                 <div className="ag-modal-actions">
                   <a
@@ -166,7 +175,7 @@ export default function EnquiryPopup({
                 </div>
               </div>
             ) : (
-              <form className="ag-modal-body" onSubmit={submit} noValidate>
+              <form className="ag-modal-body" onSubmit={submit}>
                 <div className="ag-modal-field">
                   <label htmlFor="enq-name">Name *</label>
                   <input
@@ -186,15 +195,14 @@ export default function EnquiryPopup({
                     required
                     value={form.phone}
                     onChange={update("phone")}
-                    placeholder="+91 98765 43210"
+                    placeholder="10-digit mobile number"
                   />
                 </div>
                 <div className="ag-modal-field">
-                  <label htmlFor="enq-email">Email *</label>
+                  <label htmlFor="enq-email">Email (optional)</label>
                   <input
                     id="enq-email"
-                    type="email"
-                    required
+                    type="email" autoComplete="email"
                     value={form.email}
                     onChange={update("email")}
                     placeholder="you@business.com"
@@ -217,7 +225,7 @@ export default function EnquiryPopup({
                 </div>
 
                 {status === "error" && message ? (
-                  <p className="ag-modal-error">{message}</p>
+                  <p role="alert" className="ag-modal-error">{message}</p>
                 ) : null}
 
                 <button

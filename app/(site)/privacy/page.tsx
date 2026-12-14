@@ -119,7 +119,7 @@ export default function PrivacyPage() {
               ))}
 
               <p className="ag-note">
-                This policy is written in plain language for a small studio. It
+                This policy is written in plain language for a small agency. It
                 is not legal advice; if your business needs a formally reviewed
                 privacy policy, we can point you to a template or a lawyer.
               </p>

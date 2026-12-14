@@ -72,9 +72,9 @@ export default function OpenGraphImage() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           {[
-            "Basic ₹5,999",
-            "Business Pro ₹12,000",
-            "E-commerce ₹12,000–₹15,000",
+            "Basic Rs. 5,999",
+            "Business Pro Rs. 12,000",
+            "E-commerce Rs. 12,000–15,000",
           ].map((label) => (
             <div
               key={label}
@@ -84,7 +84,7 @@ export default function OpenGraphImage() {
                 borderRadius: 999,
                 border: "1px solid rgba(244,241,255,0.24)",
                 background: "rgba(255,255,255,0.06)",
-                fontSize: 26,
+                fontSize: 24,
                 fontWeight: 600,
               }}
             >
