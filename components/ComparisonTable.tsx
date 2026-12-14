@@ -65,6 +65,7 @@ export default function ComparisonTable() {
                 <small>₹5,999</small>
               </th>
               <th scope="col" className="is-featured">
+                <span className="pro-label">Recommended</span>
                 Business Pro
                 <small>₹12,000</small>
               </th>

@@ -11,7 +11,7 @@ const plans = [
 ];
 
 export default function PackagePicker() {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => Math.max(0, packages.findIndex(p => p.highlight)));
   useEffect(() => {
     function readHash() {
       const i = packages.findIndex(p => p.tier === location.hash.slice(1));
@@ -26,13 +26,16 @@ export default function PackagePicker() {
     <div role="group" aria-label="Select a website package">
       {packages.map((p,i)=><button key={p.tier} id={p.tier} aria-pressed={i===active}
         onClick={() => { setActive(i); history.replaceState(history.state, "", "#"+p.tier); }}>
-        <span>{plans[i][0]}<small>{p.name}</small></span><b>{p.price}</b>
+        <span>{p.highlight && <span className="pro-label">Recommended</span>}{plans[i][0]}<small>{p.name}</small></span><b>{p.price}</b>
       </button>)}
     </div>
     <div aria-live="polite" className="plan-summary">
       <small>{plan.name}</small><strong>{plan.price}</strong>
       <p>{plans[active][1]}</p>
-      <Link className="ag-btn ag-btn-violet" href={`/start-project?package=${encodeURIComponent(inquiryPackages[active])}`}>Request this package →</Link>
+      <Link className="ag-btn ag-btn-violet" href={`/start-project?package=${encodeURIComponent(inquiryPackages[active])}`}>
+        {plan.highlight ? "Choose Business Pro →" : "Request this package →"}
+      </Link>
+      {plan.highlight && <Link className="pro-demo" href="/demos/real-estate/pro/admin">Try the dashboard</Link>}
       <p>Domain, hosting and applicable GST are extra.</p>
     </div>
   </div>;

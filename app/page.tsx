@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 
 const uses = [
   "Show your work, list services and let visitors call or message you.",
-  "Update products, prices and photos yourself from an admin dashboard.",
+  "Update prices and photos yourself. Track new enquiries and follow-ups in one dashboard.",
   "Sell online with a product catalogue, cart and checkout tailored to your store.",
 ];
 
@@ -132,11 +132,15 @@ export default function HomePage() {
           <h2>Choose the features you need.</h2>
           <div className="offers">
             {packages.map((pkg, i) => (
-              <article key={pkg.tier}>
+              <article key={pkg.tier} className={pkg.highlight ? "pro-offer" : undefined}>
+                {pkg.highlight && <span className="pro-label">Recommended</span>}
                 <h3>{pkg.name}</h3>
                 <strong>{pkg.price}</strong>
                 <p>{uses[i]}</p>
-                <Link href={`/start-project?package=${encodeURIComponent(inquiryPackages[i])}`}>Get a quote ↗</Link>
+                <Link href={`/start-project?package=${encodeURIComponent(inquiryPackages[i])}`} className={pkg.highlight ? "pro-action" : undefined}>
+                  {pkg.highlight ? "Choose Business Pro →" : "Get a quote →"}
+                </Link>
+                {pkg.highlight && <Link className="pro-demo" href="/demos/real-estate/pro/admin">Try the dashboard</Link>}
               </article>
             ))}
           </div>
