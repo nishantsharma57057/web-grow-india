@@ -67,7 +67,7 @@ export default function PrivacyPage() {
       <PageHero
         path="/privacy"
         eyebrow="Privacy Policy"
-        title="Your information, handled carefully."
+        title="Privacy policy"
         description="This policy explains what we collect when you send an inquiry, why we collect it, and how you can have it removed."
       />
 
@@ -75,6 +75,9 @@ export default function PrivacyPage() {
         <div className="ag-shell">
           <div className="ag-split is-doc">
             <aside className="ag-sticky ag-panel" style={{ padding: 22 }}>
+              <nav className="contents" aria-label="On this page">
+                {sections.map((section,i)=><a key={section.title} href={`#part-${i+1}`}>{section.title}</a>)}
+              </nav>
               <span className="ag-panel-label">Last updated</span>
               <p
                 style={{
@@ -111,8 +114,8 @@ export default function PrivacyPage() {
             </aside>
 
             <div className="ag-prose">
-              {sections.map((section) => (
-                <section key={section.title}>
+              {sections.map((section,i) => (
+                <section id={`part-${i+1}`} key={section.title}>
                   <h2>{section.title}</h2>
                   {section.body.map((paragraph) => (
                     <p key={paragraph.slice(0, 24)}>{paragraph}</p>

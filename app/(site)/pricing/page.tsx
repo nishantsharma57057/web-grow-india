@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import PricingCards from "@/components/PricingCards";
 import ComparisonTable from "@/components/ComparisonTable";
-import CtaBand from "@/components/CtaBand";
-import Reveal from "@/components/Reveal";
-import SectionHeading from "@/components/SectionHeading";
+import PackagePicker from "@/components/PackagePicker";
 import JsonLd from "@/components/JsonLd";
-import { whatsappLink } from "@/lib/site";
 import { faqSchema, priceListSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -83,148 +79,19 @@ const faqs = [
   },
 ];
 
-const includedAlways = [
-  "Custom design, not a reused template",
-  "Mobile-first responsive build",
-  "Contact form and WhatsApp",
-  "Basic on-page SEO",
-  "Domain & hosting guidance",
-];
 
-export default function PricingPage() {
-  return (
-    <>
-      <JsonLd data={[priceListSchema(), faqSchema(faqs, "/pricing")]} />
-      <PageHero
-        path="/pricing"
-        eyebrow="Pricing"
-        title="How much does a business website cost in India?"
-        description="A five-page website starts at ₹5,999. A website with an admin dashboard costs ₹12,000. Online stores cost ₹12,000–₹15,000 depending on scope. Domain, hosting and applicable GST are extra."
-        aside={
-          <div className="ag-glass">
-            <span className="ag-glass-label">Every package includes</span>
-            <ul className="ag-glass-list">
-              {includedAlways.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        }
-      />
-
-      <section className="ag-section">
-        <div className="ag-shell">
-          <Reveal>
-            <div className="ag-head-row">
-              <div>
-                <span className="ag-eyebrow">Website packages</span>
-                <h2 className="ag-h2">Compare website packages</h2>
-              </div>
-              <Link href="#compare" className="ag-btn ag-btn-outline ag-btn-sm">
-                Compare all features
-              </Link>
-            </div>
-            <p className="ag-lede">
-              Prices are published, not quoted after a sales call. Pick the
-              smallest package that does the job — we will say so if that is the
-              ₹5,999 one.
-            </p>
-          </Reveal>
-
-          <Reveal delay={80} className="ag-cell">
-            <div style={{ marginTop: 44 }}>
-              <PricingCards />
-            </div>
-          </Reveal>
-
-          <p className="ag-lede" style={{ marginTop: 30, fontSize: 12.5 }}>
-            All prices shown are one-time starting prices in Indian Rupees,
-            before GST. Where GST applies it is added at the current rate and
-            shown on the invoice. Domain registration and hosting are billed at
-            actual cost and registered in your own name, so renewals stay in your
-            control. E-commerce and custom work is quoted up to ₹15,000 for a
-            standard build; larger catalogues and custom workflows are quoted
-            separately. Revisions, cancellation and support terms are listed in
-            our <Link href="/terms">terms</Link>.
-          </p>
-        </div>
+export default function Pricing() {
+  return <>
+    <JsonLd data={[priceListSchema(), faqSchema(faqs, "/pricing")]} />
+    <PageHero path="/pricing" eyebrow="Pricing" title="Website prices in India"
+      description="Select a package to see the one-time cost and what you can manage yourself." />
+    <div className="ag-shell price-sheet">
+      <PackagePicker />
+      <section id="compare"><h2>Compare features</h2><ComparisonTable /></section>
+      <section className="price-questions">
+        <div><h2>Before you pay</h2><Link href="/terms">Read project terms →</Link></div>
+        <div>{faqs.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
       </section>
-
-      <section id="compare" className="ag-section ag-white" style={{ scrollMarginTop: 96 }}>
-        <div className="ag-shell">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Side by side"
-              title="Compare the packages properly."
-              description="No asterisks hidden in a footnote. This is what sits inside each package, including what the cheaper one cannot do."
-            />
-          </Reveal>
-          <Reveal delay={70}>
-            <div style={{ marginTop: 40 }}>
-              <ComparisonTable />
-            </div>
-          </Reveal>
-          <div className="ag-packages-foot">
-            <p>
-              Optional add-ons (extra pages, payment gateway, booking systems) are
-              quoted separately before development.
-            </p>
-            <a
-              href={whatsappLink(
-                "Hi Grow Online India, I have a question about website packages and pricing.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ag-btn ag-btn-outline ag-btn-sm"
-            >
-              Ask a pricing question
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="ag-section">
-        <div className="ag-shell">
-          <div className="ag-split">
-            <Reveal>
-              <div className="ag-sticky">
-                <span className="ag-eyebrow">Questions</span>
-                <h2 className="ag-h2">Before you choose.</h2>
-                <p className="ag-lede">
-                  Still unsure which package fits? Send us your requirements and
-                  we will recommend the smallest package that does the job
-                  properly.
-                </p>
-                <div className="ag-actions">
-                  <Link href="/start-project" className="ag-btn ag-btn-violet">
-                    Get a recommendation
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={60}>
-              <div className="ag-faqs">
-                {faqs.map((faq, index) => (
-                  <details key={faq.q} className="ag-faq" open={index === 0}>
-                    <summary>
-                      {faq.q}
-                      <span aria-hidden="true">
-                        <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.8">
-                          <path d="M8 3v10M3 8h10" strokeLinecap="round" />
-                        </svg>
-                      </span>
-                    </summary>
-                    <p>{faq.a}</p>
-                  </details>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <CtaBand />
-    </>
-  );
+    </div>
+  </>;
 }

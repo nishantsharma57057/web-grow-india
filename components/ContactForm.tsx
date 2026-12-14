@@ -71,9 +71,11 @@ function validate(form: FormState) {
 
 export default function ContactForm({
   compact = false,
+  quick = false,
   defaultPackage = "",
 }: {
   compact?: boolean;
+  quick?: boolean;
   defaultPackage?: string;
 }) {
   const uid = useId();
@@ -261,16 +263,13 @@ export default function ContactForm({
       <div className="flex items-start justify-between gap-4">
         <div>
           <h3 className="font-display text-[19px] font-extrabold text-ink">
-            Tell us about your business
+            {quick ? "Request a callback" : "Project details"}
           </h3>
           <p className="mt-1 text-[12.5px] text-slate">
-            Only your name and mobile number are required. The rest helps
-            us quote faster.
+            {quick ? "Leave your name and number. We’ll call during business hours." : "Only your name and mobile number are required."}
           </p>
         </div>
-        <span className="hidden rounded-full bg-paper px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate/70 ring-1 ring-line sm:block">
-          Request a callback
-        </span>
+
       </div>
 
       {status === "error" && message ? (
@@ -312,25 +311,6 @@ export default function ContactForm({
         </div>
 
         <div>
-          <label htmlFor={`${uid}-business`} className="label">
-            Business name
-          </label>
-          <input
-            id={`${uid}-business`}
-            name="businessName"
-            type="text"
-            autoComplete="organization"
-            className="field"
-            placeholder="Your business or brand"
-            value={form.businessName}
-            onChange={update("businessName")}
-            aria-invalid={invalid("businessName")}
-            aria-describedby={describedBy("businessName")}
-          />
-          {fieldError("businessName")}
-        </div>
-
-        <div>
           <label htmlFor={`${uid}-phone`} className="label">
             Mobile number <span className="text-electric">*</span>
           </label>
@@ -349,6 +329,26 @@ export default function ContactForm({
             required
           />
           {fieldError("phone")}
+        </div>
+
+        {!quick && <>
+        <div>
+          <label htmlFor={`${uid}-business`} className="label">
+            Business name
+          </label>
+          <input
+            id={`${uid}-business`}
+            name="businessName"
+            type="text"
+            autoComplete="organization"
+            className="field"
+            placeholder="Your business or brand"
+            value={form.businessName}
+            onChange={update("businessName")}
+            aria-invalid={invalid("businessName")}
+            aria-describedby={describedBy("businessName")}
+          />
+          {fieldError("businessName")}
         </div>
 
         <div>
@@ -444,9 +444,10 @@ export default function ContactForm({
             </p>
           ) : null}
         </div>
+        </>}
       </div>
 
-      <fieldset className="mt-5">
+      {!quick && <fieldset className="mt-5">
         <legend className="label">Features you need</legend>
         <div className="flex flex-wrap gap-2">
           {featureOptions.map((feature) => {
@@ -470,7 +471,7 @@ export default function ContactForm({
           })}
         </div>
         {fieldError("features")}
-      </fieldset>
+      </fieldset>}
 
       <div className="mt-5">
         <label htmlFor={`${uid}-message`} className="label">
@@ -479,9 +480,9 @@ export default function ContactForm({
         <textarea
           id={`${uid}-message`}
           name="message"
-          rows={compact ? 4 : 5}
+          rows={quick ? 3 : 4}
           className="field resize-y"
-          placeholder="Tell us about your business, the pages you need, reference websites you like, and your timeline."
+          placeholder={quick ? "What would you like to discuss?" : "Tell us about your business, reference websites and timeline."}
           value={form.message}
           onChange={update("message")}
           maxLength={2000}
@@ -518,7 +519,7 @@ export default function ContactForm({
             </>
           ) : (
             <>
-              Send my inquiry
+              {quick ? "Request a call" : "Send my brief"}
               <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
                 <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

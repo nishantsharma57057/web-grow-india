@@ -1,4 +1,3 @@
-import HeroGraph from "./HeroGraph";
 import JsonLd from "./JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 import { siteUrl } from "@/lib/site";
@@ -19,8 +18,7 @@ export default function PageHero({
   aside?: ReactNode;
 }) {
   return (
-    <section className="ag-page-hero">
-      <HeroGraph />
+    <section className="page-intro" data-page={path}>
       <JsonLd data={[
         breadcrumbSchema([{ name: "Home", path: "/" }, { name: eyebrow, path }]),
         {
@@ -45,14 +43,7 @@ export default function PageHero({
 
             <h1>{title}</h1>
             {description ? <p>{description}</p> : null}
-            {!["/terms", "/privacy", "/contact", "/start-project"].includes(path) && (
-              <div className="inner-actions">
-                <Link className="ag-btn ag-btn-violet" href={path.startsWith("/website-design/") ? "#guide" : "/start-project"}>
-                  {path.startsWith("/website-design/") ? "See features and costs" : "Request a quote"}
-                </Link>
-                <Link href={path === "/portfolio" ? "#designs" : "/portfolio#designs"}>Explore demos →</Link>
-              </div>
-            )}
+            {path.startsWith("/website-design/") && <Link className="guide-link" href="#guide">Features and costs ↓</Link>}
           </div>
           {aside ? <div className="ag-page-hero-aside">{aside}</div> : null}
         </div>

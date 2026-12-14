@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
-import Reveal from "@/components/Reveal";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -25,109 +25,18 @@ export const metadata: Metadata = {
   },
 };
 
-const channels = [
-  {
-    label: "Call us",
-    value: site.phone,
-    href: `tel:${site.phone.replace(/\s/g, "")}`,
-    note: site.hours,
-    icon: (
-      <path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3Z" />
-    ),
-  },
-  {
-    label: "Email",
-    value: site.email,
-    href: `mailto:${site.email}`,
-    note: "Send a project brief",
-    icon: <path d="M3 6h18v12H3zM3 6l9 7 9-7" />,
-  },
-  {
-    label: "WhatsApp",
-    value: "Chat on WhatsApp",
-    href: whatsappLink(),
-    note: "Fastest for quick questions",
-    icon: <path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.4-1.3A9 9 0 1 0 12 3Z" />,
-  },
-];
-
-export default function ContactPage() {
-  return (
-    <>
-      <PageHero
-        path="/contact"
-        eyebrow="Contact"
-        title="Talk to our website design team"
-        description="Call or WhatsApp us for a quick question. For a written quote, share your business type, the features you need and any existing website link."
-        aside={
-          <div className="ag-glass">
-            <span className="ag-glass-label">What to send</span>
-            <p>Share what you sell, who you serve and what you want visitors to do. If you have a website, include the link.</p>
-            <p style={{ marginTop: 12, fontSize: 11.5 }}>{site.hours}</p>
-          </div>
-        }
-      />
-
-      <section className="ag-section">
-        <div className="ag-shell">
-          <div className="ag-split is-form">
-            <Reveal>
-              <div className="ag-channels">
-                {channels.map((channel) => (
-                  <a
-                    key={channel.label}
-                    href={channel.href}
-                    target={channel.href.startsWith("http") ? "_blank" : undefined}
-                    rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="ag-channel"
-                  >
-                    <span className="ag-channel-icon" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="19"
-                        height="19"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        {channel.icon}
-                      </svg>
-                    </span>
-                    <span style={{ minWidth: 0 }}>
-                      <small>{channel.label}</small>
-                      <strong>{channel.value}</strong>
-                      <em>{channel.note}</em>
-                    </span>
-                  </a>
-                ))}
-              </div>
-
-
-
-              <div className="ag-quote" style={{ marginTop: 16 }}>
-                <span style={{ marginTop: 0 }}>Already have a website?</span>
-                <p style={{ marginTop: 12, fontSize: 17 }}>
-                  Send the link with your inquiry. We will tell you honestly
-                  whether it needs a redesign or just a few fixes.
-                </p>
-                <Link
-                  href="/start-project"
-                  className="ag-btn ag-btn-light ag-btn-sm"
-                  style={{ marginTop: 18 }}
-                >
-                  Start a project inquiry
-                </Link>
-              </div>
-            </Reveal>
-
-            <Reveal delay={70}>
-              <ContactForm />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+export default function Connect() {
+  return <div className="ag-shell connect">
+    <div>
+      <PageHero path="/contact" eyebrow="Contact" title="Let’s talk about your website." description="Have a question about price or delivery? Call us directly or leave your number for a callback." />
+      <address>
+        <a href={`tel:${site.phone.replace(/\s/g,"")}`}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={whatsappLink()}><WhatsAppIcon />Chat on WhatsApp</a>
+        <p>{site.hours}</p>
+      </address>
+      <Link href="/start-project">Send a detailed project brief →</Link>
+    </div>
+    <ContactForm quick />
+  </div>;
 }

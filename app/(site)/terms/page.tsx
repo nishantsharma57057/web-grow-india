@@ -117,7 +117,7 @@ export default function TermsPage() {
       <PageHero
         path="/terms"
         eyebrow="Terms & Conditions"
-        title="Clear terms, before we start."
+        title="Project terms and conditions"
         description="The commercial basics for working with Grow Online India — scope, price, GST, payment, cancellation, ownership and support after launch."
       />
 
@@ -125,6 +125,9 @@ export default function TermsPage() {
         <div className="ag-shell">
           <div className="ag-split is-doc">
             <aside className="ag-sticky ag-panel" style={{ padding: 22 }}>
+              <nav className="contents" aria-label="On this page">
+                {sections.map((section,i)=><a key={section.title} href={`#part-${i+1}`}>{section.title}</a>)}
+              </nav>
               <span className="ag-panel-label">Effective from</span>
               <p
                 style={{
@@ -161,8 +164,8 @@ export default function TermsPage() {
             </aside>
 
             <div className="ag-prose">
-              {sections.map((section) => (
-                <section key={section.title}>
+              {sections.map((section,i) => (
+                <section id={`part-${i+1}`} key={section.title}>
                   <h2>{section.title}</h2>
                   {section.body.map((paragraph) => (
                     <p key={paragraph.slice(0, 24)}>{paragraph}</p>

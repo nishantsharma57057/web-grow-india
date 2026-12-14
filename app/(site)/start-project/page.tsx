@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import ContactForm from "@/components/ContactForm";
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import Reveal from "@/components/Reveal";
-import { inquiryPackages, processSteps, whatsappLink } from "@/lib/site";
+import ContactForm from "@/components/ContactForm";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Get a Website — Start Your Project from ₹5,999",
@@ -24,111 +25,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function StartProjectPage() {
-  return (
-    <>
-      <PageHero
-        path="/start-project"
-        eyebrow="Project inquiry"
-        title="Get a website quote"
-        description="Only your name and mobile number are required. Share your goals and preferred package for a more specific estimate."
-        aside={
-          <a
-            href={whatsappLink(
-              "Hi Grow Online India, I want to get a website built for my business. Here are my requirements:",
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ag-channel"
-            style={{
-              border: "1px solid rgba(255,255,255,0.14)",
-              background: "rgba(255,255,255,0.06)",
-              backdropFilter: "blur(12px)",
-            }}
-          >
-            <span
-              className="ag-channel-icon"
-              style={{ background: "#1faa54", color: "#fff" }}
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2Z" />
-              </svg>
-            </span>
-            <span style={{ minWidth: 0 }}>
-              <small style={{ color: "rgba(255,255,255,0.45)" }}>Prefer chatting?</small>
-              <strong style={{ color: "#fff" }}>Send your requirements on WhatsApp</strong>
-              <em style={{ color: "rgba(255,255,255,0.55)" }}>
-                Fastest reply during working hours
-              </em>
-            </span>
-          </a>
-        }
-      />
-
-      <section className="ag-section">
-        <div className="ag-shell">
-          <div className="ag-split is-form-reverse">
-            <Reveal>
-              <ContactForm />
-            </Reveal>
-
-            <Reveal delay={70}>
-              <div className="ag-panel">
-                <span className="ag-panel-label">What happens next</span>
-                <ol className="ag-list" style={{ marginTop: 18 }}>
-                  {processSteps.map((step) => (
-                    <li key={step.number}>
-                      <span
-                        className="ag-why-num"
-                        style={{ flex: "none", marginTop: 2 }}
-                      >
-                        {step.number}
-                      </span>
-                      <span>
-                        <strong
-                          style={{
-                            display: "block",
-                            fontSize: 12.5,
-                            fontWeight: 600,
-                            color: "var(--ag-ink)",
-                          }}
-                        >
-                          {step.title}
-                        </strong>
-                        <span style={{ fontSize: 11.5, color: "var(--ag-muted)" }}>
-                          {step.text}
-                        </span>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div className="ag-quote" style={{ marginTop: 16 }}>
-                <span style={{ marginTop: 0 }}>Package reference</span>
-                <ul className="ag-glass-list">
-                  {inquiryPackages.slice(0, 3).map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <p style={{ marginTop: 14, fontSize: 11.5, color: "rgba(255,255,255,0.5)" }}>
-                  Not sure? Choose &ldquo;Not sure yet&rdquo; and we will recommend
-                  the smallest package that fits your requirements.
-                </p>
-              </div>
-
-              <p className="ag-note">
-                <strong style={{ color: "var(--ag-ink)" }}>
-                  We do not call you repeatedly.
-                </strong>{" "}
-                One reply, one clear quote. If it is not the right fit, we will
-                tell you that too.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+export default function Connect() {
+  return <div className="ag-shell connect">
+    <div>
+      <PageHero path="/start-project" eyebrow="Project enquiry" title="Request a website quote" description="Tell us what you sell and how customers usually reach you. We’ll reply with a suggested package, scope and cost." />
+      <address>
+        <a href={`tel:${site.phone.replace(/\s/g,"")}`}>{site.phone}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={whatsappLink()}><WhatsAppIcon />Chat on WhatsApp</a>
+        <p>{site.hours}</p>
+      </address>
+      <Link href="/pricing">Check package prices →</Link>
+    </div>
+    <ContactForm  />
+  </div>;
 }
