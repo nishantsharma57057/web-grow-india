@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/start-project" },
   openGraph: {
+    images: [socialImage],
     title: "Start a Website Project — Grow Online India",
     description:
       "Tell us what your business needs and get a recommendation with a fixed price from ₹5,999. Nothing is charged until you approve the quote.",

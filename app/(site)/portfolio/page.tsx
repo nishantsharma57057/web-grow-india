@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   ],
   description:
     "Live client websites we designed and built, plus nine industry-specific website designs for interiors, makeup, real estate, dental clinics, weddings, photography, coaching, hospitality and jewellery — each in a Basic and Business Pro version.",
-  openGraph: { title: "Website Portfolio — Client Websites & Industry Designs", description: "Visit client projects, then try nine industry demos. Each demo shows a basic website and a version with an admin dashboard.", url: "/portfolio", type: "website" },
+  openGraph: { images: [socialImage], title: "Website Portfolio — Client Websites & Industry Designs", description: "Visit client projects, then try nine industry demos. Each demo shows a basic website and a version with an admin dashboard.", url: "/portfolio", type: "website" },
   alternates: { canonical: "/portfolio" },
 };
 

@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/about" },
   openGraph: {
+    images: [socialImage],
     title: "About Grow Online India — Website Design Agency",
     description:
       "Two partners who design, build and support websites for Indian businesses — with published prices and direct contact.",

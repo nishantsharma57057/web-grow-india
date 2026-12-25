@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
     "The terms that apply to website design and development projects with Grow Online India — pricing, GST, payments, cancellations, revisions, hosting renewals, handover and support.",
-  openGraph: { title: "Terms & Conditions", description: "The terms that apply to website design and development projects with Grow Online India — pricing, GST, payments, cancellations, revisions, hosting renewals, handover and support.", url: "/terms", type: "website" },
+  openGraph: { images: [socialImage], title: "Terms & Conditions", description: "The terms that apply to website design and development projects with Grow Online India — pricing, GST, payments, cancellations, revisions, hosting renewals, handover and support.", url: "/terms", type: "website" },
   alternates: { canonical: "/terms" },
 };
 

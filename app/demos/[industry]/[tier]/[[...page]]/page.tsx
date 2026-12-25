@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -310,9 +311,10 @@ export async function generateMetadata({
     alternates: { canonical: `/demos/${slug}/${tier}${page?.length ? "/" + page[0] : ""}` },
     robots: { index: !page?.length, follow: true },
     openGraph: {
+      images: [socialImage],
       title: `${industry.name} — ${tier === "pro" ? "Business Pro" : "Basic"} design demo`,
       description: `Explore a sample website for ${industry.name} by Grow Online India.`,
-      url: `/demos/${slug}/${tier}`, images: [`/demos/shots/${slug}.jpg`],
+      url: `/demos/${slug}/${tier}`,
     },
   };
 }

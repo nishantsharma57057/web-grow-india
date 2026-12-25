@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,8 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = guidePath(g.slug);
   return {
     title, description: g.intro, alternates: { canonical: url },
-    openGraph: { title, description: g.intro, url, type: "website", images: [`/demos/${g.image}.jpg`] },
-    twitter: { card: "summary_large_image", title, description: g.intro, images: [`/demos/${g.image}.jpg`] },
+    openGraph: { images: [socialImage], title, description: g.intro, url, type: "website" },
+    twitter: { card: "summary_large_image", title, description: g.intro },
   };
 }
 

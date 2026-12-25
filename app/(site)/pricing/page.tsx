@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/pricing" },
   openGraph: {
+    images: [socialImage],
     title: "Website Packages & Pricing — Grow Online India",
     description:
       "Basic website ₹5,999 · Business Pro with admin dashboard ₹12,000 · E-commerce and custom builds ₹12,000–₹15,000. One-time prices, written scope.",

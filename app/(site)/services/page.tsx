@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/services" },
   openGraph: {
+    images: [socialImage],
     title: "Website Design & Development Services — Grow Online India",
     description:
       "Business websites from ₹5,999, admin dashboards at ₹12,000, e-commerce and custom builds. Designed and built in-house for Indian businesses.",

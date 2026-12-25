@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How Grow Online India collects, uses and protects the information you share through website inquiries.",
-  openGraph: { title: "Privacy Policy", description: "How Grow Online India collects, uses and protects the information you share through website inquiries.", url: "/privacy", type: "website" },
+  openGraph: { images: [socialImage], title: "Privacy Policy", description: "How Grow Online India collects, uses and protects the information you share through website inquiries.", url: "/privacy", type: "website" },
   alternates: { canonical: "/privacy" },
 };
 

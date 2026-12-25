@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/contact" },
   openGraph: {
+    images: [socialImage],
     title: "Contact Grow Online India — Website Design Enquiries",
     description:
       "Call, WhatsApp or email Grow Online India. Get a clear recommendation and a fixed price.",

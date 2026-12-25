@@ -1,3 +1,5 @@
+import path from "node:path";
+import sharp from "sharp";
 import { ImageResponse } from "next/og";
 
 export const alt =
@@ -8,7 +10,11 @@ export const contentType = "image/png";
 // Social / search preview card. Generated at build time so shared links and
 // AI answer engines show the brand, the offer and the price instead of a
 // blank preview.
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  // Convert the header wordmark to an embedded PNG for the OG renderer.
+  const logo = await sharp(path.join(process.cwd(), "public/brand/logo-header.webp"))
+    .png()
+    .toBuffer();
   return new ImageResponse(
     (
       <div
@@ -20,37 +26,17 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "72px 76px",
           background:
-            "radial-gradient(circle at 18% 12%, #3a2578 0%, #1b1540 46%, #0d0b20 100%)",
+            "radial-gradient(circle at 18% 12%, #191332 0%, #1b1540 46%, #0d0b20 100%)",
           color: "#f4f1ff",
           fontFamily: "Helvetica, Arial, sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 62,
-              height: 62,
-              borderRadius: 18,
-              background: "linear-gradient(140deg, #6c4bff 0%, #a58cff 100%)",
-              color: "#ffffff",
-              fontSize: 34,
-              fontWeight: 800,
-            }}
-          >
-            G
-          </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: 1 }}>
-              GROW ONLINE
-            </span>
-            <span style={{ fontSize: 16, letterSpacing: 7, opacity: 0.65 }}>
-              INDIA
-            </span>
-          </div>
-        </div>
+        <img
+          src={`data:image/png;base64,${logo.toString("base64")}`}
+          width={405}
+          height={90}
+          alt="Grow Online India"
+        />
 
         <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
           <div
